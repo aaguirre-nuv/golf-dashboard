@@ -9,20 +9,19 @@ Ejecutar desde la raíz del repo:
     python scripts/probar_login.py arccos     # solo Arccos
     python scripts/probar_login.py rfeg       # solo RFEG
 
-Credenciales: se leen de secrets.json (arccos.email / arccos.password, rfeg.email / rfeg.password)
-y, si no están, se piden por teclado sin que se vean.
+Credenciales, por este orden: variables de entorno ARCCOS_EMAIL, ARCCOS_PASSWORD, RFEG_EMAIL y
+RFEG_PASSWORD (para la sesión de Claude en la nube); secrets.json (arccos.email / arccos.password,
+rfeg.email / rfeg.password); y si no, se piden por teclado sin que se vean.
 
 Lo que saca por pantalla y en probar_login_informe.json NO lleva contraseñas, tokens ni cookies:
 solo códigos HTTP, nombres de campos, nombres de cookies y cuánto dura cada token. Ese informe es lo
 que hay que pasarle a Claude (está en .gitignore igualmente, por si acaso).
 
-Para no arriesgarse a un bloqueo de la cuenta, cada login se intenta como mucho unas pocas veces y
-se para al primer éxito o al primer 401/403 claro.
+Para no arriesgarse a un bloqueo de la cuenta, cada login se intenta una sola vez.
 """
 
-import base64, getpass, json, re, sys, time
+import base64, getpass, json, os, re, sys, time
 from pathlib import Path
-from urllib.parse import urljoin
 
 import requests
 
@@ -38,7 +37,7 @@ def log(*a):
     print(*a, flush=True)
 
 def credencial(servicio, campo, oculto=False):
-    v = (SECRETS.get(servicio) or {}).get(campo) or ""
+    v = os.environ.get(f"{servicio}_{campo}".upper()) or (SECRETS.get(servicio) or {}).get(campo) or ""
     if v:
         return v
     pregunta = f"{servicio} · {campo}: "
@@ -166,142 +165,68 @@ def probar_arccos():
 
 
 # ── RFEG ──────────────────────────────────────────────────────────
-# No sabemos las rutas de login/refresh. Se buscan en el JavaScript público de app.rfegolf.es
-# (como se hizo con golfdirecto en Cuartillos) y solo se prueban las que aparezcan ahí.
+# Rutas leídas en el JavaScript de app.rfegolf.es (2026-12-06):
+#   POST api.rfegolf.es/auth/login?realm=FED  {username: <email>, password}  -> cookies JWT y JWT_REFRESH_TOKEN
+#   POST api.rfegolf.es/auth/oauth/access_token (sin cuerpo, con las cookies) -> JWT nuevo
+#   GET  api.rfegolf.es/users/me                                              -> perfil
+#   GET  api.rfegolf.es/federated/<id>/games                                  -> vueltas (rfeg_download.py)
 
-RF_APP = "https://app.rfegolf.es/"
 RF_API = "https://api.rfegolf.es"
 RF_CAB = {"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Accept-Language": "es",
           "Origin": "https://app.rfegolf.es", "Referer": "https://app.rfegolf.es/"}
-PALABRAS = re.compile(r"login|logout|signin|sign-in|refresh|token|auth|session|password|me\b|profile|federated", re.I)
-PROVEEDORES = ["keycloak", "cognito", "amplify", "firebase", "auth0", "msal", "b2clogin", "okta", "oauth", "openid"]
-
-def descubrir_rfeg():
-    R = INFORME["rfeg"]
-    r = requests.get(RF_APP, headers={"User-Agent": UA}, timeout=20)
-    R["app_status"] = r.status_code
-    html = r.text
-    scripts = [urljoin(RF_APP, m) for m in re.findall(r'<script[^>]+src="([^"]+)"', html)]
-    log(f"[0] app.rfegolf.es: HTTP {r.status_code}, {len(scripts)} scripts")
-    textos, vistos = [], set()
-    cola = list(scripts)
-    while cola and len(vistos) < 40:
-        u = cola.pop(0)
-        if u in vistos:
-            continue
-        vistos.add(u)
-        try:
-            t = requests.get(u, headers={"User-Agent": UA}, timeout=20).text
-        except Exception:
-            continue
-        textos.append(t)
-        # trozos cargados bajo demanda (chunks de webpack / vite) del mismo origen
-        for m in re.findall(r'["\']((?:\./|/)?[\w./-]*?(?:chunk|main|app|index|runtime)[\w.-]*\.js)["\']', t):
-            cola.append(urljoin(u, m))
-    todo = "\n".join(textos)
-    cadenas = set(re.findall(r'["\'`]((?:https?://[^"\'`\s]{3,120})|(?:/?[a-zA-Z][\w-]*(?:/[\w${}:.-]+){0,6}))["\'`]', todo))
-    rutas = sorted(c for c in cadenas if PALABRAS.search(c) and ("/" in c or c.startswith("http")) and len(c) < 120)
-    bases = sorted(c for c in cadenas if c.startswith("http") and "rfegolf" in c)
-    prov = sorted(p for p in PROVEEDORES if p in todo.lower())
-    R["0_descubrimiento"] = {"scripts_leidos": len(vistos), "rutas_candidatas": rutas[:120],
-                             "bases_rfegolf": bases[:40], "proveedores_auth_mencionados": prov}
-    log(f"   {len(vistos)} ficheros JS, {len(rutas)} rutas candidatas, proveedores: {prov or 'ninguno'}")
-    for c in rutas[:60]:
-        log("     ", c)
-    return rutas
-
-def url_api(c):
-    if c.startswith("http"):
-        return c
-    return RF_API + "/" + c.lstrip("/")
 
 def probar_rfeg():
     R = INFORME["rfeg"]
     log("\n" + "=" * 60 + "\n  RFEG\n" + "=" * 60)
-    rutas = descubrir_rfeg()
-    login = [c for c in rutas if re.search(r"login|signin|sign-in", c, re.I) and "${" not in c and "logout" not in c.lower()]
-    refresh = [c for c in rutas if re.search(r"refresh", c, re.I) and "${" not in c]
-    R["candidatas_login"], R["candidatas_refresh"] = login, refresh
-    if not login:
-        R["conclusion"] = "No aparece ninguna ruta de login en el JavaScript. Mirar el informe (proveedores) y medir a mano."
-        log("   ✗ " + R["conclusion"]); return
-
     email = credencial("rfeg", "email")
     clave = credencial("rfeg", "password", oculto=True)
     s = requests.Session(); s.headers.update(RF_CAB)
 
-    # 1. login: como mucho 4 intentos en total, solo en rutas que salen en su JavaScript
-    intentos, ok = 0, None
-    cuerpos = [{"email": email, "password": clave}, {"username": email, "password": clave}]
-    for c in login:
-        for cuerpo in cuerpos:
-            if intentos >= 4:
-                break
-            intentos += 1
-            u = url_api(c)
-            try:
-                r = s.post(u, json=cuerpo, timeout=20)
-            except Exception as e:
-                R.setdefault("1_login", []).append({"url": u, "error": type(e).__name__}); continue
-            j = cuerpo_json(r)
-            reg = {"url": u, "campos_enviados": list(cuerpo.keys())[0], "status": r.status_code,
-                   "cookies": nombres_cookies(r), "forma": forma(j)}
-            R.setdefault("1_login", []).append(reg)
-            log(f"[1] POST {u} ({reg['campos_enviados']}): HTTP {r.status_code}  cookies: {reg['cookies']}")
-            if r.ok and (reg["cookies"] or buscar_token(j)):
-                ok = (u, r, j); break
-            if r.status_code in (401, 403, 429):
-                break  # credenciales rechazadas o freno: no seguir con esta ruta
-        if ok or intentos >= 4:
-            break
-    if not ok:
-        R["conclusion"] = "Ningún login candidato dio sesión. Ver 1_login en el informe."
+    # 1. login (un solo intento)
+    r = s.post(f"{RF_API}/auth/login", params={"realm": "FED"}, json={"username": email, "password": clave}, timeout=20)
+    R["1_login"] = {"status": r.status_code, "cookies": nombres_cookies(r), "forma": forma(cuerpo_json(r))}
+    log(f"[1] login: HTTP {r.status_code}  cookies: {R['1_login']['cookies']}")
+    if not r.ok or not s.cookies.get("JWT"):
+        R["conclusion"] = "No se consigue sesión con email y contraseña."
         log("   ✗ " + R["conclusion"]); return
+    R["jwt"] = jwt_info(s.cookies.get("JWT"))
+    if s.cookies.get("JWT_REFRESH_TOKEN"):
+        R["jwt_refresh"] = jwt_info(s.cookies.get("JWT_REFRESH_TOKEN"))
+    log(f"   ✓ JWT: {R['jwt']}\n     refresh: {R.get('jwt_refresh', 'sin cookie JWT_REFRESH_TOKEN')}")
 
-    u, r, j = ok
-    jwt = s.cookies.get("JWT")
-    hit = buscar_token(j) if isinstance(j, dict) else None
-    if jwt:
-        R["jwt"] = jwt_info(jwt)
-    elif hit:
-        R["jwt"] = {"campo": hit[0], **jwt_info(hit[1])}
-        s.headers["Authorization"] = f"Bearer {hit[1]}"
-    ref = s.cookies.get("JWT_REFRESH_TOKEN")
-    if ref:
-        R["jwt_refresh"] = jwt_info(ref)
-    log(f"   ✓ sesión. JWT: {R.get('jwt')}  refresh: {R.get('jwt_refresh', 'no hay cookie JWT_REFRESH_TOKEN')}")
+    # 2. perfil: ¿de dónde sale el federated_id?
+    r = s.get(f"{RF_API}/users/me", timeout=20)
+    me = cuerpo_json(r)
+    R["2_me"] = {"status": r.status_code, "forma": forma(me)}
+    log(f"[2] users/me: HTTP {r.status_code}  campos: {list(me.keys()) if isinstance(me, dict) else type(me).__name__}")
 
-    # 2. leer lo que usan los guiones
-    fed = (SECRETS.get("rfeg") or {}).get("federated_id")
+    # 3. vueltas
+    fed = (SECRETS.get("rfeg") or {}).get("federated_id") or os.environ.get("RFEG_FEDERATED_ID")
     if fed:
+        R["federated_id_en_me"] = bool(isinstance(me, dict) and str(fed) in json.dumps(me))
         r = s.get(f"{RF_API}/federated/{fed}/games", params={"page": 0, "pageSize": 1}, timeout=20)
         jj = cuerpo_json(r)
-        R["2_games"] = {"status": r.status_code, "total": (jj or {}).get("total") if isinstance(jj, dict) else None}
-        log(f"[2] games: HTTP {r.status_code}  total: {R['2_games']['total']}")
+        R["3_games"] = {"status": r.status_code, "total": jj.get("total") if isinstance(jj, dict) else None,
+                        "forma": forma(jj)}
+        if isinstance(jj, dict) and jj.get("data"):
+            R["ultima_vuelta"] = {"fecha": jj["data"][0].get("date"), "gameId": jj["data"][0].get("gameId")}
+        log(f"[3] games: HTTP {r.status_code}  total: {R['3_games']['total']}  última: {R.get('ultima_vuelta')}")
     else:
-        R["2_games"] = "sin federated_id en secrets.json"
-        log("[2] sin federated_id en secrets.json: no pruebo games")
+        R["3_games"] = "sin federated_id (ni en secrets.json ni en RFEG_FEDERATED_ID)"
+        log("[3] " + R["3_games"])
 
-    # 3. refresh: ¿da un JWT nuevo y rota el refresh?
-    for c in refresh[:3]:
-        u = url_api(c)
-        antes = s.cookies.get("JWT_REFRESH_TOKEN")
-        for metodo in ("post", "get"):
-            r = getattr(s, metodo)(u, timeout=20)
-            reg = {"url": u, "metodo": metodo.upper(), "status": r.status_code, "cookies": nombres_cookies(r)}
-            if r.ok:
-                reg["refresh_rota"] = (s.cookies.get("JWT_REFRESH_TOKEN") != antes) if antes else None
-            R.setdefault("3_refresh", []).append(reg)
-            log(f"[3] {metodo.upper()} {u}: HTTP {r.status_code}  cookies: {reg['cookies']}")
-            if r.ok:
-                break
-        if any(x.get("status") == 200 for x in R.get("3_refresh", [])):
-            break
+    # 4. refresh: ¿da un JWT nuevo y rota el refresh?
+    antes_jwt, antes_ref = s.cookies.get("JWT"), s.cookies.get("JWT_REFRESH_TOKEN")
+    r = s.post(f"{RF_API}/auth/oauth/access_token", timeout=20)
+    R["4_refresh"] = {"status": r.status_code, "cookies": nombres_cookies(r),
+                      "jwt_nuevo": s.cookies.get("JWT") != antes_jwt,
+                      "refresh_rota": s.cookies.get("JWT_REFRESH_TOKEN") != antes_ref}
+    log(f"[4] refresh: {R['4_refresh']}")
 
-    g = R.get("2_games")
+    g = R.get("3_games")
     R["conclusion"] = ("OK: se entra con email y contraseña y se leen las vueltas."
                        if isinstance(g, dict) and g.get("status") == 200 else
-                       "Hay sesión; falta confirmar la lectura de vueltas (ver 2_games).")
+                       "Hay sesión; falta confirmar la lectura de vueltas (ver 3_games).")
     log("   → " + R["conclusion"])
 
 
