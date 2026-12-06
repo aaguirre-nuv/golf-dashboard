@@ -67,12 +67,20 @@ export default {
 /* ============================== actualización ============================== */
 
 // `repo` abstrae dónde se leen y guardan los ficheros: GitHub en el Worker, el disco en las pruebas.
-// data/arccos_sync.json guarda el lastModifiedTime de Arccos de cada vuelta cargada: si una vuelta se
-// corrige en Arccos después de cargarla, cambia esa fecha y la vuelta se vuelve a cargar.
+// data/arccos_sync.json guarda una firma de cada vuelta cargada, tal como la da la lista de Arccos:
+// «lastModifiedTime|roundVersion|noOfShots». Si cambia, la vuelta se vuelve a cargar. Ojo: al corregir
+// golpes en la app, Arccos NO cambia ni la fecha ni la versión (medido el 2026-12-06 con la del 28-11),
+// pero sí noOfShots. Las firmas antiguas (solo la fecha) se comparan con los golpes de rounds.json.
 // La primera vez que no existe, se crea con lo que hay y se recargan las vueltas tocadas en Arccos
 // después de CORTE_SEMILLA (justo antes de la primera carga del Worker, el 2026-12-06).
 const CORTE_SEMILLA = '2026-12-06T23:00:00Z';
 const ms = t => { const n = Date.parse(t || ''); return isNaN(n) ? 0 : n; };
+const firma = v => `${v.lastModifiedTime || ''}|${v.roundVersion ?? ''}|${v.noOfShots ?? ''}`;
+function cambiada(v, guardada, fila) {
+  if (!guardada) return false;
+  if (guardada.includes('|')) return guardada !== firma(v);
+  return ms(v.lastModifiedTime) > ms(guardada) || (fila && v.noOfShots != null && v.noOfShots !== fila.shots);
+}
 
 // Llamadas a Arccos por ejecución para vueltas (plan gratuito: 50 en total, y ~16 se van en entrar,
 // la lista, la bolsa y GitHub). Una vuelta nueva o corregida gasta 2 (detalle y pares); una vuelta
@@ -99,9 +107,10 @@ export async function actualizar(env, repo, opciones = {}) {
   const enPalos = new Set(conPalos ? JSON.parse(palosRondasTxt) : []);
 
   // Vueltas corregidas en Arccos después de cargarlas, y vueltas que no están en el repo.
+  const porId = new Map(rounds.map(r => [r.id, r]));
   const corregidas = lista.filter(v => tengo.has(v.roundId) && (semilla
     ? ms(v.lastModifiedTime) >= ms(CORTE_SEMILLA)
-    : sync[v.roundId] && ms(v.lastModifiedTime) > ms(sync[v.roundId])));
+    : cambiada(v, sync[v.roundId], porId.get(v.roundId))));
   const nuevas = lista.filter(v => !tengo.has(v.roundId))
     .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
   const lote = corregidas.concat(nuevas).slice(0, max);
@@ -149,7 +158,8 @@ export async function actualizar(env, repo, opciones = {}) {
   // Sincronía: las procesadas, y las que ya estaban en el repo sin apuntar (salvo las que quedan por recargar).
   const nuevoSync = { ...sync };
   for (const v of lista) {
-    if (hechas.has(v.roundId) || (tengo.has(v.roundId) && !(v.roundId in sync) && !corregidas.includes(v))) nuevoSync[v.roundId] = v.lastModifiedTime || null;
+    const id = v.roundId;
+    if (hechas.has(id) || (tengo.has(id) && !corregidas.includes(v) && (!(id in sync) || !String(sync[id]).includes('|')))) nuevoSync[id] = firma(v);
   }
   const syncCambia = JSON.stringify(nuevoSync) !== JSON.stringify(sync);
 
