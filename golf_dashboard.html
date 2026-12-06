@@ -775,7 +775,7 @@ tr.excluded-row td:last-child { text-decoration: none; }
     <div class="page-header">
       <h2>Resumen</h2>
       <p id="resumen-sub">Vista general de tu historial de golf</p>
-      <div class="sync-bar"><button id="sync-btn" onclick="actualizarDatos()">↻ Actualizar desde Arccos</button><span id="sync-msg"></span></div>
+      <div class="sync-bar"><button id="sync-btn" onclick="actualizarDatos()">↻ Actualizar (Arccos y RFEG)</button><span id="sync-msg"></span></div>
     </div>
     <div class="kpi-grid" id="kpi-grid"></div>
     <div class="card-grid">
@@ -1181,26 +1181,38 @@ async function actualizarDatos() {
     clave = prompt('Clave del Worker (el secreto CLAVE de Cloudflare). Se guarda solo en este navegador.');
     if (!clave) return;
   }
-  btn.disabled = true; msg.textContent = 'Consultando Arccos…';
-  try {
-    const r = await fetch(WORKER_URL + '/actualizar', { method: 'POST', headers: { 'X-Clave': clave } });
+  const llamar = async ruta => {
+    const r = await fetch(WORKER_URL + ruta, { method: 'POST', headers: { 'X-Clave': clave } });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) { localStorage.removeItem('golf-worker-clave'); throw new Error('clave no válida'); }
     if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  };
+  btn.disabled = true; msg.textContent = 'Consultando Arccos…';
+  const partes = [];
+  let guardado = false, otraVez = false;
+  try {
+    const j = await llamar('/actualizar');
     localStorage.setItem('golf-worker-clave', clave);
     const n = (j.cargadas || []).length, c = (j.actualizadas || []).length;
-    if (!j.guardado) { msg.textContent = 'Sin vueltas nuevas ni corregidas (última en Arccos: ' + (j.ultimaArccos || '—') + ').'; return; }
-    localStorage.setItem('golf-datos-v', '-' + Date.now());
-    const partes = [];
     if (n) partes.push(n + ' vuelta(s) nueva(s)');
     if (c) partes.push(c + ' corregida(s) (' + j.actualizadas.map(v => v.fecha).join(', ') + ')');
-    if (!partes.length) partes.push('golpes de los palos');
-    const pp = j.palos && j.palos.pendientes;
-    msg.textContent = partes.join(' y ') + ' guardado(s)' + (pp ? ' (faltan ' + pp + ' vuelta(s) en Mi Bolsa: pulsa otra vez)' : '') + (j.pendientes ? ', quedan ' + j.pendientes + ' (pulsa otra vez)' : '') +
-      '. GitHub Pages tarda 1-2 minutos en publicarlas; luego recarga la página.';
-  } catch (e) {
-    msg.textContent = 'Error: ' + e.message;
-  } finally { btn.disabled = false; }
+    if (j.guardado && !n && !c) partes.push('golpes de los palos');
+    if (j.pendientes || (j.palos && j.palos.pendientes)) otraVez = true;
+    guardado = guardado || j.guardado;
+  } catch (e) { partes.push('Arccos: error (' + e.message + ')'); }
+  try {
+    msg.textContent = 'Consultando la RFEG…';
+    const k = await llamar('/actualizar-rfeg');
+    if (k.guardado) partes.push(k.cargadas.length + ' vuelta(s) oficial(es) RFEG, hándicap ' + k.handicap);
+    if (k.pendientes) otraVez = true;
+    guardado = guardado || k.guardado;
+  } catch (e) { partes.push('RFEG: error (' + e.message + ')'); }
+  if (guardado) localStorage.setItem('golf-datos-v', '-' + Date.now());
+  msg.textContent = (partes.length ? partes.join(' · ') : 'Sin vueltas nuevas ni corregidas') +
+    (otraVez ? '. Quedan más: pulsa otra vez' : '') +
+    (guardado ? '. GitHub Pages tarda 1-2 minutos en publicarlas; luego recarga la página.' : '.');
+  btn.disabled = false;
 }
 
 // ── EXCLUSIONES (localStorage) ────────────────────────────────────

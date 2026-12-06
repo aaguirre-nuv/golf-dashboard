@@ -8,6 +8,6 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
-# Cada noche a las 04:17 (hora UTC).
+# Cada noche (hora UTC): Arccos a las 04:17 y la RFEG a las 04:47 (CRON_RFEG en worker.js).
 [triggers]
-crons = ["17 4 * * *"]
+crons = ["17 4 * * *", "47 4 * * *"]

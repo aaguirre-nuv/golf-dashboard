@@ -6,12 +6,14 @@
  * GitHub (rama main, que es la que sirve GitHub Pages). Hace lo mismo que arccos_extractor.py +
  * update_pars.py + update_holes.py + update_rounds.py, pero solo con las vueltas nuevas.
  *
- *   POST /actualizar   cabecera X-Clave = secreto CLAVE. Responde qué ha cargado y cuántas quedan.
+ *   POST /actualizar        cabecera X-Clave = secreto CLAVE. Responde qué ha cargado y cuántas quedan.
+ *   POST /actualizar-rfeg   igual, para la fase 3: vueltas oficiales de la RFEG -> data/handicap_rounds.json.
  *   GET  /estado       sin clave: última vuelta en Arccos y en el repo (sin datos personales).
  *   Tarea programada   cada noche (wrangler.toml), igual que /actualizar.
  *
  * Secretos (Cloudflare → Workers → golf-personal → Settings → Variables and Secrets):
- *   ARCCOS_EMAIL, ARCCOS_PASSWORD, GITHUB_TOKEN (fine-grained, Contents: write solo en golf-dashboard), CLAVE.
+ *   ARCCOS_EMAIL, ARCCOS_PASSWORD, RFEG_EMAIL, RFEG_PASSWORD, CLAVE y
+ *   GITHUB_TOKEN (fine-grained, Contents: write solo en golf-dashboard).
  *
  * Plan gratuito: unas 50 llamadas salientes por ejecución, así que carga como mucho MAX_VUELTAS vueltas
  * cada vez (3 llamadas por vuelta); si hay más, las siguientes entran en la próxima ejecución.
@@ -21,6 +23,7 @@ const REPO = 'aaguirre-nuv/golf-dashboard';
 const RAMA = 'main';
 const ORIGENES = ['https://aaguirre-nuv.github.io'];
 const MAX_VUELTAS = 12;
+const CRON_RFEG = '47 4 * * *';
 
 const ARC_AUTH = 'https://authentication.arccosgolf.com';
 const ARC_API = 'https://api.arccosgolf.com';
@@ -48,9 +51,10 @@ export default {
       if (url.pathname === '/estado' && request.method === 'GET') {
         return json(await estado(env), 200, cors);
       }
-      if (url.pathname === '/actualizar' && request.method === 'POST') {
+      if ((url.pathname === '/actualizar' || url.pathname === '/actualizar-rfeg') && request.method === 'POST') {
         if (!env.CLAVE || !iguales(request.headers.get('X-Clave') || '', env.CLAVE)) throw new Fallo(401, 'clave no válida');
-        return json(await actualizar(env, repoGitHub(env)), 200, cors);
+        const fn = url.pathname === '/actualizar' ? actualizar : actualizarRfeg;
+        return json(await fn(env, repoGitHub(env)), 200, cors);
       }
       return json({ error: 'no encontrado' }, 404, cors);
     } catch (e) {
@@ -59,8 +63,11 @@ export default {
     }
   },
 
+  // Dos tareas nocturnas (wrangler.toml): Arccos y, media hora después, la RFEG. Cada una en su propia
+  // ejecución, porque el plan gratuito limita las llamadas salientes por ejecución.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(actualizar(env, repoGitHub(env)).then(r => console.log(JSON.stringify(r)), e => console.error(String(e))));
+    const fn = event.cron === CRON_RFEG ? actualizarRfeg : actualizar;
+    ctx.waitUntil(fn(env, repoGitHub(env)).then(r => console.log(JSON.stringify(r)), e => console.error(String(e))));
   },
 };
 
@@ -211,6 +218,137 @@ async function estado(env) {
     ultimaRepo: enRepo,
     pendientes: lista.filter(v => v.isEnded === 'T' && !tengo.has(v.roundId)).length,
   };
+}
+
+/* ============================== RFEG: hándicap (build_handicap_data.py) ============================== */
+// Rutas leídas en el JavaScript de app.rfegolf.es (2026-12-06) y comprobadas con scripts/probar_login.py:
+//   POST /auth/login?realm=FED {username, password} -> cookies JWT (30 min) y JWT_REFRESH_TOKEN
+//   GET  /users/me -> federatedId
+//   GET  /federated/<id>/games?page=&pageSize=  y  /federated/<id>/games/<gameId>  (rfeg_download.py)
+// Estado en el repo:
+//   data/handicap_whs.json  todas las vueltas WHS con diferencial (sembrado con build_handicap_data.py)
+//   data/rfeg_juegos.json   gameId de las partidas ya vistas, tengan diferencial o no
+// Las vueltas nuevas se calculan con la misma fórmula que build_handicap_data.py y el Vc/Vs/par de
+// data/campos_simulator.json; config.json (asc_overrides, diferenciales_override) se respeta.
+const RF_API = 'https://api.rfegolf.es';
+const WHS_INICIO = '2020-11-01';
+const NOMBRES_RFEG = {"7739": "El Fresnillo - Naturavila", "7772": "La Faisanera Golf", "8818": "Layos", "8828": "Palomarejos Golf", "CBA2": "Infinitum Golf (Lumine)", "CM05": "Real Club de Golf La Herrería", "CM81": "Olivar de la Hinojosa", "CMA5": "Golf Santander", "CM03": "Real Club de Golf de Madrid", "CM52": "El Encín Golf", "CM60": "La Moraleja Golf", "CM61": "La Moraleja Golf", "CM06": "Club de Golf Soto de Viñuelas", "CM07": "Club de Golf Retamares", "CM11": "Club de Campo Villa de Madrid", "CM02": "Club de Golf Somosaguas", "7712": "Club de Golf La Herrería (9H)", "7705": "El Fresnillo 9H", "7743": "Club Deportivo Ávila", "7752": "Golf Barberán", "7765": "Golf Segovia", "7769": "Saldaña Golf", "8816": "Cabanillas Golf", "8834": "Golf Talavera", "8845": "New Club Cabanillas", "9901": "Golf Valdecañas", "9915": "Golf Calatayud", "AM17": "Golf Alicante", "AM25": "Costa Ballena Golf", "AM85": "Golf Benalup", "AM96": "Golf El Saler", "AMC3": "La Manga Club", "AMD5": "Golf Almería", "LV51": "Real Club de Golf El Prat", "MM01": "Real Club de Golf de Sevilla", "-F01": "Real Federación Española", "CMC8": "Circuito Liga Sin Campo", "CM00": "Liga Clubes Sin Campo", "cm00": "Campeonato de Madrid", "cm04": "Golf La Razón"};
+const BARRAS = { YELLOW: ['AMARILLAS', 'AMARILLA'], WHITE: ['BLANCAS', 'BLANCA'], RED: ['ROJAS', 'ROJA'], BLACK: ['NEGRAS', 'NEGRA'],
+  GREEN: ['VERDES', 'VERDE'], ORANGE: ['NARANJAS', 'NARANJA'] };
+const BARRAS_PAR = { YELLOW: ['AMARILLAS', 'AMARILLA'], WHITE: ['BLANCAS', 'BLANCA'], RED: ['ROJAS', 'ROJA'], BLUE: ['AZULES', 'AZUL'] };
+const MAX_PARTIDAS = 20;
+
+async function rfeg(env) {
+  if (!env.RFEG_EMAIL || !env.RFEG_PASSWORD) throw new Fallo(503, 'faltan RFEG_EMAIL y RFEG_PASSWORD');
+  const cab = { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json, text/plain, */*', 'Accept-Language': 'es',
+    Origin: 'https://app.rfegolf.es', Referer: 'https://app.rfegolf.es/' };
+  const r = await fetch(`${RF_API}/auth/login?realm=FED`, { method: 'POST', headers: { ...cab, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: env.RFEG_EMAIL, password: env.RFEG_PASSWORD }) });
+  if (!r.ok) throw new Fallo(502, `RFEG login: HTTP ${r.status}`);
+  const galletas = (typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : (r.headers.get('Set-Cookie') || '').split(/,(?=\s*[A-Za-z_]+=)/))
+    .map(c => c.split(';')[0].trim()).filter(c => /^(JWT|JWT_REFRESH_TOKEN)=/.test(c));
+  if (!galletas.length) throw new Fallo(502, 'RFEG login: sin cookie JWT');
+  const con = { headers: { ...cab, Cookie: galletas.join('; ') } };
+  const me = await pedir(`${RF_API}/users/me`, con, 'RFEG users/me');
+  const fid = me && me.federatedId;
+  if (!fid) throw new Fallo(502, 'RFEG: users/me sin federatedId');
+  return {
+    pagina: n => pedir(`${RF_API}/federated/${fid}/games?page=${n}&pageSize=10`, con, 'RFEG games'),
+    partida: id => pedir(`${RF_API}/federated/${fid}/games/${id}`, con, 'RFEG partida', true),
+  };
+}
+
+// Una partida de la RFEG -> fila WHS, como el bucle de build_handicap_data.py. null si no tiene diferencial.
+export function filaWhs(r, campos, config) {
+  const fecha = r.date || '';
+  if (fecha < WHS_INICIO) return null;
+  const sum = r.summary || {};
+  const bruto = sum.grossTotal, club = r.clubId || '', barra = r.teeColorType || 'YELLOW';
+  const campo = campos[club];
+  const tees = (campo && campo.tees) || [];
+  const busca = (mapa, defecto) => { const c = mapa[barra] || [barra]; return tees.find(t => c.some(x => (t.tee || '').toUpperCase().includes(x))) || defecto; };
+  const t = busca(BARRAS, tees.length === 1 ? tees[0] : tees.find(x => (x.tee || '').toUpperCase().includes('AMARILL')));
+  const vc = t ? t.vc : null, vs = t ? t.vs : null;
+  const tp = busca(BARRAS_PAR, null);
+  const par = tp ? tp.par : (tees.length ? tees[0].par : null);
+  const par9 = sum.parTotalAtHole9 || 0, par18 = sum.parTotalAtHole18 || 0;
+  const nueve = (par9 > 0 && par18 === 0) || (bruto && bruto < 45);
+  const stb = sum.scoreTotal, hj = r.playerHcp;
+  const asc = (config.asc_overrides || {})[fecha] || 0;
+  let dif;
+  if (fecha in (config.diferenciales_override || {})) dif = config.diferenciales_override[fecha];
+  else {
+    const rba = (par == null || hj == null || stb == null) ? null : par + hj + 36 - stb;
+    dif = (rba && vc && vs) ? redondeo1((rba - vc) * 113 / vs - asc) : null;
+  }
+  if (dif == null || dif < -3 || dif > 35) return null;
+  return { gameId: r.gameId, date: fecha, event: r.event || '', campo: NOMBRES_RFEG[club] || (campo && campo.name) || club, clubId: club,
+    tee: barra, gross: bruto, stableford: stb, playerHcp: hj, vc, vs, par, asc, diferencial: dif, hcpAfter: r.handicap, is_9holes: !!nueve };
+}
+
+// handicap_rounds.json a partir de todas las filas WHS, como el final de build_handicap_data.py.
+export function calcularHandicap(filas, hoy) {
+  const whs = filas.map((f, i) => [f, i]).sort((a, b) => (a[0].date < b[0].date ? 1 : a[0].date > b[0].date ? -1 : a[1] - b[1])).map(x => x[0]);
+  const cuentan = whs.slice(0, 20), resto = whs.slice(20);
+  const orden = cuentan.map((_, i) => i).sort((a, b) => cuentan[a].diferencial - cuentan[b].diferencial || a - b);
+  const mejores = new Set(orden.slice(0, 8));
+  const difs8 = [...mejores].sort((a, b) => a - b).map(i => cuentan[i].diferencial);
+  const base = difs8.length === 8 ? Number((difs8.reduce((a, b) => a + b, 0) / 8).toFixed(3)) : null;
+  const corte = new Date(Date.parse(hoy) - 365 * 864e5).toISOString().slice(0, 10);
+  const recientes = whs.filter(r => r.hcpAfter && r.date >= corte).map(r => r.hcpAfter);
+  const limpia = ({ gameId, ...r }) => r;
+  return {
+    currentHcp: base ? redondeo1(base) : null,
+    hcpBase: base,
+    lowest12m: recientes.length ? Math.min(...recientes) : null,
+    nCounting: cuentan.length,
+    nWithDif: whs.length,
+    best8Avg: base,
+    best8Difs: [...difs8].sort((a, b) => a - b),
+    rounds: cuentan.map((r, i) => ({ ...limpia(r), n: i + 1, inBest8: mejores.has(i), ranking: orden.indexOf(i) + 1, counting: true }))
+      .concat(resto.slice(0, 20).map((r, i) => ({ ...limpia(r), n: i + 21, inBest8: false, ranking: null, counting: false }))),
+  };
+}
+
+export async function actualizarRfeg(env, repo, opciones = {}) {
+  const fed = opciones.rfeg || await rfeg(env);
+  const filas = JSON.parse(await repo.leer('data/handicap_whs.json'));
+  const vistos = new Set(JSON.parse(await repo.leer('data/rfeg_juegos.json')));
+  // Partidas nuevas: de la más reciente hacia atrás, hasta dar con una página sin nada nuevo.
+  const nuevas = [];
+  for (let n = 0; n < 5; n++) {
+    const pg = await fed.pagina(n);
+    const datos = (pg && pg.data) || [];
+    const aqui = datos.filter(g => !vistos.has(g.gameId));
+    nuevas.push(...aqui);
+    if (aqui.length < datos.length || datos.length < 10) break;
+  }
+  const lote = nuevas.sort((a, b) => (a.date || '').localeCompare(b.date || '')).slice(0, opciones.max || MAX_PARTIDAS);
+  const resultado = { nuevasEncontradas: nuevas.length, pendientes: nuevas.length - lote.length, cargadas: [] };
+  if (!lote.length) return { ...resultado, guardado: false };
+
+  const campos = Object.fromEntries(JSON.parse(await repo.leer('data/campos_simulator.json')).map(c => [c.fedCode, c]));
+  const config = JSON.parse((await repo.leer('config.json', { opcional: true })) || '{}');
+  const conFila = new Set(filas.map(f => f.gameId));
+  for (const g of lote) {
+    const det = await fed.partida(g.gameId);
+    vistos.add(g.gameId);
+    if (!det) { resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin detalle' }); continue; }
+    const f = filaWhs({ ...det, gameId: g.gameId }, campos, config);
+    if (f && !conFila.has(f.gameId)) { filas.push(f); conFila.add(f.gameId); }
+    resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: f ? f.diferencial : null,
+      nota: f ? undefined : (campos[det.clubId] ? 'sin diferencial' : `campo ${det.clubId} sin valor de campo/slope en campos_simulator.json`) });
+  }
+  const hcp = calcularHandicap(filas, opciones.hoy || new Date().toISOString().slice(0, 10));
+  resultado.handicap = hcp.currentHcp;
+  const ficheros = {
+    'data/handicap_rounds.json': JSON.stringify(hcp, null, 2),
+    'data/handicap_whs.json': JSON.stringify(filas),
+    'data/rfeg_juegos.json': JSON.stringify([...vistos].sort((a, b) => a - b)),
+  };
+  const mensaje = `datos: ${lote.length} vuelta(s) oficial(es) de la RFEG (hándicap ${hcp.currentHcp})`;
+  const commit = opciones.simular ? null : await repo.guardar(ficheros, mensaje);
+  return { ...resultado, guardado: !opciones.simular, commit, ficheros: opciones.simular ? ficheros : undefined };
 }
 
 /* ============================== Arccos ============================== */
