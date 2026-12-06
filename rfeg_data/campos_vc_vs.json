@@ -1,0 +1,98 @@
+{
+  "7739": {
+    "id": "7739",
+    "legacyId": 229,
+    "name": "CLUB DEPORTIVO EL FRESNILLO",
+    "shortName": "EL FRESNILLO",
+    "address": "CARRETERA CTRA.CEBREROS,KM.3 S/N, AVILA, 05002, AVILA, CASTILLA Y LEON, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/naturavila_golf/naturavila_golf_main.jpg",
+    "golfCourses": 1,
+    "logo": "https://assets.rfeg.es/static/assets/static/clubes/naturavila_golf/naturavila_golf_logo.jpg",
+    "federationId": "7700",
+    "hasCompetitionCommittee": true
+  },
+  "7772": {
+    "id": "7772",
+    "legacyId": 885,
+    "name": "C.D. LA FAISANERA GOLF SEGOVIA",
+    "shortName": "LA FAISANERA",
+    "address": "CARRETERA CL-601 SEGOVIA A S. ILDEFONSO K.M. 7, PALAZUELOS DE ERESMA, 40194, SEGOVIA, CASTILLA Y LEON, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/cd_la_faisanera_golf_segovia/cd_la_faisanera_golf_segovia_main.jpg",
+    "golfCourses": 1,
+    "logo": "https://assets.rfeg.es/static/assets/static/clubes/cd_la_faisanera_golf_segovia/cd_la_faisanera_golf_segovia_logo.jpg",
+    "federationId": "7700",
+    "hasCompetitionCommittee": true
+  },
+  "8818": {
+    "id": "8818",
+    "legacyId": 259,
+    "name": "LAYOS CASA CAMPO S.A.",
+    "shortName": "LAYOS",
+    "address": "CRTA TOLEDO PIEDRAB K 12,500 S/N, LAYOS, 45123, TOLEDO, CASTILLA - LA MANCHA, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/layos_casa_campo_sa/layos_casa_campo_sa_main.jpg",
+    "golfCourses": 1,
+    "logo": "/PequeoFotografa/_t/_Logo_LOGO CAMPO DE GOLF DE LAYOS_JPG.jpg",
+    "federationId": "8800",
+    "hasCompetitionCommittee": true
+  },
+  "8828": {
+    "id": "8828",
+    "legacyId": 265,
+    "name": "PALOMAREJOS GOLF",
+    "shortName": "PALOMAREJOS",
+    "address": "CARRETERA N-V, KM. 113 (Tomar Salida 106 de la A5) , TALAVERA DE LA REINA, 45600, TOLEDO, CASTILLA - LA MANCHA, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/palomarejos_golf/palomarejos_golf_main.jpg",
+    "golfCourses": 1,
+    "logo": "/PequeoFotografa/_t/_Logo_LOGO 2022 500x500_png.jpg",
+    "federationId": "8800",
+    "hasCompetitionCommittee": true
+  },
+  "CBA2": {
+    "id": "CBA2",
+    "legacyId": 432,
+    "name": "INFINITUM",
+    "shortName": "INFINITUM",
+    "address": "CALLE Cami de Raco S/N, VILA-SECA, 43480, TARRAGONA, CATALUÑA, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/lumine_golf/lumine_golf_main.jpg",
+    "golfCourses": 1,
+    "logo": "https://assets.rfeg.es/static/assets/static/clubes/lumine_golf/lumine_golf_logo.jpg",
+    "federationId": "CB00",
+    "hasCompetitionCommittee": true
+  },
+  "CM05": {
+    "id": "CM05",
+    "legacyId": 437,
+    "name": "REAL CLUB DE GOLF LA HERRERIA",
+    "shortName": "LA HERRERIA",
+    "address": "CARRETERA Robledo de Chavela S/N, SAN LORENZO DE EL ESCORIAL, 28200, MADRID, COMUNIDAD DE MADRID, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/real_club_de_golf_la_herreria/real_club_de_golf_la_herreria_main.jpg",
+    "golfCourses": 1,
+    "logo": "https://assets.rfeg.es/static/assets/static/clubes/real_club_de_golf_la_herreria/real_club_de_golf_la_herreria_logo.jpg",
+    "federationId": "CM00",
+    "hasCompetitionCommittee": true
+  },
+  "CM81": {
+    "id": "CM81",
+    "legacyId": 458,
+    "name": "CLUB DE GOLF OLIVAR DE LA HINOJOSA",
+    "shortName": "OLI HINOJOSA",
+    "address": "CALLE VIA DE DUBLIN S/N CAMPO DE LAS NACIONES S/N, MADRID, 28042, MADRID, COMUNIDAD DE MADRID, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/club_de_golf_olivar_de_la_hinojosa/club_de_golf_olivar_de_la_hinojosa_main.jpg",
+    "golfCourses": 1,
+    "logo": "https://assets.rfeg.es/static/assets/static/clubes/club_de_golf_olivar_de_la_hinojosa/club_de_golf_olivar_de_la_hinojosa_logo.jpg",
+    "federationId": "CM00",
+    "hasCompetitionCommittee": true
+  },
+  "CMA5": {
+    "id": "CMA5",
+    "legacyId": 461,
+    "name": "GOLF SANTANDER S.A.",
+    "shortName": "GOLF SANTANDER",
+    "address": "AVENIDA CANTABRIA, S/N S/N, BOADILLA DEL MONTE, 28660, MADRID, COMUNIDAD DE MADRID, ESPAÑA",
+    "imgMain": "https://assets.rfeg.es/static/assets/static/clubes/golf_santander_sa/golf_santander_sa_main.jpg",
+    "golfCourses": 1,
+    "logo": "https://assets.rfeg.es/static/assets/static/clubes/golf_santander_sa/golf_santander_sa_logo.jpg",
+    "federationId": "CM00",
+    "hasCompetitionCommittee": true
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 108519,
+    "userId": 276065,
+    "status": "ACCEPTED",
+    "createdAt": "2026-05-16T05:30:44.383Z",
+    "expiresAt": "2026-05-16T08:30:44.383Z",
+    "closedAt": "2026-05-16T05:31:36.43Z",
+    "info": {
+      "type": "PASSWORD",
+      "updatable": true,
+      "password": ""
+    },
+    "createdBy": {
+      "id": 276065,
+      "name": "",
+      "realm": "FNT",
+      "federationId": null,
+      "clubId": null
+    },
+    "closedBy": {
+      "id": 276065,
+      "name": "",
+      "realm": "FNT",
+      "federationId": null,
+      "clubId": null
+    },
+    "order": null
+  }
+]

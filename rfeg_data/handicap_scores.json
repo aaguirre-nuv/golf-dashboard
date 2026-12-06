@@ -1,0 +1,74 @@
+[
+  {
+    "date": "2026-05-14",
+    "event": "FUNDACIÓN JIMENEZ DIAZ JUEVES 14/5/26 - LA HERRERIA",
+    "clubId": "CM05",
+    "handicap": 7.1
+  },
+  {
+    "date": "2026-04-30",
+    "event": "CUARTILLOS LIGA 2026 - TORNEO 3 - EL FRESNILLO",
+    "clubId": "7739",
+    "handicap": 7.1
+  },
+  {
+    "date": "2026-04-12",
+    "event": "TORNEO MYGOLF - EL FRESNILLO",
+    "clubId": "7739",
+    "handicap": 7.3
+  },
+  {
+    "date": "2026-04-12",
+    "event": "TORNEO MYGOLF - EL FRESNILLO",
+    "clubId": "7739",
+    "handicap": 7.3
+  },
+  {
+    "date": "2026-03-22",
+    "event": "CUARTILLOS LIGA 2026 - PALOMAREJOS",
+    "clubId": "8828",
+    "handicap": 7.3
+  },
+  {
+    "date": "2026-02-21",
+    "event": "CUARTILLOS LIGA 2026 - TORNEO 1 - SANTANDER GOLF",
+    "clubId": "CMA5",
+    "handicap": 7.2
+  },
+  {
+    "date": "2025-11-29",
+    "event": "CUARTILLOS CLUB DE GOLF -TORNEO 2025 OLIVAR - OLIVAR HINOJOSA - Olivar Hinojosa",
+    "clubId": "CM81",
+    "handicap": 7.2
+  },
+  {
+    "date": "2025-11-22",
+    "event": "TORNEO LOS CUARTILLOS  - LAYOS",
+    "clubId": "8818",
+    "handicap": 7.2
+  },
+  {
+    "date": "2025-10-18",
+    "event": "LOS CUARTILLOS - LA FAISANERA",
+    "clubId": "7772",
+    "handicap": 6.6
+  },
+  {
+    "date": "2025-09-21",
+    "event": "WAGC 2ª Cat 5.5 - 10.4  - Jornada 2 - INFINITUM- Lakes",
+    "clubId": "CBA2",
+    "handicap": 6.5
+  },
+  {
+    "date": "2025-09-20",
+    "event": "WAGC 2ª Cat 5.5 - 10.4  - Jornada 1 - INFINITUM HILLS + RUINS ALTERNATIVO",
+    "clubId": "CBA2",
+    "handicap": 6.5
+  },
+  {
+    "date": "2025-07-13",
+    "event": "TORNEO CUARTILLOS GOLF - PALOMAREJOS",
+    "clubId": "8828",
+    "handicap": 6.5
+  }
+]
