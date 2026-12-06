@@ -1,0 +1,14 @@
+# Tokens de Arccos, RFEG y GolfShot: nunca al repo (plantilla en secrets.example.json)
+secrets.json
+
+# Volcados HTML que generan los guiones de depuración y el scraper de GolfShot
+/rfeg_seccion.html
+/rfeg_herreria.html
+/golfshot_rounds.html
+golfshot_data/*.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
