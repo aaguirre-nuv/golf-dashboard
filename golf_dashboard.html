@@ -55,6 +55,9 @@ nav {
 .nav-link:hover { color:var(--text); background:var(--card2); }
 .nav-link.active { color:var(--gold); border-left-color:var(--gold); background:var(--card2); }
 .nav-link .icon { font-size:16px; width:20px; text-align:center; }
+.sync-bar { margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.sync-bar button { background:transparent; border:1px solid var(--border); color:var(--gold); padding:6px 12px; border-radius:6px; cursor:pointer; font:inherit; }
+.sync-bar button:disabled { opacity:.5; cursor:wait; }
 .nav-footer { padding:16px 20px; border-top:1px solid var(--border); color:var(--muted); font-size:10px; }
 
 /* MAIN */
@@ -772,6 +775,7 @@ tr.excluded-row td:last-child { text-decoration: none; }
     <div class="page-header">
       <h2>Resumen</h2>
       <p id="resumen-sub">Vista general de tu historial de golf</p>
+      <div class="sync-bar"><button id="sync-btn" onclick="actualizarDatos()">↻ Actualizar desde Arccos</button><span id="sync-msg"></span></div>
     </div>
     <div class="kpi-grid" id="kpi-grid"></div>
     <div class="card-grid">
@@ -1166,7 +1170,32 @@ function shortName(n) { return (CAMPOS_PAIS[n]||{}).short || n; }
 
 // ── GLOBALS (rellenos al cargar) ──────────────────────────────────
 let DATA=[], D18=[], D18_ARCCOS=[], CAMPOS_PAIS={}, HOLES_DATA={};
-const _v = new Date().toISOString().slice(0,10).replace(/-/g,'');
+const _v = new Date().toISOString().slice(0,10).replace(/-/g,'') + (localStorage.getItem('golf-datos-v') || ''); // golf-datos-v: tras «Actualizar», para no leer data/ de la caché
+
+// ── ACTUALIZAR DESDE ARCCOS (Worker golf-personal, worker/worker.js) ──
+const WORKER_URL = 'https://golf-personal.cuartillos-golf.workers.dev';
+async function actualizarDatos() {
+  const btn = document.getElementById('sync-btn'), msg = document.getElementById('sync-msg');
+  let clave = localStorage.getItem('golf-worker-clave');
+  if (!clave) {
+    clave = prompt('Clave del Worker (el secreto CLAVE de Cloudflare). Se guarda solo en este navegador.');
+    if (!clave) return;
+  }
+  btn.disabled = true; msg.textContent = 'Consultando Arccos…';
+  try {
+    const r = await fetch(WORKER_URL + '/actualizar', { method: 'POST', headers: { 'X-Clave': clave } });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { localStorage.removeItem('golf-worker-clave'); throw new Error('clave no válida'); }
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    localStorage.setItem('golf-worker-clave', clave);
+    if (!j.cargadas || !j.cargadas.length) { msg.textContent = 'Sin vueltas nuevas (última en Arccos: ' + (j.ultimaArccos || '—') + ').'; return; }
+    localStorage.setItem('golf-datos-v', '-' + Date.now());
+    msg.textContent = j.cargadas.length + ' vuelta(s) nueva(s) guardada(s)' + (j.pendientes ? ', quedan ' + j.pendientes + ' (pulsa otra vez)' : '') +
+      '. GitHub Pages tarda 1-2 minutos en publicarlas; luego recarga la página.';
+  } catch (e) {
+    msg.textContent = 'Error: ' + e.message;
+  } finally { btn.disabled = false; }
+}
 
 // ── EXCLUSIONES (localStorage) ────────────────────────────────────
 const EXCL_KEY = 'golf_excluded_ids';
