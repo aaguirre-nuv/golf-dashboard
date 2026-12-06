@@ -2,7 +2,7 @@
  * Worker «golf-personal» · actualiza los datos del dashboard de golf (Cloudflare Workers, plan gratuito).
  *
  * Fase 1: vueltas de Arccos -> data/rounds.json y data/holes.json (y las corregidas en Arccos, por
- *   data/arccos_sync.json), guardados en el repo con la API de
+ *   data/arccos_sync.json). Fase 2: sus golpes -> data/palos.json (data/palos_rondas.json dice cuáles lleva), guardados en el repo con la API de
  * GitHub (rama main, que es la que sirve GitHub Pages). Hace lo mismo que arccos_extractor.py +
  * update_pars.py + update_holes.py + update_rounds.py, pero solo con las vueltas nuevas.
  *
@@ -74,18 +74,29 @@ export default {
 const CORTE_SEMILLA = '2026-12-06T23:00:00Z';
 const ms = t => { const n = Date.parse(t || ''); return isNaN(n) ? 0 : n; };
 
+// Llamadas a Arccos por ejecución para vueltas (plan gratuito: 50 en total, y ~16 se van en entrar,
+// la lista, la bolsa y GitHub). Una vuelta nueva o corregida gasta 2 (detalle y pares); una vuelta
+// que solo falta en palos.json, 1 (detalle).
+const PRESUPUESTO = 34;
+
 export async function actualizar(env, repo, opciones = {}) {
-  const max = opciones.max || MAX_VUELTAS;
+  const max = Math.min(opciones.max || MAX_VUELTAS, Math.floor((opciones.presupuesto || PRESUPUESTO) / 2));
   const arc = await arccos(env);
   const lista = (await arc.vueltas()).filter(v => v.isEnded === 'T');
 
   const roundsTxt = await repo.leer('data/rounds.json');
   const holesTxt = await repo.leer('data/holes.json');
   const syncTxt = await repo.leer('data/arccos_sync.json', { opcional: true });
+  const palosTxt = await repo.leer('data/palos.json', { opcional: true });
+  const palosRondasTxt = await repo.leer('data/palos_rondas.json', { opcional: true });
   const rounds = JSON.parse(roundsTxt);
   const tengo = new Set(rounds.map(r => r.id));
   const sync = syncTxt ? JSON.parse(syncTxt) : {};
   const semilla = !syncTxt;
+  // palos.json solo se toca si existe palos_rondas.json (qué vueltas lleva ya dentro).
+  const conPalos = !!(palosTxt && palosRondasTxt);
+  const palos = conPalos ? JSON.parse(palosTxt) : null;
+  const enPalos = new Set(conPalos ? JSON.parse(palosRondasTxt) : []);
 
   // Vueltas corregidas en Arccos después de cargarlas, y vueltas que no están en el repo.
   const corregidas = lista.filter(v => tengo.has(v.roundId) && (semilla
@@ -94,6 +105,18 @@ export async function actualizar(env, repo, opciones = {}) {
   const nuevas = lista.filter(v => !tengo.has(v.roundId))
     .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
   const lote = corregidas.concat(nuevas).slice(0, max);
+
+  let infoClubs = null;
+  const clubs = async () => infoClubs || (infoClubs = infoPalos(await arc.bolsa(env.ARCCOS_BAG_ID || BOLSA)));
+  let palosCambia = false;
+  const meterEnPalos = async (det, corregida) => {
+    if (!conPalos) return;
+    const id = det.roundId;
+    if (corregida && enPalos.has(id)) quitarDePalos(palos, id, (det.startTime || '').slice(0, 10), rounds);
+    anadirAPalos(palos, golpesVuelta(det, await clubs()), id);
+    enPalos.add(id);
+    palosCambia = true;
+  };
 
   const filas = [], hoyos = {}, hechas = new Set();
   for (const v of lote) {
@@ -106,6 +129,21 @@ export async function actualizar(env, repo, opciones = {}) {
     hechas.add(v.roundId);
     const hs = hoyosVuelta(det, pares);
     if (hs.length) hoyos[fila.id] = hs;
+    await meterEnPalos(det, tengo.has(v.roundId));
+  }
+
+  // Vueltas del repo que aún no están en palos.json (p. ej. las cargadas antes de esta fase).
+  let palosPendientes = 0;
+  if (conPalos) {
+    const enArccos = new Set(lista.map(v => v.roundId));
+    const faltan = rounds.filter(r => !r.src && enArccos.has(r.id) && !enPalos.has(r.id) && !hechas.has(r.id))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const huecos = Math.max(0, (opciones.presupuesto || PRESUPUESTO) - 2 * lote.length);
+    for (const r of faltan.slice(0, huecos)) {
+      const det = await arc.detalle(r.id);
+      if (det) await meterEnPalos(det, false);
+    }
+    palosPendientes = Math.max(0, faltan.length - huecos);
   }
 
   // Sincronía: las procesadas, y las que ya estaban en el repo sin apuntar (salvo las que quedan por recargar).
@@ -123,8 +161,9 @@ export async function actualizar(env, repo, opciones = {}) {
     cargadas: cargadas.map(resumen),
     actualizadas: actualizadas.map(resumen),
     pendientes: corregidas.length + nuevas.length - lote.length,
+    palos: conPalos ? { vueltasEnPalos: enPalos.size, pendientes: palosPendientes } : 'sin palos_rondas.json',
   };
-  if (!filas.length && !syncCambia) return { ...resultado, guardado: false };
+  if (!filas.length && !syncCambia && !palosCambia) return { ...resultado, guardado: false };
 
   const ficheros = {};
   if (filas.length) {
@@ -135,11 +174,16 @@ export async function actualizar(env, repo, opciones = {}) {
     // holes.json se toca como texto, sin reescribirlo entero (es grande y el plan gratuito da poca CPU).
     ficheros['data/holes.json'] = ampliarObjetoJson(holesTxt, hoyos);
   }
-  ficheros['data/arccos_sync.json'] = JSON.stringify(nuevoSync);
+  if (syncCambia) ficheros['data/arccos_sync.json'] = JSON.stringify(nuevoSync);
+  if (palosCambia) {
+    ficheros['data/palos.json'] = JSON.stringify(cerrarPalos(palos, await clubs()));
+    ficheros['data/palos_rondas.json'] = JSON.stringify([...enPalos].sort((a, b) => a - b));
+  }
 
   const partes = [];
   if (cargadas.length) partes.push(`${cargadas.length} vuelta(s) nueva(s)`);
   if (actualizadas.length) partes.push(`${actualizadas.length} corregida(s) (${actualizadas.map(f => f.date).join(', ')})`);
+  if (palosCambia && !filas.length) partes.push('golpes en palos.json');
   const mensaje = partes.length ? `datos: ${partes.join(' y ')} de Arccos` : 'datos: sincronía con Arccos';
   const commit = opciones.simular ? null : await repo.guardar(ficheros, mensaje);
   return { ...resultado, guardado: !opciones.simular, commit, ficheros: opciones.simular ? ficheros : undefined };
@@ -179,6 +223,7 @@ export async function arccos(env) {
       return Array.isArray(j) ? j : (j.rounds || []);
     },
     detalle: id => get(`/users/${uid}/rounds/${id}`, 'Arccos vuelta', true),
+    bolsa: bag => get(`/users/${uid}/bags/${bag}`, 'Arccos bolsa'),
     async pares(id) {
       const j = await get(`/sga/getDashboardAnalysis/${uid}?goalHcp=-6&roundId=${id}`, 'Arccos pares', true);
       const hs = (j && ((j.overall && j.overall.holeScores) || j.holeScores)) || [];
@@ -231,6 +276,109 @@ export function hoyosVuelta(d, pares) {
     });
   }
   return out;
+}
+
+/* ============================== palos (update_palos.py) ============================== */
+// Bolsa de Arccos de la que salen los palos (la de arccos_data/clubs.json). Se puede cambiar con ARCCOS_BAG_ID.
+const BOLSA = '9486';
+// clubType de Arccos -> nombre; los hierros van del 5 al 11, donde 11 = PW.
+const NOMBRE_PALO = { 1: 'Driver', 2: '3M', 3: '5M', 35: '3H', 47: '50°', 5: '4i', 6: '5i', 7: '6i', 8: '7i', 9: '8i', 10: '9i',
+  11: 'PW', 42: 'PW', 43: 'AW', 52: '55°', 44: '55°', 56: '55°', 45: '60°', 12: 'Putter' };
+const CANONICO = { 52: 52, 44: 52, 56: 52, 11: 11, 42: 11 };
+const ORDEN_PALO = { Driver: 1, '3M': 2, '5M': 3, '3H': 4, '5i': 5, '6i': 6, '7i': 7, '8i': 8, '9i': 9, PW: 10,
+  AW: 11, '50°': 12, '55°': 13, '60°': 14, '4i': 15 };
+
+// round(x, 1) de Python: al decimal más próximo y, en empate exacto, al par.
+// Solo hay empate exacto si x acaba en ,25 o ,75 (los únicos ,x5 que existen tal cual en binario);
+// en el resto, toFixed redondea con el valor exacto, como Python.
+export function redondeo1(x) {
+  if (Number.isInteger(x * 4) && !Number.isInteger(x * 2)) { const f = Math.floor(x * 10); return (f % 2 === 0 ? f : f + 1) / 10; }
+  return Number(x.toFixed(1));
+}
+
+// Smart Distance: media del 70 % central (quita el 15 % de abajo y el de arriba).
+export function smartDistance(ds) {
+  if (!ds.length) return null;
+  const s = [...ds].sort((a, b) => a - b), n = s.length;
+  const media = v => redondeo1(v.reduce((a, b) => a + b, 0) / v.length);
+  if (n < 5) return media(s);
+  const corte = Math.max(1, Math.floor(n * 0.15));
+  const t = s.slice(corte, n - corte);
+  return t.length ? media(t) : media(s);
+}
+
+export function infoPalos(bolsa) {
+  const info = {};
+  for (const c of (bolsa && bolsa.clubs) || []) {
+    const tipo = CANONICO[c.clubType] ?? c.clubType;
+    const nombre = NOMBRE_PALO[tipo] || `T${tipo}`;
+    const make = c.clubMakeOther || `Make#${c.clubMakeId}`, model = c.clubModelOther || `Model#${c.clubModelId}`;
+    const fin = (c.endDate || '').slice(0, 10) || null;
+    info[String(c.clubId)] = { type: tipo, name: nombre, make, model, startDate: (c.startDate || '').slice(0, 10), endDate: fin,
+      active: !c.endDate, order: ORDEN_PALO[nombre] ?? 99, key: `${tipo}_${make}_${model}`.replace(/ /g, '_') };
+  }
+  return info;
+}
+
+// Golpes válidos de una vuelta: no ignorados, de 60 m o más, sin putter y con palo de la bolsa.
+export function golpesVuelta(det, info) {
+  const fecha = (det.startTime || '').slice(0, 10), out = [];
+  if (!fecha) return out;
+  for (const h of det.holes || []) {
+    if (!h) continue;
+    for (const g of h.shots || []) {
+      if (g.shouldIgnore === 'T' || !g.distance || g.distance < 60 || g.clubType === 12) continue;
+      const c = info[String(g.clubId)];
+      if (c) out.push({ club: c, dist: redondeo1(g.distance), fecha });
+    }
+  }
+  return out;
+}
+
+// Palos a los que se han añadido o quitado golpes: solo esos se reordenan y recalculan (poca CPU).
+const TOCADOS = new WeakSet();
+
+// Los golpes nuevos llevan el id de la vuelta como tercer elemento ([distancia, fecha, id]), para poder
+// quitarlos si la vuelta se corrige. El dashboard solo lee los dos primeros.
+export function anadirAPalos(palos, golpes, id) {
+  for (const g of golpes) {
+    const p = palos[g.club.key] || (palos[g.club.key] = { clubKey: g.club.key, shots: [] });
+    p.shots.push([g.dist, g.fecha, id]);
+    TOCADOS.add(p);
+  }
+}
+
+// Quita los golpes de una vuelta. Los antiguos (sin id) se quitan por fecha solo si ese día no hay
+// otra vuelta de Arccos, para no llevarse golpes de otra.
+export function quitarDePalos(palos, id, fecha, rounds) {
+  const solaEseDia = rounds.filter(r => !r.src && r.date === fecha).length <= 1;
+  for (const p of Object.values(palos)) {
+    const antes = p.shots.length;
+    p.shots = p.shots.filter(s => !(s[2] === id || (s.length < 3 && solaEseDia && s[1] === fecha)));
+    if (p.shots.length !== antes) TOCADOS.add(p);
+  }
+}
+
+const ordenados = v => { for (let i = 1; i < v.length; i++) if (v[i - 1][1] > v[i][1]) return false; return true; };
+
+// Recalcula nShots y smartAll, pone los datos del palo que da la bolsa y ordena como update_palos.py.
+export function cerrarPalos(palos, info) {
+  const meta = {};
+  for (const c of Object.values(info)) if (!meta[c.key] || c.startDate > meta[c.key].startDate) meta[c.key] = c;
+  const out = [];
+  for (const [k, p] of Object.entries(palos)) {
+    if (!p.shots.length) continue;
+    const m = meta[k];
+    const tocado = TOCADOS.has(p) || p.nShots == null;
+    const shots = !tocado || ordenados(p.shots) ? p.shots
+      : p.shots.map((s, i) => [s, i]).sort((a, b) => (a[0][1] < b[0][1] ? -1 : a[0][1] > b[0][1] ? 1 : a[1] - b[1])).map(x => x[0]);
+    const base = m ? { type: m.type, name: m.name, make: m.make, model: m.model, startDate: m.startDate, endDate: m.endDate, active: m.active, order: m.order }
+      : { type: p.type, name: p.name, make: p.make, model: p.model, startDate: p.startDate, endDate: p.endDate, active: p.active, order: p.order };
+    out.push([k, { clubKey: k, ...base, nShots: shots.length, smartAll: tocado ? smartDistance(shots.map(s => s[0])) : p.smartAll, shots }]);
+  }
+  out.sort((a, b) => (a[1].order ?? 99) - (b[1].order ?? 99) || (a[1].active ? 0 : 1) - (b[1].active ? 0 : 1) ||
+    ((a[1].startDate || '') < (b[1].startDate || '') ? -1 : (a[1].startDate || '') > (b[1].startDate || '') ? 1 : 0));
+  return Object.fromEntries(out);
 }
 
 // Añade o sustituye claves de un objeto JSON compacto sin parsearlo entero. Sirve para holes.json,

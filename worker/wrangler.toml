@@ -1,4 +1,4 @@
-# Worker «golf-personal»: actualiza data/ del dashboard con las vueltas de Arccos (worker.js).
+# Worker «golf-personal»: actualiza data/ del dashboard con las vueltas y los palos de Arccos (worker.js).
 # Desde la carpeta worker/:  npx wrangler deploy
 # Sin secretos aquí. Los secretos (ARCCOS_EMAIL, ARCCOS_PASSWORD, GITHUB_TOKEN, CLAVE) se ponen en el
 # panel de Cloudflare (Workers → golf-personal → Settings → Variables and Secrets) y viven solo allí.
