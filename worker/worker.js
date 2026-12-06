@@ -244,7 +244,7 @@ async function rfeg(env) {
     Origin: 'https://app.rfegolf.es', Referer: 'https://app.rfegolf.es/' };
   // redirect manual: si la RFEG pone las cookies en una redirección, fetch las perdería al seguirla.
   const r = await fetch(`${RF_API}/auth/login?realm=FED`, { method: 'POST', headers: { ...cab, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: env.RFEG_EMAIL, password: env.RFEG_PASSWORD }), redirect: 'manual' });
+    body: JSON.stringify({ username: env.RFEG_EMAIL.trim(), password: env.RFEG_PASSWORD.trim() }), redirect: 'manual' });
   const crudas = typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : (r.headers.get('Set-Cookie') || '').split(/,(?=\s*[A-Za-z_]+=)/);
   const galletas = crudas.map(c => c.split(';')[0].trim()).filter(c => /^(JWT|JWT_REFRESH_TOKEN)=/.test(c));
   if (!galletas.length) {
@@ -253,7 +253,8 @@ async function rfeg(env) {
     const info = { status: r.status, tipo: r.headers.get('Content-Type'), cookies: crudas.map(c => c.split('=')[0].trim()),
       cabeceras: [...r.headers.keys()], location: r.headers.get('Location'), cuerpo };
     console.log('RFEG login sin JWT', JSON.stringify(info));
-    throw new Fallo(502, 'RFEG login sin cookie JWT: ' + JSON.stringify(info));
+    // La RFEG contesta así (200 vacío, sin cookies) cuando el email o la contraseña no cuadran (medido el 2026-12-06).
+    throw new Fallo(502, `la RFEG no acepta el email o la contraseña de los secretos RFEG_EMAIL / RFEG_PASSWORD (el email del secreto tiene ${env.RFEG_EMAIL.trim().length} caracteres). Detalle: ` + JSON.stringify(info));
   }
   const con = { headers: { ...cab, Cookie: galletas.join('; ') } };
   const me = await pedir(`${RF_API}/users/me`, con, 'RFEG users/me');
@@ -364,7 +365,7 @@ export async function arccos(env) {
   if (!env.ARCCOS_EMAIL || !env.ARCCOS_PASSWORD) throw new Fallo(503, 'faltan ARCCOS_EMAIL y ARCCOS_PASSWORD');
   const k = await pedir(`${ARC_AUTH}/accessKeys`, {
     method: 'POST', headers: ARC_CAB,
-    body: JSON.stringify({ email: env.ARCCOS_EMAIL, password: env.ARCCOS_PASSWORD, signedInByFacebook: 'F' }),
+    body: JSON.stringify({ email: env.ARCCOS_EMAIL.trim(), password: env.ARCCOS_PASSWORD.trim(), signedInByFacebook: 'F' }),
   }, 'Arccos accessKeys');
   const t = await pedir(`${ARC_AUTH}/tokens`, {
     method: 'POST', headers: ARC_CAB, body: JSON.stringify({ userId: k.userId, accessKey: k.accessKey }),
