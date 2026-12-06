@@ -10,7 +10,7 @@ import { actualizar, arccos, filaVuelta, hoyosVuelta } from './worker.js';
 const salida = process.argv[2];
 if (!salida) { console.error('Falta la carpeta de salida'); process.exit(1); }
 const env = { ARCCOS_EMAIL: process.env.ARCCOS_EMAIL, ARCCOS_PASSWORD: process.env.ARCCOS_PASSWORD };
-const disco = { leer: p => readFile(p, 'utf8'), guardar: async () => { throw new Error('no se guarda en la prueba'); } };
+const disco = { leer: (p, o) => readFile(p, 'utf8').catch(e => { if (o && o.opcional && e.code === 'ENOENT') return null; throw e; }), guardar: async () => { throw new Error('no se guarda en la prueba'); } };
 
 // 1. Reproducir una vuelta ya cargada
 const rounds = JSON.parse(await disco.leer('data/rounds.json'));

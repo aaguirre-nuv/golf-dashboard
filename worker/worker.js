@@ -1,7 +1,8 @@
 /**
  * Worker «golf-personal» · actualiza los datos del dashboard de golf (Cloudflare Workers, plan gratuito).
  *
- * Fase 1: vueltas de Arccos -> data/rounds.json y data/holes.json, guardados en el repo con la API de
+ * Fase 1: vueltas de Arccos -> data/rounds.json y data/holes.json (y las corregidas en Arccos, por
+ *   data/arccos_sync.json), guardados en el repo con la API de
  * GitHub (rama main, que es la que sirve GitHub Pages). Hace lo mismo que arccos_extractor.py +
  * update_pars.py + update_holes.py + update_rounds.py, pero solo con las vueltas nuevas.
  *
@@ -66,23 +67,35 @@ export default {
 /* ============================== actualización ============================== */
 
 // `repo` abstrae dónde se leen y guardan los ficheros: GitHub en el Worker, el disco en las pruebas.
+// data/arccos_sync.json guarda el lastModifiedTime de Arccos de cada vuelta cargada: si una vuelta se
+// corrige en Arccos después de cargarla, cambia esa fecha y la vuelta se vuelve a cargar.
+// La primera vez que no existe, se crea con lo que hay y se recargan las vueltas tocadas en Arccos
+// después de CORTE_SEMILLA (justo antes de la primera carga del Worker, el 2026-12-06).
+const CORTE_SEMILLA = '2026-12-06T23:00:00Z';
+const ms = t => { const n = Date.parse(t || ''); return isNaN(n) ? 0 : n; };
+
 export async function actualizar(env, repo, opciones = {}) {
   const max = opciones.max || MAX_VUELTAS;
   const arc = await arccos(env);
-  const lista = await arc.vueltas();
+  const lista = (await arc.vueltas()).filter(v => v.isEnded === 'T');
 
   const roundsTxt = await repo.leer('data/rounds.json');
   const holesTxt = await repo.leer('data/holes.json');
+  const syncTxt = await repo.leer('data/arccos_sync.json', { opcional: true });
   const rounds = JSON.parse(roundsTxt);
   const tengo = new Set(rounds.map(r => r.id));
+  const sync = syncTxt ? JSON.parse(syncTxt) : {};
+  const semilla = !syncTxt;
 
-  // Vueltas acabadas que no están en el repo, de la más antigua a la más reciente.
-  const nuevas = lista
-    .filter(v => v.isEnded === 'T' && !tengo.has(v.roundId))
+  // Vueltas corregidas en Arccos después de cargarlas, y vueltas que no están en el repo.
+  const corregidas = lista.filter(v => tengo.has(v.roundId) && (semilla
+    ? ms(v.lastModifiedTime) >= ms(CORTE_SEMILLA)
+    : sync[v.roundId] && ms(v.lastModifiedTime) > ms(sync[v.roundId])));
+  const nuevas = lista.filter(v => !tengo.has(v.roundId))
     .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
-  const lote = nuevas.slice(0, max);
+  const lote = corregidas.concat(nuevas).slice(0, max);
 
-  const filas = [], hoyosNuevos = {};
+  const filas = [], hoyos = {}, hechas = new Set();
   for (const v of lote) {
     const det = await arc.detalle(v.roundId);
     if (!det) continue;
@@ -90,27 +103,46 @@ export async function actualizar(env, repo, opciones = {}) {
     if (!fila) continue;
     const pares = await arc.pares(v.roundId);
     filas.push(fila);
+    hechas.add(v.roundId);
     const hs = hoyosVuelta(det, pares);
-    if (hs.length) hoyosNuevos[fila.id] = hs;
+    if (hs.length) hoyos[fila.id] = hs;
   }
 
+  // Sincronía: las procesadas, y las que ya estaban en el repo sin apuntar (salvo las que quedan por recargar).
+  const nuevoSync = { ...sync };
+  for (const v of lista) {
+    if (hechas.has(v.roundId) || (tengo.has(v.roundId) && !(v.roundId in sync) && !corregidas.includes(v))) nuevoSync[v.roundId] = v.lastModifiedTime || null;
+  }
+  const syncCambia = JSON.stringify(nuevoSync) !== JSON.stringify(sync);
+
+  const cargadas = filas.filter(f => !tengo.has(f.id)), actualizadas = filas.filter(f => tengo.has(f.id));
+  const resumen = f => ({ fecha: f.date, campo: f.course, golpes: f.shots });
   const resultado = {
     ultimaArccos: (lista.map(v => v.startTime || '').sort().pop() || '').slice(0, 10) || null,
     nuevasEncontradas: nuevas.length,
-    cargadas: filas.map(f => ({ fecha: f.date, campo: f.course, golpes: f.shots })),
-    pendientes: nuevas.length - lote.length,
+    cargadas: cargadas.map(resumen),
+    actualizadas: actualizadas.map(resumen),
+    pendientes: corregidas.length + nuevas.length - lote.length,
   };
-  if (!filas.length) return { ...resultado, guardado: false };
+  if (!filas.length && !syncCambia) return { ...resultado, guardado: false };
 
-  // rounds.json: mismo formato y orden que update_rounds.py (más reciente primero, compacto).
-  const todas = rounds.concat(filas).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  const nuevoRounds = JSON.stringify(todas);
-  // holes.json se amplía como texto, sin reescribirlo entero (es grande y el plan gratuito da poca CPU).
-  const nuevoHoles = ampliarObjetoJson(holesTxt, hoyosNuevos);
+  const ficheros = {};
+  if (filas.length) {
+    // rounds.json: mismo formato y orden que update_rounds.py (más reciente primero, compacto).
+    const fuera = new Set(filas.map(f => f.id));
+    const todas = rounds.filter(r => !fuera.has(r.id)).concat(filas).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    ficheros['data/rounds.json'] = JSON.stringify(todas);
+    // holes.json se toca como texto, sin reescribirlo entero (es grande y el plan gratuito da poca CPU).
+    ficheros['data/holes.json'] = ampliarObjetoJson(holesTxt, hoyos);
+  }
+  ficheros['data/arccos_sync.json'] = JSON.stringify(nuevoSync);
 
-  const mensaje = `datos: ${filas.length} vuelta(s) nueva(s) de Arccos (${filas[0].date} a ${filas[filas.length - 1].date})`;
-  const commit = opciones.simular ? null : await repo.guardar({ 'data/rounds.json': nuevoRounds, 'data/holes.json': nuevoHoles }, mensaje);
-  return { ...resultado, guardado: !opciones.simular, commit, ficheros: opciones.simular ? { 'data/rounds.json': nuevoRounds, 'data/holes.json': nuevoHoles } : undefined };
+  const partes = [];
+  if (cargadas.length) partes.push(`${cargadas.length} vuelta(s) nueva(s)`);
+  if (actualizadas.length) partes.push(`${actualizadas.length} corregida(s) (${actualizadas.map(f => f.date).join(', ')})`);
+  const mensaje = partes.length ? `datos: ${partes.join(' y ')} de Arccos` : 'datos: sincronía con Arccos';
+  const commit = opciones.simular ? null : await repo.guardar(ficheros, mensaje);
+  return { ...resultado, guardado: !opciones.simular, commit, ficheros: opciones.simular ? ficheros : undefined };
 }
 
 async function estado(env) {
@@ -201,16 +233,20 @@ export function hoyosVuelta(d, pares) {
   return out;
 }
 
-// Añade claves a un objeto JSON compacto sin parsearlo entero. No pisa claves que ya estén.
+// Añade o sustituye claves de un objeto JSON compacto sin parsearlo entero. Sirve para holes.json,
+// cuyos valores son listas de objetos planos (sin corchetes dentro).
 export function ampliarObjetoJson(txt, nuevos) {
-  const trozos = Object.entries(nuevos)
-    .filter(([k]) => !txt.includes(`"${k}":`))
-    .map(([k, v]) => `${JSON.stringify(String(k))}:${JSON.stringify(v)}`);
+  const trozos = [];
+  for (const [k, v] of Object.entries(nuevos)) {
+    const clave = JSON.stringify(String(k)), valor = JSON.stringify(v);
+    const re = new RegExp(clave.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':\\[[^\\]]*\\]');
+    if (re.test(txt)) txt = txt.replace(re, () => `${clave}:${valor}`);
+    else trozos.push(`${clave}:${valor}`);
+  }
   if (!trozos.length) return txt;
   const fin = txt.lastIndexOf('}');
   const cuerpo = txt.slice(0, fin).trimEnd();
-  const vacio = cuerpo.endsWith('{');
-  return cuerpo + (vacio ? '' : ',') + trozos.join(',') + '}';
+  return cuerpo + (cuerpo.endsWith('{') ? '' : ',') + trozos.join(',') + '}';
 }
 
 /* ============================== GitHub ============================== */
@@ -225,9 +261,10 @@ function repoGitHub(env) {
   let base = null; // commit desde el que se lee y sobre el que se guarda
   const gh = (ruta, init, nombre) => pedir(API + ruta, { ...init, headers: { ...cab(), ...(init && init.headers) } }, nombre);
   return {
-    async leer(path) {
+    async leer(path, { opcional } = {}) {
       if (!base) base = (await gh(`/git/ref/heads/${RAMA}`, {}, 'GitHub ref')).object.sha;
       const r = await fetch(`${API}/contents/${path}?ref=${base}`, { headers: { ...cab(), Accept: 'application/vnd.github.raw' } });
+      if (r.status === 404 && opcional) return null;
       if (!r.ok) throw new Fallo(502, `GitHub ${path}: HTTP ${r.status}`);
       return r.text();
     },

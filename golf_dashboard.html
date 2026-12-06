@@ -1188,9 +1188,13 @@ async function actualizarDatos() {
     if (r.status === 401) { localStorage.removeItem('golf-worker-clave'); throw new Error('clave no válida'); }
     if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
     localStorage.setItem('golf-worker-clave', clave);
-    if (!j.cargadas || !j.cargadas.length) { msg.textContent = 'Sin vueltas nuevas (última en Arccos: ' + (j.ultimaArccos || '—') + ').'; return; }
+    const n = (j.cargadas || []).length, c = (j.actualizadas || []).length;
+    if (!n && !c) { msg.textContent = 'Sin vueltas nuevas ni corregidas (última en Arccos: ' + (j.ultimaArccos || '—') + ').'; return; }
     localStorage.setItem('golf-datos-v', '-' + Date.now());
-    msg.textContent = j.cargadas.length + ' vuelta(s) nueva(s) guardada(s)' + (j.pendientes ? ', quedan ' + j.pendientes + ' (pulsa otra vez)' : '') +
+    const partes = [];
+    if (n) partes.push(n + ' vuelta(s) nueva(s)');
+    if (c) partes.push(c + ' corregida(s) (' + j.actualizadas.map(v => v.fecha).join(', ') + ')');
+    msg.textContent = partes.join(' y ') + ' guardada(s)' + (j.pendientes ? ', quedan ' + j.pendientes + ' (pulsa otra vez)' : '') +
       '. GitHub Pages tarda 1-2 minutos en publicarlas; luego recarga la página.';
   } catch (e) {
     msg.textContent = 'Error: ' + e.message;
