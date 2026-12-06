@@ -1170,6 +1170,7 @@ function shortName(n) { return (CAMPOS_PAIS[n]||{}).short || n; }
 
 // ── GLOBALS (rellenos al cargar) ──────────────────────────────────
 let DATA=[], D18=[], D18_ARCCOS=[], CAMPOS_PAIS={}, HOLES_DATA={};
+const NC = { cache: 'no-cache' }; // el navegador pregunta siempre a GitHub Pages si data/ ha cambiado (respuesta 304 si no), así nunca muestra datos viejos
 const _v = new Date().toISOString().slice(0,10).replace(/-/g,'') + (localStorage.getItem('golf-datos-v') || ''); // golf-datos-v: tras «Actualizar», para no leer data/ de la caché
 
 // ── ACTUALIZAR DESDE ARCCOS (Worker golf-personal, worker/worker.js) ──
@@ -2264,7 +2265,7 @@ let _bolsaWindow = 'all';
 async function initMiBolsa() {
   if (PALOS_DATA) { renderBolsa(); return; }
   try {
-    PALOS_DATA = await (await fetch('data/palos.json?v='+_v)).json();
+    PALOS_DATA = await (await fetch('data/palos.json?v='+_v, NC)).json();
     renderBolsa();
   } catch(e) {
     document.getElementById('bolsa-content').innerHTML =
@@ -2418,15 +2419,15 @@ async function init() {
 
   try {
     const [rRes, cRes] = await Promise.all([
-      fetch('data/rounds.json?v='+_v),
-      fetch('data/campos.json?v='+_v),
+      fetch('data/rounds.json?v='+_v, NC),
+      fetch('data/campos.json?v='+_v, NC),
     ]);
     const rawRounds = await rRes.json();
     CAMPOS_PAIS = await cRes.json();
 
     // Intentar cargar holes y excluded (opcionales)
-    try { HOLES_DATA = await (await fetch('data/holes.json?v='+_v)).json(); } catch(e) {}
-    try { const excl = await (await fetch('data/excluded.json?v='+_v)).json(); excl.forEach(id=>EXCLUDED_IDS.add(id)); } catch(e) {}
+    try { HOLES_DATA = await (await fetch('data/holes.json?v='+_v, NC)).json(); } catch(e) {}
+    try { const excl = await (await fetch('data/excluded.json?v='+_v, NC)).json(); excl.forEach(id=>EXCLUDED_IDS.add(id)); } catch(e) {}
 
     DATA = mergeRounds(rawRounds).sort((a,b)=>b.date.localeCompare(a.date));
     loadExclusions();
@@ -2461,8 +2462,8 @@ async function initHandicap() {
   if (HCP_DATA) { renderHandicap(); return; }
   try {
     const [hd, cs] = await Promise.all([
-      fetch('data/handicap_rounds.json?v='+_v).then(r => r.json()),
-      fetch('data/campos_simulator.json?v='+_v).then(r => r.json()),
+      fetch('data/handicap_rounds.json?v='+_v, NC).then(r => r.json()),
+      fetch('data/campos_simulator.json?v='+_v, NC).then(r => r.json()),
     ]);
     HCP_DATA = hd; CAMPOS_SIM = cs;
     renderHandicap();
