@@ -242,12 +242,19 @@ async function rfeg(env) {
   if (!env.RFEG_EMAIL || !env.RFEG_PASSWORD) throw new Fallo(503, 'faltan RFEG_EMAIL y RFEG_PASSWORD');
   const cab = { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json, text/plain, */*', 'Accept-Language': 'es',
     Origin: 'https://app.rfegolf.es', Referer: 'https://app.rfegolf.es/' };
+  // redirect manual: si la RFEG pone las cookies en una redirección, fetch las perdería al seguirla.
   const r = await fetch(`${RF_API}/auth/login?realm=FED`, { method: 'POST', headers: { ...cab, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: env.RFEG_EMAIL, password: env.RFEG_PASSWORD }) });
-  if (!r.ok) throw new Fallo(502, `RFEG login: HTTP ${r.status}`);
-  const galletas = (typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : (r.headers.get('Set-Cookie') || '').split(/,(?=\s*[A-Za-z_]+=)/))
-    .map(c => c.split(';')[0].trim()).filter(c => /^(JWT|JWT_REFRESH_TOKEN)=/.test(c));
-  if (!galletas.length) throw new Fallo(502, 'RFEG login: sin cookie JWT');
+    body: JSON.stringify({ username: env.RFEG_EMAIL, password: env.RFEG_PASSWORD }), redirect: 'manual' });
+  const crudas = typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : (r.headers.get('Set-Cookie') || '').split(/,(?=\s*[A-Za-z_]+=)/);
+  const galletas = crudas.map(c => c.split(';')[0].trim()).filter(c => /^(JWT|JWT_REFRESH_TOKEN)=/.test(c));
+  if (!galletas.length) {
+    // Diagnóstico sin datos personales: estado, tipo, nombres de cookies y de cabeceras, y el principio del cuerpo.
+    const cuerpo = (await r.text().catch(() => '')).replace(/eyJ[\w.-]+/g, '***').slice(0, 160);
+    const info = { status: r.status, tipo: r.headers.get('Content-Type'), cookies: crudas.map(c => c.split('=')[0].trim()),
+      cabeceras: [...r.headers.keys()], location: r.headers.get('Location'), cuerpo };
+    console.log('RFEG login sin JWT', JSON.stringify(info));
+    throw new Fallo(502, 'RFEG login sin cookie JWT: ' + JSON.stringify(info));
+  }
   const con = { headers: { ...cab, Cookie: galletas.join('; ') } };
   const me = await pedir(`${RF_API}/users/me`, con, 'RFEG users/me');
   const fid = me && me.federatedId;
