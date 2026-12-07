@@ -2852,9 +2852,10 @@ function loadCampo(courseName) {
     }).join('');
     holesSection =
       '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">'+parTypeCards+'</div>'
-      +'<div class="card" style="padding:12px;margin-bottom:12px;height:170px;position:relative">'
-        +'<div style="'+CG+';font-size:16px;'+GOLD2s+';margin-bottom:6px">S/Par por a\u00f1o</div>'
-        +'<canvas id="campo-chart-year" style="height:130px"></canvas>'
+      +'<div class="card" style="padding:12px;margin-bottom:12px;height:196px;position:relative">'
+        +'<div style="'+CG+';font-size:16px;'+GOLD2s+';margin-bottom:2px">S/Par por a\u00f1o</div>'
+        +'<div style="font-size:11px;color:var(--muted);margin-bottom:6px">golpes sobre par \u00b7 n\u00ba de vueltas bajo cada a\u00f1o</div>'
+        +'<canvas id="campo-chart-year" style="height:140px"></canvas>'
       +'</div>'
       +'<div style="'+CG+';font-size:17px;'+GOLD2s+';margin-bottom:8px">Estad\u00edsticas por hoyo</div>'
       +mcHoleStatsHTML()
@@ -2882,12 +2883,6 @@ function loadCampo(courseName) {
     +'<div class="kpi" style="padding:12px 10px;text-align:center"><div class="kpi-label">Prom. S/Par</div><div class="kpi-val" style="font-size:28px;color:'+(parseFloat(avgOu)<=0?'var(--green2)':'var(--red)')+'">'+((parseFloat(avgOu)>0)?'+':'')+avgOu+'</div><div class="kpi-sub">scoring avg</div></div>'
     +'<div class="kpi" style="padding:12px 10px;text-align:center"><div class="kpi-label">Mejor</div><div class="kpi-val" style="font-size:28px">'+((bestOu>0)?'+':'')+bestOu+'</div><div class="kpi-sub">'+(bestR?bestR.date:'')+'</div></div>'
     +'</div>'
-    +'<div class="card" style="padding:14px;margin-bottom:12px;overflow-x:auto">'
-    +'<table style="width:100%;font-size:12px;border-collapse:collapse;white-space:nowrap">'
-    +'<tr><td></td>'+years.map(function(y){ return '<th style="padding:4px 10px;color:var(--muted);font-size:11px;text-align:center">'+y+'</th>'; }).join('')+'<th style="padding:4px 10px;color:var(--gold2);font-size:11px">Total</th></tr>'
-    +'<tr><td style="color:var(--muted);font-size:11px;padding:4px 6px"># Vueltas</td>'+years.map(function(y){ return '<td style="text-align:center;padding:4px 10px">'+byYear[y].n+'</td>'; }).join('')+'<td style="font-weight:700;text-align:center;padding:4px 10px">'+rondas.length+'</td></tr>'
-    +'<tr><td style="color:var(--muted);font-size:11px;padding:4px 6px">S/Par avg</td>'+yearTableRows+'<td style="font-weight:700;text-align:center;padding:4px 10px;color:'+(parseFloat(avgOu)<=0?'var(--green2)':'var(--red)')+'">'+((parseFloat(avgOu)>0)?'+':'')+avgOu+'</td></tr>'
-    +'</table></div>'
     +holesSection;
 
   setTimeout(function() {
@@ -2895,7 +2890,8 @@ function loadCampo(courseName) {
     if (ctx) {
       if (ctx._ch) ctx._ch.destroy();
       var yAvgs = years.map(function(y) { var o=byYear[y].ous; return o.length?(o.reduce(function(a,b){return a+b;},0)/o.length).toFixed(1):null; });
-      ctx._ch = new Chart(ctx, {type:'bar', data:{labels:years, datasets:[
+      var yLabels = years.map(function(y){ return [''+y, byYear[y].n+' v']; });
+      ctx._ch = new Chart(ctx, {type:'bar', data:{labels:yLabels, datasets:[
         {data:yAvgs, backgroundColor:yAvgs.map(function(v){return parseFloat(v)<=0?'#1E6A4788':'#BE3A2B88';}), borderRadius:3},
         {type:'line', data:yAvgs, borderColor:'#1E6A47', borderWidth:2, pointRadius:3, fill:false, tension:0.3}
       ]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
