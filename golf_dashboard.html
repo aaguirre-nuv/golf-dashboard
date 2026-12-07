@@ -1682,6 +1682,7 @@ const valueLabels = {
     ctx.textBaseline = 'bottom';
     const isBar = chart.config.type === 'bar';
     chart.data.datasets.forEach((ds,di)=>{
+      if (o.only!=null && di!==o.only) return;
       const meta = chart.getDatasetMeta(di);
       if (meta.hidden) return;
       const pts = meta.data || [];
@@ -2852,10 +2853,10 @@ function loadCampo(courseName) {
     }).join('');
     holesSection =
       '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">'+parTypeCards+'</div>'
-      +'<div class="card" style="padding:12px;margin-bottom:12px;height:196px;position:relative">'
-        +'<div style="'+CG+';font-size:16px;'+GOLD2s+';margin-bottom:2px">S/Par por a\u00f1o</div>'
-        +'<div style="font-size:11px;color:var(--muted);margin-bottom:6px">golpes sobre par \u00b7 n\u00ba de vueltas bajo cada a\u00f1o</div>'
-        +'<canvas id="campo-chart-year" style="height:140px"></canvas>'
+      +'<div class="card" style="padding:12px;margin-bottom:12px">'
+        +'<div style="'+CG+';font-size:16px;'+GOLD2s+';margin-bottom:2px">Por a\u00f1o</div>'
+        +'<div style="font-size:11px;color:var(--muted);margin-bottom:6px">barras: n\u00ba de vueltas \u00b7 l\u00ednea: golpes sobre par</div>'
+        +'<div style="height:200px;position:relative"><canvas id="campo-chart-year"></canvas></div>'
       +'</div>'
       +'<div style="'+CG+';font-size:17px;'+GOLD2s+';margin-bottom:8px">Estad\u00edsticas por hoyo</div>'
       +mcHoleStatsHTML()
@@ -2889,14 +2890,19 @@ function loadCampo(courseName) {
     var ctx = document.getElementById('campo-chart-year');
     if (ctx) {
       if (ctx._ch) ctx._ch.destroy();
-      var yAvgs = years.map(function(y) { var o=byYear[y].ous; return o.length?(o.reduce(function(a,b){return a+b;},0)/o.length).toFixed(1):null; });
-      var yLabels = years.map(function(y){ return [''+y, byYear[y].n+' v']; });
-      ctx._ch = new Chart(ctx, {type:'bar', data:{labels:yLabels, datasets:[
-        {data:yAvgs, backgroundColor:yAvgs.map(function(v){return parseFloat(v)<=0?'#1E6A4788':'#BE3A2B88';}), borderRadius:3},
-        {type:'line', data:yAvgs, borderColor:'#1E6A47', borderWidth:2, pointRadius:3, fill:false, tension:0.3}
-      ]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
-        scales:{x:{grid:{color:'#ECE7DC'},ticks:{color:'#6F6857',font:{size:10}}},
-                y:{grid:{color:'#ECE7DC'},ticks:{color:'#6F6857',font:{size:10}}}}}});
+      var yAvgs = years.map(function(y) { var o=byYear[y].ous; return o.length?+(o.reduce(function(a,b){return a+b;},0)/o.length).toFixed(1):null; });
+      var yCounts = years.map(function(y){ return byYear[y].n; });
+      var yLabels = years.map(function(y){ return "’"+(''+y).slice(2); });
+      ctx._ch = new Chart(ctx, {data:{labels:yLabels, datasets:[
+        {type:'bar', label:'Vueltas', data:yCounts, yAxisID:'yC', backgroundColor:'#CBB89A', borderRadius:3, order:2},
+        {type:'line', label:'S/Par avg', data:yAvgs, yAxisID:'yA', borderColor:'#1E6A47', backgroundColor:'#1E6A47', borderWidth:2, pointRadius:3, pointBackgroundColor:'#1E6A47', fill:false, tension:0.3, spanGaps:true, order:1}
+      ]}, options:{responsive:true, maintainAspectRatio:false,
+        layout:{padding:{top:12}},
+        plugins:{legend:{display:true,position:'top',labels:{color:'#6F6857',boxWidth:12,font:{size:11},usePointStyle:true}},
+                 valueLabels:{only:1, fmt:function(v){return (v>0?'+':'')+v;}}},
+        scales:{x:{grid:{display:false},ticks:{color:'#6F6857',font:{size:10},maxRotation:0,minRotation:0,autoSkip:false}},
+                yC:{position:'left',beginAtZero:true,grid:{color:'#ECE7DC'},ticks:{color:'#9a9484',font:{size:10},precision:0},title:{display:true,text:'vueltas',color:'#9a9484',font:{size:10}}},
+                yA:{position:'right',grid:{display:false},ticks:{color:'#1E6A47',font:{size:10},callback:function(v){return (v>0?'+':'')+v;}},title:{display:true,text:'S/Par',color:'#1E6A47',font:{size:10}}}}}});
     }
   }, 150);
 }
