@@ -1017,6 +1017,17 @@ body.rounds-edit .mr2-chev{display:none}
 .mix-pct{font-size:13px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .mix-n{font-size:11px;color:var(--muted);width:46px;text-align:right;font-variant-numeric:tabular-nums}
 .mix-note{margin-top:14px;font-size:12px;color:var(--muted)}
+/* Detalle por tipo de hoyo */
+.h3-sub{font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0}
+.par-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border)}
+.par-row:first-child{border-top:none;padding-top:4px}
+.par-k{width:56px;flex:0 0 auto}
+.par-k b{font-weight:700;font-size:14px;color:var(--text);display:block;line-height:1.2}
+.par-k span{font-size:11px;color:var(--muted)}
+.par-avg{font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;width:58px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.par-bar{display:flex;height:16px;border-radius:5px;overflow:hidden;flex:1;min-width:0}
+.par-leg{font-size:11px;color:var(--muted);margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+.par-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .mr2-nc{flex:0 0 auto;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--red);background:#f6e7e4;border:1px solid #e9cfc9;border-radius:6px;padding:2px 6px}
 
 </style>
@@ -1184,6 +1195,14 @@ body.rounds-edit .mr2-chev{display:none}
     <div class="card">
       <h3>Mezcla por hoyo</h3>
       <div id="mix-dist"></div>
+    </div>
+    <div class="card">
+      <h3>Golpes sobre par por tipo de hoyo</h3>
+      <div id="par-detail"></div>
+    </div>
+    <div class="card">
+      <h3>Evolución sobre par por tipo de hoyo <span class="h3-sub">· menos es mejor</span></h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="t-parevo"></canvas></div>
     </div>
 
     <div class="tr-sec">¿Cuándo y cuánto juegas?</div>
@@ -1721,8 +1740,9 @@ function barChart(id, labels, datasets, opts={}) {
 
 // ── RESUMEN ───────────────────────────────────────────────────────
 function renderOverviewCharts() {
-  // Cómo son tus vueltas (mezcla por hoyo)
+  // Cómo son tus vueltas (mezcla por hoyo + detalle por tipo de hoyo)
   renderMix();
+  renderParByType();
 
   // Últimas 20
   const last20 = D18.slice(0,20).reverse();
@@ -1768,6 +1788,41 @@ function renderMix() {
   const bar='<div class="mix-bar">'+segs.filter(s=>s[1]>0).map(s=>'<div style="width:'+pct(s[1]).toFixed(2)+'%;background:'+s[2]+'" title="'+s[0]+' '+pct(s[1]).toFixed(1)+'%"></div>').join('')+'</div>';
   const legend='<div class="mix-legend">'+segs.map(s=>'<div class="mix-li"><span class="mix-dot" style="background:'+s[2]+'"></span><span class="mix-name">'+s[0]+'</span><span class="mix-pct">'+pct(s[1]).toFixed(1)+'%</span><span class="mix-n">'+s[1]+'</span></div>').join('')+'</div>';
   host.innerHTML=bar+legend+'<div class="mix-note">Sobre '+tot.toLocaleString('es-ES')+' hoyos. Casi la mitad son pares; donde más golpes se van es en bogeys y dobles.</div>';
+}
+
+// Detalle por tipo de hoyo (Par 3/4/5): media sobre par + mezcla, y su evolución anual
+function renderParByType() {
+  const host = document.getElementById('par-detail');
+  const ok = new Set(DATA.filter(r=>r.holes>=17 && !EXCLUDED_IDS.has(r.id)).map(r=>r.id));
+  const yById = {}; DATA.forEach(r=>yById[r.id]=r.y);
+  const mk = ()=>({d:0,n:0,b:0,p:0,bo:0,pl:0});
+  const byPar = {3:mk(),4:mk(),5:mk()};
+  const yp = {};
+  Object.entries(HOLES_DATA).forEach(([rid,hs])=>{
+    if(!ok.has(+rid) && !ok.has(rid)) return; const y = yById[+rid]||yById[rid];
+    (hs||[]).forEach(h=>{ const par=h.par; if(!byPar[par]||!h.s) return; const x=h.s-par; const o=byPar[par];
+      o.d+=x; o.n++; if(x<=-1)o.b++; else if(x===0)o.p++; else if(x===1)o.bo++; else o.pl++;
+      yp[y]=yp[y]||{3:{d:0,n:0},4:{d:0,n:0},5:{d:0,n:0}}; if(yp[y][par]){ yp[y][par].d+=x; yp[y][par].n++; } });
+  });
+  const total = byPar[3].n+byPar[4].n+byPar[5].n;
+  if (host) {
+    if (!total) { host.innerHTML='<div style="color:var(--muted);font-size:13px">Aún no hay datos hoyo a hoyo.</div>'; }
+    else {
+      const avgCol = a => a<=0.5?'#1E6A47':a<=0.6?'#A3771E':'#BE3A2B';
+      const row = par => { const o=byPar[par]; if(!o.n) return ''; const a=o.d/o.n;
+        const seg=[['#C8102E',o.b],['#1E6A47',o.p],['#AEBCD6',o.bo],['#1B3A72',o.pl]];
+        const bar='<div class="par-bar">'+seg.map(s=>'<div style="width:'+(s[1]/o.n*100).toFixed(2)+'%;background:'+s[0]+'"></div>').join('')+'</div>';
+        return '<div class="par-row"><div class="par-k"><b>Par '+par+'</b><span>'+o.n+' h</span></div>'
+          +'<div class="par-avg" style="color:'+avgCol(a)+'">+'+a.toFixed(2)+'</div>'+bar+'</div>'; };
+      host.innerHTML = [5,4,3].map(row).join('')
+        +'<div class="par-leg"><span><i style="background:#C8102E"></i>birdie</span><span><i style="background:#1E6A47"></i>par</span><span><i style="background:#AEBCD6"></i>bogey</span><span><i style="background:#1B3A72"></i>doble+</span></div>';
+    }
+  }
+  // Evolución anual de la media sobre par por tipo
+  const yrs = Object.keys(yp).sort();
+  const line = (par,col) => ({label:'Par '+par, borderColor:col, backgroundColor:col+'15', fill:false, spanGaps:true,
+    data:yrs.map(y=>yp[y][par].n ? +(yp[y][par].d/yp[y][par].n).toFixed(2) : null)});
+  lineChart('t-parevo', yrs, [line(3,BLUE), line(4,GOLD), line(5,GREEN)], {y:{ticks:{callback:v=>'+'+v}}});
 }
 
 // ── PORTADA (inicio narrativo) ────────────────────────────────────
