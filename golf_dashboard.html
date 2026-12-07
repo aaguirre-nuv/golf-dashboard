@@ -1001,6 +1001,8 @@ td { padding: 10px 12px; font-variant-numeric: tabular-nums; }
 body.rounds-edit .mr2-excl-btn{display:block}
 body.rounds-edit .mr2-chev{display:none}
 .mr2-sneg{color:var(--green2)}.mr2-spos{color:var(--red)}.mr2-spar{color:var(--gold2)}
+.rr-note{margin:-6px 2px 14px;font-size:11.5px;color:var(--muted)}
+.mr2-nc{flex:0 0 auto;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--red);background:#f6e7e4;border:1px solid #e9cfc9;border-radius:6px;padding:2px 6px}
 
 </style>
 </head>
@@ -1536,7 +1538,23 @@ function toggleExclusion(roundId) {
   if (EXCLUDED_IDS.has(roundId)) EXCLUDED_IDS.delete(roundId);
   else EXCLUDED_IDS.add(roundId);
   localStorage.setItem(EXCL_KEY, JSON.stringify([...EXCLUDED_IDS]));
-  rebuildD18(); renderRounds(); updateExclBar();
+  rebuildD18();
+  // Las vistas que dependen de D18 cachean con guards: invalidarlas para que
+  // se recalculen con los datos cambiados (si no, Tendencias/Portada/Campos
+  // seguirían mostrando lo anterior).
+  invalidarVistas();
+  renderRounds(); updateExclBar();
+}
+// Resetea los guards de las páginas que dependen de las vueltas que computan
+// y vuelve a dibujar la que esté activa.
+function invalidarVistas() {
+  trendsInited = false; portadaInited = false; courseData = null;
+  const active = document.querySelector('.page.active');
+  const id = active ? active.id.replace('page-','') : '';
+  if (id==='trends')   initTrends();
+  if (id==='portada')  initPortada();
+  if (id==='courses')  initCourses();
+  if (id==='bests')    initBests();
 }
 function updateExclBar() {
   const bar = document.getElementById('excl-bar');
@@ -1924,12 +1942,13 @@ function rrBand(ou){ return ou<=-1?'#1E6A47':ou===0?'#A3771E':ou<=3?'#E0A23C':ou
 function rrCls(ou){ return ou<0?'mr2-sneg':ou>0?'mr2-spos':'mr2-spar'; }
 function renderRoundsMobile(rows){
   if(!rows.length) return '<div style="text-align:center;color:var(--muted);padding:40px 0">No hay vueltas con estos filtros.</div>';
-  // media de carrera (referencia estable para «vs media»)
-  const careerOu = DATA.filter(r=>r.holes>=17 && r.ou!=null).map(r=>r.ou);
+  // media de carrera (referencia estable para «vs media»); ignora las excluidas
+  const careerOu = DATA.filter(r=>r.holes>=17 && r.ou!=null && !EXCLUDED_IDS.has(r.id)).map(r=>r.ou);
   const careerAvg = careerOu.length ? careerOu.reduce((a,b)=>a+b,0)/careerOu.length : 0;
-  // resumen del conjunto filtrado (media/mejor sobre 18 hoyos completos, como el resto de la app)
-  const full = rows.filter(r=>r.holes>=17 && r.ou!=null);
-  const base = full.length ? full : rows.filter(r=>r.ou!=null);
+  // resumen del conjunto filtrado: media/mejor/racha sobre 18 hoyos que computan
+  const full = rows.filter(r=>r.holes>=17 && r.ou!=null && !EXCLUDED_IDS.has(r.id));
+  const base = full.length ? full : rows.filter(r=>r.ou!=null && !EXCLUDED_IDS.has(r.id));
+  const nExcl = rows.filter(r=>EXCLUDED_IDS.has(r.id)).length;
   const ous = base.map(r=>r.ou);
   const med = ous.length ? ous.reduce((a,b)=>a+b,0)/ous.length : null;
   const best = ous.length ? Math.min(...ous) : null;
@@ -1947,7 +1966,8 @@ function renderRoundsMobile(rows){
       +(best!=null?'<div class="rr-sum-k"><b>'+(best>0?'+':'')+best+'</b><span>Mejor</span></div>':'')
     +'</div>'
     +(spark?'<div class="rr-spark" title="Últimas vueltas">'+spark+'</div>':'')
-  +'</div>';
+  +'</div>'
+  +(nExcl?'<div class="rr-note">· '+nExcl+' '+(nExcl>1?'vueltas no computan':'vuelta no computa')+' en medias y estadísticas</div>':'');
 
   // agrupar por mes en el orden actual
   const groups=[]; let cur=null;
@@ -1955,8 +1975,8 @@ function renderRoundsMobile(rows){
 
   let html = sumBand;
   groups.forEach(g=>{
-    const gfull = g.items.filter(r=>r.holes>=17 && r.ou!=null);
-    const go = (gfull.length?gfull:g.items.filter(r=>r.ou!=null)).map(r=>r.ou);
+    const gfull = g.items.filter(r=>r.holes>=17 && r.ou!=null && !EXCLUDED_IDS.has(r.id));
+    const go = (gfull.length?gfull:g.items.filter(r=>r.ou!=null && !EXCLUDED_IDS.has(r.id))).map(r=>r.ou);
     const gmed = go.length ? go.reduce((a,b)=>a+b,0)/go.length : null;
     const gbest = gfull.length ? Math.min(...gfull.map(r=>r.ou)) : null;   // mejor vuelta (18h) del mes
     let bestMarked=false;
@@ -1976,7 +1996,8 @@ function renderRoundsMobile(rows){
         +'<div class="mr2-score"><b class="'+rrCls(r.ou)+'">'+ouS+'</b><small>'+(r.shots||'—')+' golpes</small></div>'
         +'<div class="mr2-body">'
           +'<div class="mr2-top">'+(isBest?'<span class="mr2-star" title="Mejor del mes">★</span>':'')
-            +'<span class="mr2-course">'+r.course+(r.src==='xls'?' <span style="font-size:9px;color:var(--muted)">XLS</span>':'')+'</span>'+vs+'</div>'
+            +'<span class="mr2-course">'+r.course+(r.src==='xls'?' <span style="font-size:9px;color:var(--muted)">XLS</span>':'')+'</span>'
+            +(excl?'<span class="mr2-nc">No computa</span>':'')+vs+'</div>'
           +'<div class="mr2-meta">'+r.date+' · '+r.holes+' hoyos</div>'
           +'<div class="mr2-stats">'
             +'<span><b>'+(r.putts||'—')+'</b> putts</span>'
