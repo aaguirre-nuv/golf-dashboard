@@ -18,3 +18,7 @@ probar_login_informe.json
 .shot.mjs
 _portada_proto.html
 srv.log
+
+# Caché local de wrangler (generado al desplegar el Worker; no va al repo)
+.wrangler/
+worker/.wrangler/
