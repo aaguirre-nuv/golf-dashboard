@@ -317,9 +317,9 @@ tr.excluded-row td:last-child { text-decoration: none; }
 .scorecard-tbl .row-par td { background: #e8f4ee; color: #1e5e3a; font-weight: 700; }
 .scorecard-tbl .row-avg td { background: var(--card); font-weight: 600; color: var(--text); }
 .scorecard-tbl .row-min td { background: var(--card2); color: var(--green2); }
-.scorecard-tbl .row-eagle td { background: #deeaf7; color: #006db3; }
-.scorecard-tbl .row-birdie td { background: #fde8ea; color: #c0392b; }
-.scorecard-tbl .row-bogey td { background: #f5f0e8; color: #6b5a3e; }
+.scorecard-tbl .row-eagle td { background: #f6ecd0; color: #8a5e00; }
+.scorecard-tbl .row-birdie td { background: #fde8ea; color: #C8102E; }
+.scorecard-tbl .row-bogey td { background: #eaeef6; color: #1B3A72; }
 .scorecard-tbl .col-subtotal { background: var(--card2) !important; font-weight: 700; }
 .scorecard-tbl .col-total { background: #e8e2d4 !important; font-weight: 700; }
 
@@ -532,11 +532,11 @@ tr.excluded-row td:last-child { text-decoration: none; }
 .pga-sc-legend { display:flex; gap:8px; flex-wrap:wrap; padding:8px 12px; border-bottom:1px solid var(--border); background:var(--card2); }
 .pga-sc-leg { display:flex; align-items:center; gap:4px; font-size:10px; color:var(--muted); }
 .pga-sc-dot { width:18px; height:18px; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; flex-shrink:0; }
-.pga-dot-eagle  { background:#006db3; color:#fff; border-radius:50%; }
-.pga-dot-birdie { background:#e8192c; color:#fff; border-radius:50%; }
-.pga-dot-par    { border:1.5px solid var(--border); color:var(--muted); }
-.pga-dot-bogey  { background:#3d3530; color:#fff; }
-.pga-dot-double { background:#1a0a00; color:#fff; outline:2px solid #555; outline-offset:1px; }
+.pga-dot-eagle  { background:#C98A00; color:#fff; border-radius:50%; }
+.pga-dot-birdie { background:#C8102E; color:#fff; border-radius:50%; }
+.pga-dot-par    { border:1.5px solid #C9D3E8; color:var(--muted); }
+.pga-dot-bogey  { background:#AEBCD6; color:#12285A; }
+.pga-dot-double { background:#1B3A72; color:#fff; }
 .pga-sc-half { padding:8px 10px; }
 .pga-sc-label { font-size:9px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:5px; }
 .pga-sc-row { display:flex; gap:2px; align-items:center; margin-bottom:2px; }
@@ -545,12 +545,12 @@ tr.excluded-row td:last-child { text-decoration: none; }
 .pga-sc-cell.ch { background:var(--card2); font-size:10px; font-weight:500; color:var(--muted); height:18px; }
 .pga-sc-cell.cp { background:transparent; font-size:10px; font-weight:500; color:var(--muted); height:18px; }
 .pga-sc-cell.cs { background:var(--card2); font-size:12px; color:var(--gold2); }
-.pga-sc-eagle  { background:#006db3; color:#fff; border-radius:50%; }
-.pga-sc-birdie { background:#e8192c; color:#fff; border-radius:50%; }
-.pga-sc-par    { border:1.5px solid var(--border); color:var(--text); background:transparent; }
-.pga-sc-bogey  { background:#3d3530; color:#fff; }
-.pga-sc-double { background:#1a0a00; color:#fff; outline:2px solid #555; outline-offset:1px; }
-.pga-sc-triple { background:#0d0500; color:#f0a0a0; outline:2px solid var(--red); outline-offset:1px; }
+.pga-sc-eagle  { background:#C98A00; color:#fff; border-radius:50%; }
+.pga-sc-birdie { background:#C8102E; color:#fff; border-radius:50%; }
+.pga-sc-par    { border:1.5px solid #C9D3E8; color:var(--text); background:transparent; }
+.pga-sc-bogey  { background:#AEBCD6; color:#12285A; }
+.pga-sc-double { background:#1B3A72; color:#fff; }
+.pga-sc-triple { background:#12285A; color:#fff; outline:2px solid #1B3A72; outline-offset:1px; }
 .pga-sc-unk    { background:var(--card2); color:var(--muted); }
 .pga-sc-divider { height:1px; background:var(--border); margin:0 10px; }
 .pga-sc-totrow { display:flex; justify-content:space-around; padding:10px 12px; border-top:2px solid var(--border); background:var(--card2); }
@@ -2279,11 +2279,11 @@ function showRoundDetail(roundId) {
 
     // ── NET SCORE CHART ──────────────────────────────────────
     function netColor(d) {
-      if(d<=-2) return '#006db3';
-      if(d===-1) return '#e8192c';
-      if(d===0)  return '#9a9186';
-      if(d===1)  return '#6b5a3e';
-      return '#1a0a00';
+      if(d<=-2) return '#C98A00';  // eagle (oro)
+      if(d===-1) return '#C8102E'; // birdie (rojo)
+      if(d===0)  return '#C9D3E8'; // par (sin barra)
+      if(d===1)  return '#AEBCD6'; // bogey (azul-gris)
+      return '#1B3A72';            // doble+ (azul marino)
     }
     var netVals = holes.map(function(h){ return h.par ? h.s-h.par : null; });
     var barColors = netVals.map(function(d){ return d!=null?netColor(d):'#ccc'; });
