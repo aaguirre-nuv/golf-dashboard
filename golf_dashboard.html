@@ -1140,15 +1140,9 @@ body.rounds-edit .mr2-chev{display:none}
       <h2>Tendencias</h2>
       <p>Evolución de tu juego a lo largo del tiempo</p>
     </div>
-    <div class="card-grid">
-      <div class="card">
-        <h3>Scoring por año</h3>
-        <div class="chart-wrap"><canvas id="chart-yearly"></canvas></div>
-      </div>
-      <div class="card">
-        <h3>Distribución de resultados</h3>
-        <div class="chart-wrap"><canvas id="chart-dist"></canvas></div>
-      </div>
+    <div class="card">
+      <h3>Distribución de resultados</h3>
+      <div class="chart-wrap"><canvas id="chart-dist"></canvas></div>
     </div>
     <div class="card">
       <h3>Últimas 20 vueltas</h3>
@@ -1659,9 +1653,12 @@ const valueLabels = {
       const meta = chart.getDatasetMeta(di);
       if (meta.hidden) return;
       const pts = meta.data || [];
+      // En series densas rotula ~8 valores repartidos (más los extremos),
+      // para que se lean sin amontonarse.
       const dense = pts.length > 14;
+      const step = dense ? Math.max(1, Math.round(pts.length/8)) : 1;
       pts.forEach((pt,i)=>{
-        if (dense && i!==0 && i!==pts.length-1) return;
+        if (dense && i!==0 && i!==pts.length-1 && i%step!==0) return;
         if (!pt) return;
         const n = Number(ds.data[i]);
         if (!isFinite(n)) return;
@@ -1706,13 +1703,6 @@ function barChart(id, labels, datasets, opts={}) {
 // ── RESUMEN ───────────────────────────────────────────────────────
 function renderOverviewCharts() {
   const ou18 = D18.map(r=>r.ou).filter(x=>x!=null);
-  // Scoring por año
-  const years = [...new Set(D18.map(r=>r.y))].sort();
-  const byY   = y => D18.filter(r=>r.y===y).map(r=>r.ou).filter(x=>x!=null);
-  lineChart('chart-yearly', years, [{label:'S/Par avg',
-    data:years.map(y=>+fmt(avg(byY(y)))), borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}],
-    {values:{fmt:v=>v.toFixed(1)}});
-
   // Distribución (sin +5+)
   const bins = {'-5+':0,'-4':0,'-3':0,'-2':0,'-1':0,'E':0,'+1':0,'+2':0,'+3':0,'+4':0,'+5+':0};
   ou18.forEach(v => {
