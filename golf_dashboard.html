@@ -166,15 +166,16 @@ td { padding:8px 10px; white-space:nowrap; }
 .badge-gold { background:#3d2e0a; color:var(--gold2); }
 
 /* YEAR TABLE */
-.yr-table { display:grid; grid-template-columns:auto auto repeat(12,1fr); gap:1px; font-size:11px; }
+.yr-table { display:grid; grid-template-columns:48px 36px repeat(12,minmax(32px,1fr)); gap:1px; font-size:11px; }
 .yr-cell {
   background:var(--card2); padding:6px 4px; text-align:center;
   min-width:32px; color:var(--muted);
 }
 .yr-cell.header { color:var(--muted); font-size:10px; }
-.yr-cell.yr-label { color:var(--gold2); font-weight:600; text-align:left; padding-left:8px; min-width:48px; }
-.yr-cell.yr-total { font-weight:700; color:#1E6A47; background:#eef4ef; border-right:2px solid #d7e4dc; min-width:34px; }
-.yr-cell.header.yr-total { color:var(--muted); font-weight:600; background:transparent; }
+.yr-cell.yr-label { color:var(--gold2); font-weight:600; text-align:left; padding-left:8px; position:sticky; left:0; z-index:3; background:var(--card); }
+.yr-cell.yr-total { font-weight:700; color:#1E6A47; background:#eef4ef; border-right:2px solid #d7e4dc; position:sticky; left:49px; z-index:3; }
+.yr-cell.header.yr-label { background:var(--card); }
+.yr-cell.header.yr-total { color:var(--muted); font-weight:600; background:var(--card); }
 .yr-cell.heat-low { background:#c8e6d8; color:#1e5e3a; }
 .yr-cell.heat-mid { background:#f5d48a; color:#7a5010; }
 .yr-cell.heat-high { background:#f0a090; color:#8b1a0a; }
