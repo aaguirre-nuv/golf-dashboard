@@ -946,6 +946,62 @@ td { padding: 10px 12px; font-variant-numeric: tabular-nums; }
 .pt-more{text-align:center;margin-top:14px}
 .pt-more span{color:var(--green2);font-weight:600;font-size:13px;border:1px solid var(--border2);padding:9px 16px;border-radius:999px;display:inline-block;cursor:pointer}
 
+/* ── VUELTA A VUELTA (rediseño) ─────────────────────────────────── */
+.rr-tools{display:flex;gap:8px;align-items:stretch;margin:4px 0 12px}
+.rr-search{flex:1;min-width:0;background:#fff;border:1px solid var(--border2);border-radius:12px;padding:11px 14px;font-size:14px;color:var(--text)}
+.rr-search::placeholder{color:var(--muted)}
+.rr-search:focus{outline:none;border-color:var(--green)}
+.rr-filtbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border2);border-radius:12px;padding:0 16px;font-size:14px;font-weight:600;color:var(--green2);cursor:pointer}
+.rr-filtbtn::before{content:'⚙';font-size:14px}
+.rr-filtbtn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.rr-chips{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.rr-chips::-webkit-scrollbar{display:none}
+.rr-chip{flex:0 0 auto;background:#fff;border:1px solid var(--border2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.rr-chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.rr-filters{background:#fff;border:1px solid var(--border2);border-radius:14px;padding:14px;margin-bottom:16px}
+.rr-filters-row{display:flex;gap:8px;flex-wrap:wrap}
+.rr-filters-row select{flex:1;min-width:130px;background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text)}
+.rr-edit{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted);cursor:pointer}
+.rr-edit input{width:16px;height:16px;accent-color:var(--green)}
+.rr-filters .excl-bar{margin-top:12px;margin-bottom:0}
+/* resumen + racha */
+.rr-sum{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 18px rgba(18,63,42,.18)}
+.rr-sum-stats{display:flex;gap:16px}
+.rr-sum-k{display:flex;flex-direction:column}
+.rr-sum-k b{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.rr-sum-k span{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.78;margin-top:5px}
+.rr-spark{display:flex;align-items:flex-end;gap:2px;height:34px;flex:0 0 auto}
+.rr-spark i{width:4px;border-radius:2px;display:block}
+/* cabecera de mes */
+.rr-mh{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 9px}
+.rr-mh-t{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:600;color:var(--green2)}
+.rr-mh-s{font-size:12px;color:var(--muted)}
+/* tarjeta */
+.mr2-card{position:relative;display:flex;align-items:stretch;background:#fff;border:1px solid var(--border2);border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 10px rgba(30,30,20,.05);cursor:pointer}
+.mr2-card:active{background:var(--card2)}
+.mr2-card.mr2-excl{opacity:.5}
+.mr2-accent{width:5px;flex:0 0 5px}
+.mr2-score{flex:0 0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;border-right:1px solid var(--border)}
+.mr2-score b{font-family:'Fraunces',Georgia,serif;font-size:25px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.mr2-score small{font-size:10px;color:var(--muted);margin-top:5px}
+.mr2-body{flex:1;min-width:0;padding:11px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.mr2-top{display:flex;align-items:center;gap:8px}
+.mr2-course{font-weight:700;font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.mr2-star{color:var(--gold);flex:0 0 auto;font-size:13px}
+.mr2-vs{flex:0 0 auto;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.mr2-vs.neg{color:var(--green2)}.mr2-vs.pos{color:var(--red)}
+.mr2-meta{font-size:11px;color:var(--muted)}
+.mr2-stats{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.mr2-stats b{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.mr2-stats b.g{color:var(--green2)}
+.mr2-right{display:flex;align-items:center;gap:4px;padding-right:10px}
+.mr2-chev{color:var(--border2);font-size:22px;line-height:1}
+.mr2-excl-btn{display:none;flex:0 0 auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--border2);background:#fff;color:var(--muted);cursor:pointer;font-size:14px;align-self:center;margin-right:8px}
+.mr2-excl-btn.on{background:#f0e8e8;border-color:var(--red);color:var(--red)}
+body.rounds-edit .mr2-excl-btn{display:block}
+body.rounds-edit .mr2-chev{display:none}
+.mr2-sneg{color:var(--green2)}.mr2-spos{color:var(--red)}.mr2-spar{color:var(--gold2)}
+
 </style>
 </head>
 <body>
@@ -1031,20 +1087,27 @@ td { padding: 10px 12px; font-variant-numeric: tabular-nums; }
       <h2>Vuelta a Vuelta</h2>
       <p id="rounds-count"></p>
     </div>
-    <div class="excl-bar" id="excl-bar" style="display:none">
-      <span id="excl-count"></span>
-      <button onclick="exportExcluded()">⬇ Exportar excluded.json</button>
-      <span style="color:var(--muted);font-size:11px">Excluidas de estadísticas y promedios, no de la tabla</span>
+    <div class="rr-tools">
+      <input id="f-course" class="rr-search" placeholder="Buscar campo…" oninput="renderRounds()">
+      <button class="rr-filtbtn" type="button" id="rr-filtbtn" onclick="toggleFilters()">Filtros</button>
     </div>
-    <div class="filter-bar">
-      <select id="f-pais" onchange="renderRounds()"><option value="">Todos los países</option></select>
-      <select id="f-year" onchange="renderRounds()"><option value="">Todos los años</option></select>
-      <select id="f-holes" onchange="renderRounds()">
-        <option value="">Todos los hoyos</option>
-        <option value="18">18 hoyos</option>
-        <option value="9">9 hoyos</option>
-      </select>
-      <input id="f-course" placeholder="Buscar campo..." oninput="renderRounds()" style="width:200px">
+    <div id="rr-chips" class="rr-chips"></div>
+    <div id="rr-filters" class="rr-filters" hidden>
+      <div class="rr-filters-row">
+        <select id="f-pais" onchange="renderRounds()"><option value="">Todos los países</option></select>
+        <select id="f-year" onchange="renderRounds();syncChips()"><option value="">Todos los años</option></select>
+        <select id="f-holes" onchange="renderRounds()">
+          <option value="">Todos los hoyos</option>
+          <option value="18">18 hoyos</option>
+          <option value="9">9 hoyos</option>
+        </select>
+      </div>
+      <label class="rr-edit"><input type="checkbox" id="f-edit" onchange="toggleEditMode(this.checked)"> Modo excluir vueltas de estadísticas</label>
+      <div class="excl-bar" id="excl-bar" style="display:none">
+        <span id="excl-count"></span>
+        <button onclick="exportExcluded()">⬇ Exportar excluded.json</button>
+        <span style="color:var(--muted);font-size:11px">Excluidas de estadísticas y promedios, no de la tabla</span>
+      </div>
     </div>
     <div class="card" style="padding:0">
       <div class="scroll-table tbl-wrap">
@@ -1852,30 +1915,101 @@ function renderRounds() {
       +'</tr>';
   }).join('');
 
-  // Mobile cards
-  document.getElementById('mobile-rounds-list').innerHTML = rows.map(function(r) {
-    var excl   = EXCLUDED_IDS.has(r.id);
-    var girPct = r.girT>0 ? Math.round(r.gir/r.girT*100) : null;
-    var fwPct  = r.fwT>0  ? Math.round(r.fwH/r.fwT*100)  : null;
-    var ouCls  = r.ou<0?'ou-neg':r.ou>0?'ou-pos':'ou-par';
-    var ouS    = r.ou!=null?(r.ou>0?'+':'')+r.ou:'—';
-    return '<div class="mr-card'+(excl?' mr-excluded':'')+'" onclick="showRoundDetail('+r.id+')">'
-      +'<div class="mr-card-inner">'
-        +'<div class="mr-info">'
-          +'<span class="mr-course">'+r.course+'</span>'
-          +'<span class="mr-date">'+r.date+(r.src==='xls'?' <span style="font-size:9px;color:var(--muted)">XLS</span>':'')+'</span>'
+  // Mobile cards (rediseño): resumen + racha + agrupación por mes
+  document.getElementById('mobile-rounds-list').innerHTML = renderRoundsMobile(rows);
+}
+
+const RR_MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function rrBand(ou){ return ou<=-1?'#1E6A47':ou===0?'#A3771E':ou<=3?'#E0A23C':ou<=8?'#D06A3A':'#BE3A2B'; }
+function rrCls(ou){ return ou<0?'mr2-sneg':ou>0?'mr2-spos':'mr2-spar'; }
+function renderRoundsMobile(rows){
+  if(!rows.length) return '<div style="text-align:center;color:var(--muted);padding:40px 0">No hay vueltas con estos filtros.</div>';
+  // media de carrera (referencia estable para «vs media»)
+  const careerOu = DATA.filter(r=>r.holes>=17 && r.ou!=null).map(r=>r.ou);
+  const careerAvg = careerOu.length ? careerOu.reduce((a,b)=>a+b,0)/careerOu.length : 0;
+  // resumen del conjunto filtrado (media/mejor sobre 18 hoyos completos, como el resto de la app)
+  const full = rows.filter(r=>r.holes>=17 && r.ou!=null);
+  const base = full.length ? full : rows.filter(r=>r.ou!=null);
+  const ous = base.map(r=>r.ou);
+  const med = ous.length ? ous.reduce((a,b)=>a+b,0)/ous.length : null;
+  const best = ous.length ? Math.min(...ous) : null;
+  // racha: hasta 15 vueltas (18 hoyos) más recientes del conjunto (por fecha)
+  const byDate = base.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15).reverse();
+  let spark='';
+  if(byDate.length){
+    const mn=Math.min(...byDate.map(r=>r.ou)), mx=Math.max(...byDate.map(r=>r.ou));
+    spark = byDate.map(r=>{const h=6+(mx-r.ou)/((mx-mn)||1)*26;const c=r.ou<=0?'#9fe0bf':r.ou<=careerAvg?'#cfe9da':'#f0b7ad';return '<i style="height:'+h.toFixed(0)+'px;background:'+c+'"></i>';}).join('');
+  }
+  const sumBand = '<div class="rr-sum">'
+    +'<div class="rr-sum-stats">'
+      +'<div class="rr-sum-k"><b>'+rows.length+'</b><span>Vueltas</span></div>'
+      +(med!=null?'<div class="rr-sum-k"><b>'+(med>0?'+':'')+med.toFixed(1)+'</b><span>Media</span></div>':'')
+      +(best!=null?'<div class="rr-sum-k"><b>'+(best>0?'+':'')+best+'</b><span>Mejor</span></div>':'')
+    +'</div>'
+    +(spark?'<div class="rr-spark" title="Últimas vueltas">'+spark+'</div>':'')
+  +'</div>';
+
+  // agrupar por mes en el orden actual
+  const groups=[]; let cur=null;
+  rows.forEach(r=>{ const key=r.y+'-'+r.m; if(!cur||cur.key!==key){cur={key,y:r.y,m:r.m,items:[]};groups.push(cur);} cur.items.push(r); });
+
+  let html = sumBand;
+  groups.forEach(g=>{
+    const gfull = g.items.filter(r=>r.holes>=17 && r.ou!=null);
+    const go = (gfull.length?gfull:g.items.filter(r=>r.ou!=null)).map(r=>r.ou);
+    const gmed = go.length ? go.reduce((a,b)=>a+b,0)/go.length : null;
+    const gbest = gfull.length ? Math.min(...gfull.map(r=>r.ou)) : null;   // mejor vuelta (18h) del mes
+    let bestMarked=false;
+    html += '<div class="rr-mh"><span class="rr-mh-t">'+RR_MESES[g.m-1]+' '+g.y+'</span>'
+      +'<span class="rr-mh-s">'+g.items.length+(g.items.length>1?' vueltas':' vuelta')+(gmed!=null?' · media '+(gmed>0?'+':'')+gmed.toFixed(1):'')+'</span></div>';
+    g.items.forEach(r=>{
+      const excl=EXCLUDED_IDS.has(r.id);
+      const girPct=r.girT>0?Math.round(r.gir/r.girT*100):null;
+      const fwPct=r.fwT>0?Math.round(r.fwH/r.fwT*100):null;
+      const ouS=r.ou!=null?(r.ou>0?'+':'')+r.ou:'—';
+      const isBest = !bestMarked && gbest!=null && r.holes>=17 && r.ou===gbest; if(isBest) bestMarked=true;
+      // vs media (menos es mejor): por debajo = ▼ verde, por encima = ▲ rojo. Solo 18 hoyos.
+      let vs='';
+      if(r.ou!=null && r.holes>=17){ const d=r.ou-careerAvg; const dv=Math.abs(Math.round(d)); if(dv>=1) vs='<span class="mr2-vs '+(d<0?'neg':'pos')+'">'+(d<0?'▼':'▲')+dv+'</span>'; }
+      html += '<div class="mr2-card'+(excl?' mr2-excl':'')+'" onclick="showRoundDetail('+r.id+')">'
+        +'<div class="mr2-accent" style="background:'+(r.ou!=null?rrBand(r.ou):'#cfc8b8')+'"></div>'
+        +'<div class="mr2-score"><b class="'+rrCls(r.ou)+'">'+ouS+'</b><small>'+(r.shots||'—')+' golpes</small></div>'
+        +'<div class="mr2-body">'
+          +'<div class="mr2-top">'+(isBest?'<span class="mr2-star" title="Mejor del mes">★</span>':'')
+            +'<span class="mr2-course">'+r.course+(r.src==='xls'?' <span style="font-size:9px;color:var(--muted)">XLS</span>':'')+'</span>'+vs+'</div>'
+          +'<div class="mr2-meta">'+r.date+' · '+r.holes+' hoyos</div>'
+          +'<div class="mr2-stats">'
+            +'<span><b>'+(r.putts||'—')+'</b> putts</span>'
+            +'<span>GIR <b'+(girPct!=null&&girPct>=50?' class="g"':'')+'>'+(girPct!=null?girPct+'%':'—')+'</b></span>'
+            +'<span>FW <b'+(fwPct!=null&&fwPct>=50?' class="g"':'')+'>'+(fwPct!=null?fwPct+'%':'—')+'</b></span>'
+          +'</div>'
         +'</div>'
-        +'<div class="mr-pills">'
-          +'<div class="mr-pill"><span class="mr-pill-label">S/Par</span><span class="mr-pill-val '+ouCls+'">'+ouS+'</span></div>'
-          +'<div class="mr-pill"><span class="mr-pill-label">Golpes</span><span class="mr-pill-val">'+(r.shots||'—')+'</span></div>'
-          +'<div class="mr-pill"><span class="mr-pill-label">Putts</span><span class="mr-pill-val">'+(r.putts||'—')+'</span></div>'
-          +'<div class="mr-pill"><span class="mr-pill-label">GIR</span><span class="mr-pill-val" style="color:'+(girPct!=null&&girPct>=50?'var(--green2)':'var(--text)')+'">'+(girPct!=null?girPct+'%':'—')+'</span></div>'
-          +'<div class="mr-pill"><span class="mr-pill-label">FW</span><span class="mr-pill-val" style="color:'+(fwPct!=null&&fwPct>=50?'var(--green2)':'var(--text)')+'">'+(fwPct!=null?fwPct+'%':'—')+'</span></div>'
+        +'<div class="mr2-right">'
+          +'<button class="mr2-excl-btn'+(excl?' on':'')+'" onclick="event.stopPropagation();toggleExclusion('+r.id+')" title="'+(excl?'Incluir en estadísticas':'Excluir de estadísticas')+'">'+(excl?'✓':'⊘')+'</button>'
+          +'<span class="mr2-chev">›</span>'
         +'</div>'
-        +'<button class="mr-excl'+(excl?' excluded':'')+'" onclick="event.stopPropagation();toggleExclusion('+r.id+')" title="'+(excl?'Incluir':'Excluir')+'">'+(excl?'✓':'⊘')+'</button>'
-      +'</div>'
-    +'</div>';
-  }).join('');
+      +'</div>';
+    });
+  });
+  return html;
+}
+// ── Controles de la pantalla Vueltas ──────────────────────────────
+function toggleFilters(){
+  const p=document.getElementById('rr-filters'); const b=document.getElementById('rr-filtbtn');
+  const open=p.hasAttribute('hidden'); if(open){p.removeAttribute('hidden');b.classList.add('on');} else {p.setAttribute('hidden','');b.classList.remove('on');}
+}
+function toggleEditMode(on){ document.body.classList.toggle('rounds-edit', on); if(on) updateExclBar(); }
+function buildYearChips(){
+  const host=document.getElementById('rr-chips'); if(!host) return;
+  const years=[...new Set(DATA.map(r=>r.y))].sort((a,b)=>b-a);
+  let h='<div class="rr-chip on" data-y="" onclick="pickYear(\'\')">Todos</div>';
+  years.forEach(y=> h+='<div class="rr-chip" data-y="'+y+'" onclick="pickYear(\''+y+'\')">'+y+'</div>');
+  host.innerHTML=h;
+}
+function pickYear(y){ document.getElementById('f-year').value=y; renderRounds(); syncChips(); }
+function syncChips(){
+  const y=document.getElementById('f-year').value;
+  document.querySelectorAll('#rr-chips .rr-chip').forEach(c=>c.classList.toggle('on', c.getAttribute('data-y')===y));
 }
 
 // ── TENDENCIAS ────────────────────────────────────────────────────
@@ -2845,6 +2979,7 @@ async function init() {
     const pSel  = document.getElementById('f-pais');
     years.forEach(y => ySel.innerHTML += `<option value="${y}">${y}</option>`);
     [...new Set(DATA.map(r=>r.pais).filter(Boolean))].sort().forEach(p => pSel.innerHTML += `<option value="${p}">${p}</option>`);
+    buildYearChips();
 
     document.getElementById('data-date').textContent = 'Actualizado: ' + DATA[0].date;
     updateExclBar();
