@@ -349,9 +349,20 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
   }
   const hcp = calcularHandicap(filas, opciones.hoy || new Date().toISOString().slice(0, 10));
   resultado.handicap = hcp.currentHcp;
+  // Serie histórica del hándicap (slim [{date, hcp}]): conserva los puntos antiguos
+  // sembrados y añade/actualiza los de cada vuelta WHS por fecha.
+  const histPrev = JSON.parse((await repo.leer('data/handicap_history.json', { opcional: true })) || '[]');
+  const histMap = new Map(histPrev.map(p => [p.date, p.hcp]));
+  for (const f of filas) {
+    if (f.date && f.hcpAfter != null) histMap.set(f.date, f.hcpAfter);
+  }
+  const historia = [...histMap.entries()]
+    .map(([date, hcp]) => ({ date, hcp }))
+    .sort((a, b) => a.date.localeCompare(b.date));
   const ficheros = {
     'data/handicap_rounds.json': JSON.stringify(hcp, null, 2),
     'data/handicap_whs.json': JSON.stringify(filas),
+    'data/handicap_history.json': JSON.stringify(historia),
     'data/rfeg_juegos.json': JSON.stringify([...vistos].sort((a, b) => a - b)),
   };
   const mensaje = `datos: ${lote.length} vuelta(s) oficial(es) de la RFEG (hándicap ${hcp.currentHcp})`;

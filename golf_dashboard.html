@@ -1552,18 +1552,20 @@ const ouColor = v => v<0?'ou-neg':v===0?'ou-par':'ou-pos';
 const ouFmt   = v => v<0?v:'+'+v;
 
 // ── CHART DEFAULTS ────────────────────────────────────────────────
-Chart.defaults.color = '#6b6454';
-Chart.defaults.borderColor = '#d4cbb8';
-const GOLD='#9a6e1a', GREEN='#1e5e3a', RED='#c0392b', BLUE='#1a6db3';
+const GOLD='#A3771E', GREEN='#1E6A47', GREEN2='#123F2A', RED='#BE3A2B', BLUE='#1A6DB3';
+const GRID='#ECE7DC', INK='#6F6857';
+Chart.defaults.color = INK;
+Chart.defaults.borderColor = GRID;
+Chart.defaults.font.family = "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 function lineChart(id, labels, datasets, opts={}) {
   const ctx = document.getElementById(id); if (!ctx) return;
   if (ctx._ch) ctx._ch.destroy();
   ctx._ch = new Chart(ctx, {type:'line', data:{labels,datasets}, options:{
     responsive:true, maintainAspectRatio:false,
-    plugins:{legend:{display:datasets.length>1,labels:{color:'#6b6454',boxWidth:12}}},
-    scales:{x:{grid:{color:'#d4cbb8'},ticks:{color:'#6b6454'}},
-            y:{grid:{color:'#d4cbb8'},ticks:{color:'#6b6454'},...(opts.y||{})}},
+    plugins:{legend:{display:datasets.length>1,labels:{color:INK,boxWidth:12}}},
+    scales:{x:{grid:{color:GRID},ticks:{color:INK}},
+            y:{grid:{color:GRID},ticks:{color:INK},...(opts.y||{})}},
     elements:{line:{tension:.3},point:{radius:3,hoverRadius:5}}, ...opts
   }});
 }
@@ -1573,8 +1575,8 @@ function barChart(id, labels, datasets, opts={}) {
   ctx._ch = new Chart(ctx, {type:'bar', data:{labels,datasets}, options:{
     responsive:true, maintainAspectRatio:false,
     plugins:{legend:{display:false}},
-    scales:{x:{grid:{color:'#d4cbb8'},ticks:{color:'#6b6454'}},
-            y:{grid:{color:'#d4cbb8'},ticks:{color:'#6b6454'},...(opts.y||{})}}, ...opts
+    scales:{x:{grid:{color:GRID},ticks:{color:INK}},
+            y:{grid:{color:GRID},ticks:{color:INK},...(opts.y||{})}}, ...opts
   }});
 }
 
@@ -1585,7 +1587,7 @@ function renderOverviewCharts() {
   const years = [...new Set(D18.map(r=>r.y))].sort();
   const byY   = y => D18.filter(r=>r.y===y).map(r=>r.ou).filter(x=>x!=null);
   lineChart('chart-yearly', years, [{label:'S/Par avg',
-    data:years.map(y=>+fmt(avg(byY(y)))), borderColor:GOLD, backgroundColor:GOLD+'22', fill:true}]);
+    data:years.map(y=>+fmt(avg(byY(y)))), borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}]);
 
   // Distribución (sin +5+)
   const bins = {'-5+':0,'-4':0,'-3':0,'-2':0,'-1':0,'E':0,'+1':0,'+2':0,'+3':0,'+4':0,'+5+':0};
@@ -1608,7 +1610,7 @@ function renderOverviewCharts() {
   // Últimas 20
   const last20 = D18.slice(0,20).reverse();
   lineChart('chart-recent', last20.map(r=>r.date.slice(5)), [{label:'S/Par',
-    data:last20.map(r=>r.ou), borderColor:GOLD, backgroundColor:GOLD+'33', fill:true,
+    data:last20.map(r=>r.ou), borderColor:GREEN, backgroundColor:GREEN+'26', fill:true,
     pointBackgroundColor:last20.map(r=>r.ou<=0?GREEN:RED)}]);
 
   // Heatmap
@@ -1839,21 +1841,21 @@ function initTrends() {
   const byY = y => D18.filter(r=>r.y===y);
   lineChart('t-scoring', yrs, [{label:'S/Par avg',
     data:yrs.map(y=>+fmt(avg(byY(y).map(r=>r.ou).filter(x=>x!=null)))),
-    borderColor:GOLD, backgroundColor:GOLD+'22', fill:true}]);
+    borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}]);
   lineChart('t-gir', yrs, [{label:'GIR%',
     data:yrs.map(y=>{const rs=byY(y).filter(r=>r.girT>0);return +fmt(avg(rs.map(r=>r.gir/r.girT*100)));}),
     borderColor:GREEN, backgroundColor:GREEN+'22', fill:true}]);
   lineChart('t-putts', yrs, [{label:'Putts avg',
     data:yrs.map(y=>+fmt(avg(byY(y).filter(r=>r.putts).map(r=>r.putts)))),
-    borderColor:BLUE, backgroundColor:BLUE+'22', fill:true}]);
+    borderColor:GOLD, backgroundColor:GOLD+'1f', fill:true}]);
   lineChart('t-fw', yrs, [{label:'FW%',
     data:yrs.map(y=>{const rs=byY(y).filter(r=>r.fwT>0);return +fmt(avg(rs.map(r=>r.fwH/r.fwT*100)));}),
-    borderColor:GOLD, backgroundColor:GOLD+'22', fill:true}]);
+    borderColor:BLUE, backgroundColor:BLUE+'1f', fill:true}]);
   barChart('t-count', yrs, [{data:yrs.map(y=>byY(y).length), backgroundColor:GREEN+'88'}]);
   const mons = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
   lineChart('t-monthly', mons, [{label:'S/Par avg',
     data:mons.map((_,i)=>{ const a=D18.filter(r=>r.m===i+1).map(r=>r.ou).filter(x=>x!=null); return a.length?+fmt(avg(a)):null;}),
-    borderColor:GOLD, backgroundColor:GOLD+'22', fill:true, spanGaps:true}]);
+    borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true, spanGaps:true}]);
 }
 
 // ── CAMPOS ────────────────────────────────────────────────────────
@@ -2091,10 +2093,10 @@ function showRoundDetail(roundId) {
             label:function(item){var d=item.raw;if(d==null)return '—';var lbl=d<=-2?'Eagle':d===-1?'Birdie':d===0?'Par':d===1?'Bogey':'+'+d;return (d>0?'+':'')+d+' ('+lbl+')';}
           }}},
         scales:{
-          x:{grid:{color:'#d4cbb820'},ticks:{color:'#6b6454',font:{size:9},maxRotation:0}},
-          y:{grid:{color:function(c){return c.tick.value===0?'#9a6e1a':'#d4cbb820';},
+          x:{grid:{color:'#ECE7DC66'},ticks:{color:'#6F6857',font:{size:9},maxRotation:0}},
+          y:{grid:{color:function(c){return c.tick.value===0?'#A3771E':'#ECE7DC66';},
                    lineWidth:function(c){return c.tick.value===0?2:1;}},
-             ticks:{color:'#6b6454',font:{size:10},stepSize:1,
+             ticks:{color:'#6F6857',font:{size:10},stepSize:1,
                callback:function(v){return v===0?'Par':(v>0?'+':'')+v;}},
              min:Math.min(-2,validNet.length?Math.min.apply(null,validNet)-0.5:-2),
              max:Math.max(4, validNet.length?Math.max.apply(null,validNet)+0.5:4)}
@@ -2581,11 +2583,11 @@ function loadCampo(courseName) {
       if (ctx._ch) ctx._ch.destroy();
       var yAvgs = years.map(function(y) { var o=byYear[y].ous; return o.length?(o.reduce(function(a,b){return a+b;},0)/o.length).toFixed(1):null; });
       ctx._ch = new Chart(ctx, {type:'bar', data:{labels:years, datasets:[
-        {data:yAvgs, backgroundColor:yAvgs.map(function(v){return parseFloat(v)<=0?'#1e5e3a88':'#c0392b88';}), borderRadius:3},
-        {type:'line', data:yAvgs, borderColor:'#9a6e1a', borderWidth:2, pointRadius:3, fill:false, tension:0.3}
+        {data:yAvgs, backgroundColor:yAvgs.map(function(v){return parseFloat(v)<=0?'#1E6A4788':'#BE3A2B88';}), borderRadius:3},
+        {type:'line', data:yAvgs, borderColor:'#1E6A47', borderWidth:2, pointRadius:3, fill:false, tension:0.3}
       ]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
-        scales:{x:{grid:{color:'#d4cbb8'},ticks:{color:'#6b6454',font:{size:10}}},
-                y:{grid:{color:'#d4cbb8'},ticks:{color:'#6b6454',font:{size:10}}}}}});
+        scales:{x:{grid:{color:'#ECE7DC'},ticks:{color:'#6F6857',font:{size:10}}},
+                y:{grid:{color:'#ECE7DC'},ticks:{color:'#6F6857',font:{size:10}}}}}});
     }
   }, 150);
 }
