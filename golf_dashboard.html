@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Golf Dashboard · Álvaro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 
@@ -695,6 +696,185 @@ tr.excluded-row td:last-child { text-decoration: none; }
 .hm-tag-top8    { background: #e8f4ee; color: var(--green2); }
 .hm-tag-v20     { background: #fdf8ee; color: var(--gold2); }
 .hm-tag-special { background: #fde8e8; color: var(--red); }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   REDISEÑO "FAIRWAY" — sistema visual nuevo (sobrescribe lo anterior).
+   Solo estilos: no cambia la lógica ni los id que usa el JS.
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --bg:       #F6F4EE;
+  --bg2:      #EFEADF;
+  --card:     #FFFFFF;
+  --card2:    #F3F0E8;
+  --border:   #E7E2D6;
+  --border2:  #D8D2C3;
+  --text:     #17160F;
+  --muted:    #6F6857;
+
+  --green:      #1E6A47;
+  --green2:     #123F2A;
+  --green-soft: #E7F1EA;
+  --gold:       #A3771E;
+  --gold2:      #7A5410;
+  --gold-soft:  #F5EEDC;
+  --red:        #BE3A2B;
+  --red-soft:   #FBEAE7;
+  --blue:       #1A6DB3;
+
+  --shadow-sm: 0 1px 2px rgba(23,22,15,.05);
+  --shadow:    0 1px 2px rgba(23,22,15,.04), 0 10px 30px rgba(23,22,15,.06);
+  --r:   16px;
+  --r-sm:12px;
+  --r-xs:9px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+
+/* NAV */
+nav { background: var(--card); border-right: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.nav-logo { padding: 22px 20px 18px; }
+.nav-logo h1 {
+  font-family: var(--font-serif); font-size: 23px; font-weight: 600;
+  color: var(--green2); letter-spacing: .2px;
+  display: flex; align-items: center; gap: 9px;
+}
+.nav-logo p { color: var(--muted); font-size: 11px; margin-top: 6px; letter-spacing: .2px; }
+.nav-links { flex: 1; padding: 12px 12px; }
+.nav-link {
+  border-left: none; border-radius: 11px; margin-bottom: 2px;
+  padding: 9px 12px; gap: 12px;
+  text-transform: none; letter-spacing: .1px; font-size: 13px; font-weight: 500;
+  color: var(--muted);
+}
+.nav-link:hover { background: var(--card2); color: var(--text); }
+.nav-link.active { background: var(--green-soft); color: var(--green2); border-left: none; font-weight: 600; }
+.nav-link .icon { font-size: 15px; }
+.nav-footer { color: var(--muted); font-size: 10px; letter-spacing: .2px; }
+
+/* botón sincronizar */
+.sync-bar { margin-top: 12px; gap: 12px; }
+.sync-bar button, #sync-btn {
+  background: var(--green); border: none; color: #fff;
+  padding: 9px 15px; border-radius: 11px; font-weight: 600; font-size: 12.5px;
+  box-shadow: var(--shadow-sm); transition: background .15s, transform .05s;
+}
+.sync-bar button:hover:not(:disabled) { background: var(--green2); }
+.sync-bar button:active:not(:disabled) { transform: translateY(1px); }
+#sync-msg { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+/* MAIN */
+main { padding: 34px 38px 48px; }
+
+/* CABECERA DE PÁGINA */
+.page-header { margin-bottom: 24px; }
+.page-header h2 {
+  font-family: var(--font-serif); font-size: 36px; font-weight: 600;
+  color: var(--text); letter-spacing: -.4px; line-height: 1.02;
+}
+.page-header p { color: var(--muted); font-size: 13px; margin-top: 7px; }
+
+/* STAT TILES (kpi) */
+.kpi-grid { gap: 14px; margin-bottom: 24px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 18px 18px 16px; box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+}
+.kpi::after {
+  content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--green); opacity: .85;
+}
+.kpi-label { font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.kpi-val {
+  font-family: var(--font-serif); font-size: 40px; font-weight: 600;
+  color: var(--text); letter-spacing: -.5px; line-height: 1.05; margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+/* TARJETAS */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+}
+.card h3 {
+  font-family: var(--font-sans); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 18px; display: flex; align-items: center; gap: 9px;
+}
+.card h3::before {
+  content: ''; width: 7px; height: 7px; border-radius: 2px;
+  background: var(--gold); flex-shrink: 0;
+}
+.card-grid, .card-grid-3 { gap: 16px; }
+
+/* TABLAS */
+table { font-size: 12.5px; }
+thead th {
+  background: transparent; color: var(--muted); font-size: 10px; letter-spacing: .7px;
+  padding: 10px 12px; border-bottom: 1px solid var(--border2);
+}
+thead th:hover { color: var(--green2); }
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:hover { background: var(--green-soft); }
+td { padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.ou-neg { color: var(--green2); }
+.ou-pos { color: var(--red); }
+.ou-par { color: var(--gold2); }
+
+/* FILTROS E INPUTS */
+.filter-bar select, .filter-bar input,
+#sim-campo-search, #campo-search {
+  background: var(--card); border: 1px solid var(--border2); color: var(--text);
+  padding: 9px 12px; border-radius: 11px; font-size: 12.5px;
+}
+.filter-bar select:focus, .filter-bar input:focus,
+#sim-campo-search:focus, #campo-search:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+/* PILLS unificadas */
+.mr-pill, .cc-cpill, .mc-pill, .hm-vpill {
+  background: var(--card2); border: 1px solid var(--border); border-radius: var(--r-xs);
+}
+.mr-pill-val, .cc-cpill-val, .mc-pill-val, .hm-vpill-val,
+.mr-pill-label, .cc-cpill-label, .mc-pill-label, .hm-vpill-label { font-variant-numeric: tabular-nums; }
+.mr-card, .cc-card, .mc-round-card, .hm-vcard, .best-card {
+  border-radius: var(--r-sm); box-shadow: var(--shadow-sm);
+}
+
+/* BESTS */
+.best-val { font-family: var(--font-serif); color: var(--text); font-weight: 600; }
+.best-card::before { background: linear-gradient(90deg, var(--green), transparent); height: 3px; }
+
+/* HÁNDICAP: paneles */
+.hm-panel-title { font-family: var(--font-serif); color: var(--green2); font-weight: 600; }
+.hm-pi-val { font-family: var(--font-serif); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hm-panel { border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+
+/* chips de orden / botones de bolsa con verde */
+.hm-sort-pill.active, .campos-sort-pill.active, .bolsa-btn.active {
+  background: var(--green); border-color: var(--green); color: #fff;
+}
+.bolsa-btn:hover:not(.active) { border-color: var(--green); color: var(--green2); }
+
+/* BOTTOM NAV (móvil) */
+.bottom-nav { background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -2px 10px rgba(23,22,15,.05); }
+.bottom-nav-item { text-transform: none; font-size: 10px; letter-spacing: .2px; }
+.bottom-nav-item.active { color: var(--green2); }
+
+@media (max-width: 768px) {
+  main { padding: 18px 14px 84px !important; }
+  .page-header h2 { font-size: 27px; }
+  .kpi-val { font-size: 30px !important; }
+}
 
 </style>
 </head>

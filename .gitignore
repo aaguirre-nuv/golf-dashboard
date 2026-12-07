@@ -15,3 +15,4 @@ venv/
 
 # Informe de scripts/probar_login.py (no lleva claves, pero no hace falta en el repo)
 probar_login_informe.json
+.shot.mjs
