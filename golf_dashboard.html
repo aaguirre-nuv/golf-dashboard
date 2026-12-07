@@ -166,13 +166,15 @@ td { padding:8px 10px; white-space:nowrap; }
 .badge-gold { background:#3d2e0a; color:var(--gold2); }
 
 /* YEAR TABLE */
-.yr-table { display:grid; grid-template-columns:auto repeat(12,1fr); gap:1px; font-size:11px; }
+.yr-table { display:grid; grid-template-columns:auto auto repeat(12,1fr); gap:1px; font-size:11px; }
 .yr-cell {
   background:var(--card2); padding:6px 4px; text-align:center;
   min-width:32px; color:var(--muted);
 }
 .yr-cell.header { color:var(--muted); font-size:10px; }
 .yr-cell.yr-label { color:var(--gold2); font-weight:600; text-align:left; padding-left:8px; min-width:48px; }
+.yr-cell.yr-total { font-weight:700; color:#1E6A47; background:#eef4ef; border-right:2px solid #d7e4dc; min-width:34px; }
+.yr-cell.header.yr-total { color:var(--muted); font-weight:600; background:transparent; }
 .yr-cell.heat-low { background:#c8e6d8; color:#1e5e3a; }
 .yr-cell.heat-mid { background:#f5d48a; color:#7a5010; }
 .yr-cell.heat-high { background:#f0a090; color:#8b1a0a; }
@@ -1558,25 +1560,64 @@ Chart.defaults.color = INK;
 Chart.defaults.borderColor = GRID;
 Chart.defaults.font.family = "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif";
 
+// Plugin: escribe el valor sobre cada punto/barra. En series densas (>14 puntos)
+// solo rotula el primero y el último para no saturar en móvil.
+const valueLabels = {
+  id:'valueLabels',
+  afterDatasetsDraw(chart){
+    const o = chart.options.plugins && chart.options.plugins.valueLabels;
+    if (!o) return;
+    const ctx = chart.ctx;
+    ctx.save();
+    ctx.font = "700 10px 'Inter', system-ui, sans-serif";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    const isBar = chart.config.type === 'bar';
+    chart.data.datasets.forEach((ds,di)=>{
+      const meta = chart.getDatasetMeta(di);
+      if (meta.hidden) return;
+      const pts = meta.data || [];
+      const dense = pts.length > 14;
+      pts.forEach((pt,i)=>{
+        if (dense && i!==0 && i!==pts.length-1) return;
+        if (!pt) return;
+        const n = Number(ds.data[i]);
+        if (!isFinite(n)) return;
+        let txt;
+        try { txt = o.fmt ? o.fmt(n) : (''+n); } catch(e) { txt = ''+n; }
+        if (txt==='' || txt==null) return;
+        ctx.fillStyle = o.color || (ds.borderColor||INK);
+        ctx.fillText(txt, pt.x, pt.y - (isBar?3:6));
+      });
+    });
+    ctx.restore();
+  }
+};
+Chart.register(valueLabels);
+
 function lineChart(id, labels, datasets, opts={}) {
   const ctx = document.getElementById(id); if (!ctx) return;
   if (ctx._ch) ctx._ch.destroy();
+  const {y, values, ...rest} = opts;
   ctx._ch = new Chart(ctx, {type:'line', data:{labels,datasets}, options:{
     responsive:true, maintainAspectRatio:false,
-    plugins:{legend:{display:datasets.length>1,labels:{color:INK,boxWidth:12}}},
+    layout:{padding:{top:values?14:0}},
+    plugins:{legend:{display:datasets.length>1,labels:{color:INK,boxWidth:12}}, valueLabels:values||false},
     scales:{x:{grid:{color:GRID},ticks:{color:INK}},
-            y:{grid:{color:GRID},ticks:{color:INK},...(opts.y||{})}},
-    elements:{line:{tension:.3},point:{radius:3,hoverRadius:5}}, ...opts
+            y:{grid:{color:GRID},ticks:{color:INK},...(y||{})}},
+    elements:{line:{tension:.3},point:{radius:3,hoverRadius:5}}, ...rest
   }});
 }
 function barChart(id, labels, datasets, opts={}) {
   const ctx = document.getElementById(id); if (!ctx) return;
   if (ctx._ch) ctx._ch.destroy();
+  const {y, values, ...rest} = opts;
   ctx._ch = new Chart(ctx, {type:'bar', data:{labels,datasets}, options:{
     responsive:true, maintainAspectRatio:false,
-    plugins:{legend:{display:false}},
+    layout:{padding:{top:values?14:0}},
+    plugins:{legend:{display:false}, valueLabels:values||false},
     scales:{x:{grid:{color:GRID},ticks:{color:INK}},
-            y:{grid:{color:GRID},ticks:{color:INK},...(opts.y||{})}}, ...opts
+            y:{grid:{color:GRID},ticks:{color:INK},...(y||{})}}, ...rest
   }});
 }
 
@@ -1587,7 +1628,8 @@ function renderOverviewCharts() {
   const years = [...new Set(D18.map(r=>r.y))].sort();
   const byY   = y => D18.filter(r=>r.y===y).map(r=>r.ou).filter(x=>x!=null);
   lineChart('chart-yearly', years, [{label:'S/Par avg',
-    data:years.map(y=>+fmt(avg(byY(y)))), borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}]);
+    data:years.map(y=>+fmt(avg(byY(y)))), borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}],
+    {values:{fmt:v=>v.toFixed(1)}});
 
   // Distribución (sin +5+)
   const bins = {'-5+':0,'-4':0,'-3':0,'-2':0,'-1':0,'E':0,'+1':0,'+2':0,'+3':0,'+4':0,'+5+':0};
@@ -1601,7 +1643,7 @@ function renderOverviewCharts() {
   barChart('chart-dist', dk, [{
     data:dk.map(k=>bins[k]),
     backgroundColor:dk.map(k=>{const v=parseInt(k);return isNaN(v)||v<=0?GREEN+'cc':v===1?GOLD+'cc':v<=3?RED+'88':RED+'cc';})
-  }]);
+  }], {values:{fmt:v=>v?(''+v):'', color:INK}});
   if (bins['+5+']>0) {
     const el=document.getElementById('chart-dist').closest('.card');
     el.insertAdjacentHTML('beforeend',`<div style="color:var(--muted);font-size:11px;margin-top:6px;text-align:right">* ${bins['+5+']} vueltas con +5 o más excluidas de la escala</div>`);
@@ -1611,18 +1653,22 @@ function renderOverviewCharts() {
   const last20 = D18.slice(0,20).reverse();
   lineChart('chart-recent', last20.map(r=>r.date.slice(5)), [{label:'S/Par',
     data:last20.map(r=>r.ou), borderColor:GREEN, backgroundColor:GREEN+'26', fill:true,
-    pointBackgroundColor:last20.map(r=>r.ou<=0?GREEN:RED)}]);
+    pointBackgroundColor:last20.map(r=>r.ou<=0?GREEN:RED)}],
+    {values:{fmt:v=>v>0?'+'+v:''+v}});
 
   // Heatmap
   const months = ['E','F','M','A','My','Jn','Jl','Ag','S','O','N','D'];
   const allYears = [...new Set(DATA.map(r=>r.y))].sort().reverse();
   const hdata = {};
   DATA.forEach(r=>{ if(!hdata[r.y])hdata[r.y]=Array(12).fill(0); hdata[r.y][r.m-1]++; });
-  let hm = '<div class="yr-table"><div class="yr-cell header yr-label">Año</div>';
+  let hm = '<div class="yr-table"><div class="yr-cell header yr-label">Año</div><div class="yr-cell header yr-total">Tot</div>';
   months.forEach(m => hm += `<div class="yr-cell header">${m}</div>`);
   allYears.forEach(y => {
+    const row = hdata[y]||Array(12).fill(0);
+    const tot = row.reduce((a,b)=>a+b,0);
     hm += `<div class="yr-cell yr-label">${y}</div>`;
-    (hdata[y]||Array(12).fill(0)).forEach(v => {
+    hm += `<div class="yr-cell yr-total">${tot}</div>`;
+    row.forEach(v => {
       const cls = v===0?'':v<=2?'heat-low':v<=5?'heat-mid':'heat-high';
       hm += `<div class="yr-cell ${cls}">${v||''}</div>`;
     });
@@ -1841,21 +1887,27 @@ function initTrends() {
   const byY = y => D18.filter(r=>r.y===y);
   lineChart('t-scoring', yrs, [{label:'S/Par avg',
     data:yrs.map(y=>+fmt(avg(byY(y).map(r=>r.ou).filter(x=>x!=null)))),
-    borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}]);
+    borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true}],
+    {values:{fmt:v=>v.toFixed(1)}});
   lineChart('t-gir', yrs, [{label:'GIR%',
     data:yrs.map(y=>{const rs=byY(y).filter(r=>r.girT>0);return +fmt(avg(rs.map(r=>r.gir/r.girT*100)));}),
-    borderColor:GREEN, backgroundColor:GREEN+'22', fill:true}]);
+    borderColor:GREEN, backgroundColor:GREEN+'22', fill:true}],
+    {values:{fmt:v=>Math.round(v)+'%'}});
   lineChart('t-putts', yrs, [{label:'Putts avg',
     data:yrs.map(y=>+fmt(avg(byY(y).filter(r=>r.putts).map(r=>r.putts)))),
-    borderColor:GOLD, backgroundColor:GOLD+'1f', fill:true}]);
+    borderColor:GOLD, backgroundColor:GOLD+'1f', fill:true}],
+    {values:{fmt:v=>v.toFixed(1)}});
   lineChart('t-fw', yrs, [{label:'FW%',
     data:yrs.map(y=>{const rs=byY(y).filter(r=>r.fwT>0);return +fmt(avg(rs.map(r=>r.fwH/r.fwT*100)));}),
-    borderColor:BLUE, backgroundColor:BLUE+'1f', fill:true}]);
-  barChart('t-count', yrs, [{data:yrs.map(y=>byY(y).length), backgroundColor:GREEN+'88'}]);
+    borderColor:BLUE, backgroundColor:BLUE+'1f', fill:true}],
+    {values:{fmt:v=>Math.round(v)+'%'}});
+  barChart('t-count', yrs, [{data:yrs.map(y=>byY(y).length), backgroundColor:GREEN+'88'}],
+    {values:{fmt:v=>v?(''+v):'', color:INK}});
   const mons = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
   lineChart('t-monthly', mons, [{label:'S/Par avg',
     data:mons.map((_,i)=>{ const a=D18.filter(r=>r.m===i+1).map(r=>r.ou).filter(x=>x!=null); return a.length?+fmt(avg(a)):null;}),
-    borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true, spanGaps:true}]);
+    borderColor:GREEN, backgroundColor:GREEN+'1f', fill:true, spanGaps:true}],
+    {values:{fmt:v=>v.toFixed(1)}});
 }
 
 // ── CAMPOS ────────────────────────────────────────────────────────
