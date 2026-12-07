@@ -1197,6 +1197,11 @@ body.rounds-edit .mr2-chev{display:none}
       <div id="mix-dist"></div>
     </div>
     <div class="card">
+      <h3>Evolución de resultados por año <span class="h3-sub">· % de hoyos</span></h3>
+      <div class="chart-wrap" style="height:230px"><canvas id="t-mixevo"></canvas></div>
+      <div id="mixevo-note" class="mix-note"></div>
+    </div>
+    <div class="card">
       <h3>Golpes sobre par por tipo de hoyo</h3>
       <div id="par-detail"></div>
     </div>
@@ -1742,6 +1747,7 @@ function barChart(id, labels, datasets, opts={}) {
 function renderOverviewCharts() {
   // Cómo son tus vueltas (mezcla por hoyo + detalle por tipo de hoyo)
   renderMix();
+  renderResultEvo();
   renderParByType();
 
   // Últimas 20
@@ -1788,6 +1794,39 @@ function renderMix() {
   const bar='<div class="mix-bar">'+segs.filter(s=>s[1]>0).map(s=>'<div style="width:'+pct(s[1]).toFixed(2)+'%;background:'+s[2]+'" title="'+s[0]+' '+pct(s[1]).toFixed(1)+'%"></div>').join('')+'</div>';
   const legend='<div class="mix-legend">'+segs.map(s=>'<div class="mix-li"><span class="mix-dot" style="background:'+s[2]+'"></span><span class="mix-name">'+s[0]+'</span><span class="mix-pct">'+pct(s[1]).toFixed(1)+'%</span><span class="mix-n">'+s[1]+'</span></div>').join('')+'</div>';
   host.innerHTML=bar+legend+'<div class="mix-note">Sobre '+tot.toLocaleString('es-ES')+' hoyos. Casi la mitad son pares; donde más golpes se van es en bogeys y dobles.</div>';
+}
+
+// Evolución anual de la mezcla de resultados (% birdie/par/bogey/doble+ por año)
+function renderResultEvo() {
+  const ctx = document.getElementById('t-mixevo'); if(!ctx) return;
+  const ok = new Set(DATA.filter(r=>r.holes>=17 && !EXCLUDED_IDS.has(r.id)).map(r=>r.id));
+  const yById = {}; DATA.forEach(r=>yById[r.id]=r.y);
+  const yr = {}; // year -> {b,p,bo,d,n}
+  Object.entries(HOLES_DATA).forEach(([rid,hs])=>{
+    if(!ok.has(+rid) && !ok.has(rid)) return; const y = yById[+rid]||yById[rid]; if(!y) return;
+    (hs||[]).forEach(h=>{ if(!h.par||!h.s) return; const x=h.s-h.par;
+      const o = yr[y] = yr[y]||{b:0,p:0,bo:0,d:0,n:0}; o.n++;
+      if(x<=-1)o.b++; else if(x===0)o.p++; else if(x===1)o.bo++; else o.d++; });
+  });
+  const yrs = Object.keys(yr).sort();
+  const note = document.getElementById('mixevo-note');
+  if(!yrs.length){ if(ctx._ch)ctx._ch.destroy(); if(note)note.textContent=''; return; }
+  const pct = (o,k)=>o.n?+(o[k]/o.n*100).toFixed(1):0;
+  const ds = [
+    ['Birdie','b','#C8102E'], ['Par','p','#1E6A47'], ['Bogey','bo','#AEBCD6'], ['Doble+','d','#1B3A72']
+  ].map(([label,k,col])=>({label, backgroundColor:col, borderWidth:0, stack:'s',
+    data:yrs.map(y=>pct(yr[y],k))}));
+  if(ctx._ch) ctx._ch.destroy();
+  ctx._ch = new Chart(ctx, {type:'bar', data:{labels:yrs, datasets:ds}, options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:INK,boxWidth:12}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}, valueLabels:false},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{color:INK}},
+      y:{stacked:true,min:0,max:100,grid:{color:GRID},ticks:{color:INK,callback:v=>v+'%'}}}
+  }});
+  if(note){ const f=yr[yrs[0]], l=yr[yrs[yrs.length-1]];
+    note.textContent='De '+yrs[0]+' a '+yrs[yrs.length-1]+': pares '+pct(f,'p')+'% → '+pct(l,'p')
+      +'%, dobles+ '+pct(f,'d')+'% → '+pct(l,'d')+'%.'; }
 }
 
 // Detalle por tipo de hoyo (Par 3/4/5): media sobre par + mezcla, y su evolución anual
