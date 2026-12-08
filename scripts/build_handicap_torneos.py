@@ -11,12 +11,16 @@ Une, sin llamar a la RFEG:
                                         ni en 2 entran con lo que haya (fecha, torneo, campo) y una nota.
   4. rfeg_data/vueltas_detalle.json    detalle de la partida (stableford, bruto, hándicap de juego y
                                         hándicap después) para las del punto 3 que lo tengan.
+  5. rfeg_data/torneos_excel_2008_2020.json  organizador y nombre de campo de 2008 a feb-2020, sacados del
+                                        Excel personal con extraer_torneos_excel.py.
+  6. data/organizadores.json           reglas por nombre de torneo para el organizador de lo demás.
 
 Se ejecuta una vez para sembrar el fichero. Después lo mantiene el Worker (worker.js, actualizarRfeg),
 que añade cada partida oficial nueva. Volver a ejecutarlo rehace el fichero entero desde estas fuentes.
 
 Uso, desde la raíz del repo:  python scripts/build_handicap_torneos.py
 """
+import datetime
 import json
 import re
 from pathlib import Path
@@ -157,6 +161,55 @@ for f in filas:
     if f["hcpFin"] is not None and f.get("nota") is None:
         ultimo = f["hcpFin"]
 
+# ── Organizador y nombre de campo ─────────────────────────────────────────────
+# 1. Excel personal 2008-2020 (rfeg_data/torneos_excel_2008_2020.json, de extraer_torneos_excel.py), por fecha
+#    y, si ese día hay más de uno, por el principio del nombre.
+# 2. Si no, la primera regla de data/organizadores.json que case con el nombre del torneo.
+# El campo del Excel se usa cuando la RFEG no da nombre (solo código) o da un club que no es un campo
+# (los de competición sin campo: CMC8, CM00, cm00, -F01).
+excel = leer(RFEG / "torneos_excel_2008_2020.json")
+reglas = [(r["organizador"], re.compile(r["patron"], re.I)) for r in leer(DATA / "organizadores.json")["reglas"]]
+NO_CAMPO = {"CMC8", "CM00", "cm00", "-F01"}
+excel_por_fecha = {}
+for e in excel:
+    excel_por_fecha.setdefault(e["fecha"], []).append(e)
+nombre_excel = {}  # código -> nombre de campo, solo si el Excel le da siempre el mismo
+for e in excel:
+    if e["clubId"] and e["campo"]:
+        nombre_excel.setdefault(e["clubId"], set()).add(e["campo"])
+nombre_excel = {k: v.pop() for k, v in nombre_excel.items() if len(v) == 1}
+
+for f in filas:
+    if f["tipo"] != "vuelta":
+        f["organizador"] = None
+        continue
+    # Primero por nombre (12 primeros caracteres), ese día o uno antes o después (el Excel a veces lleva otra fecha);
+    # si no, por fecha, solo si ese día no hay otro torneo nuestro que encaje mejor por nombre con esa fila.
+    dia = datetime.date.fromisoformat(f["fecha"])
+    cerca = [x for d in (-1, 0, 1) for x in excel_por_fecha.get((dia + datetime.timedelta(days=d)).isoformat(), [])]
+    cand = [x for x in cerca if clave(x["prueba"])[:12] == clave(f["evento"])[:12]]
+    if not cand:
+        mismos = [x for x in excel_por_fecha.get(f["fecha"], [])
+                  if not any(g is not f and g["fecha"] == f["fecha"] and clave(g["evento"])[:12] == clave(x["prueba"])[:12]
+                             for g in filas)
+                  and not any(clave(x["prueba"])[:12] == clave(g["evento"])[:12] for g in filas
+                              if g["fecha"] != f["fecha"] and abs((datetime.date.fromisoformat(g["fecha"]) - dia).days) <= 1)]
+        cand = mismos
+    e = cand[0] if len(cand) == 1 or (cand and len({c["organizador"] for c in cand}) == 1) else None
+    org = e["organizador"] if e and e["organizador"] else None
+    if org:
+        f["organizadorOrigen"] = "excel"
+    else:
+        org = next((o for o, p in reglas if p.search(f["evento"])), None)
+        if org:
+            f["organizadorOrigen"] = "regla"
+    f["organizador"] = org
+    sin_nombre = not f["campo"] or f["campo"] == f["clubId"] or f["clubId"] in NO_CAMPO
+    if sin_nombre:
+        nuevo = (e or {}).get("campo") or nombre_excel.get(f["clubId"])
+        if nuevo:
+            f["campo"] = nuevo
+
 (DATA / "handicap_torneos.json").write_text(json.dumps(filas, ensure_ascii=False, indent=1), encoding="utf-8")
 
 con_nota = [f for f in filas if f.get("nota")]
@@ -165,3 +218,8 @@ print(f"vueltas {sum(f['tipo'] == 'vuelta' for f in filas)} | apreciaciones {sum
       f" | con diferencial {sum(f['diferencial'] is not None for f in filas)} | con nota {len(con_nota)}")
 for f in con_nota:
     print("  nota:", f["fecha"], f["evento"][:45], "-", f["nota"])
+vueltas = [f for f in filas if f["tipo"] == "vuelta"]
+from collections import Counter
+print("organizador:", dict(Counter(f.get("organizadorOrigen", "ninguno") for f in vueltas)))
+print("  ", Counter(f["organizador"] or "(sin)" for f in vueltas).most_common())
+print("campos solo con código:", sorted({f["clubId"] for f in vueltas if f["campo"] == f["clubId"] and f["clubId"]}))

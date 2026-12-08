@@ -13,14 +13,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3082529,
-  "variacion": -0.8
+  "variacion": -0.8,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2008-09-07",
   "tipo": "vuelta",
   "evento": "I TORNEO LIGA DE INVIERNO 2008",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 20.4,
   "hcpFin": 20.5,
@@ -29,14 +31,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3204131,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "CNG"
  },
  {
   "fecha": "2008-09-13",
   "tipo": "vuelta",
   "evento": "TORNEO VERANO 2008",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 20.5,
   "hcpFin": 20.1,
@@ -45,14 +49,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3050759,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "CNG"
  },
  {
   "fecha": "2008-09-29",
   "tipo": "vuelta",
   "evento": "GRAN PREMIO A.S.P.V.",
   "clubId": "CM22",
-  "campo": "CM22",
+  "campo": "Fresnillo",
   "sistema": "EGA",
   "hcpIni": 20.1,
   "hcpFin": 17.3,
@@ -61,7 +67,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3128409,
-  "variacion": -2.8
+  "variacion": -2.8,
+  "organizadorOrigen": "excel",
+  "organizador": "Prisa"
  },
  {
   "fecha": "2008-10-25",
@@ -77,7 +85,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3136617,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2008-11-15",
@@ -93,7 +103,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3277116,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2008-11-29",
@@ -109,7 +121,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3218646,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Call & Play"
  },
  {
   "fecha": "2009-01-31",
@@ -125,7 +139,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2747463,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-02-28",
@@ -141,7 +157,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2556914,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Call & Play"
  },
  {
   "fecha": "2009-04-19",
@@ -157,7 +175,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2579641,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Mad"
  },
  {
   "fecha": "2009-04-25",
@@ -173,7 +193,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2888543,
-  "variacion": -2.2
+  "variacion": -2.2,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-05-23",
@@ -189,7 +211,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2999226,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-06-06",
@@ -205,7 +229,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2699794,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-06-07",
@@ -221,14 +247,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2637337,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-06-14",
   "tipo": "vuelta",
   "evento": "GRAN PREMIO DE PRIMAVERA 09",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 15.5,
   "hcpFin": 15.6,
@@ -237,14 +265,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2599998,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "CNG"
  },
  {
   "fecha": "2009-06-27",
   "tipo": "vuelta",
   "evento": "TORNEO PALESTRA",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 15.6,
   "hcpFin": 15.7,
@@ -253,7 +283,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2935107,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "CNG"
  },
  {
   "fecha": "2009-07-12",
@@ -269,7 +301,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2863975,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-08-25",
@@ -285,7 +319,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3016485,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2009-09-05",
@@ -301,7 +337,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2904401,
-  "variacion": -2.7
+  "variacion": -2.7,
+  "organizadorOrigen": "excel",
+  "organizador": "Call & Play"
  },
  {
   "fecha": "2009-10-17",
@@ -317,7 +355,8 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": null,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizador": null
  },
  {
   "fecha": "2009-10-17",
@@ -333,7 +372,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2983852,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "excel",
+  "organizador": "Gowfing"
  },
  {
   "fecha": "2009-11-14",
@@ -349,14 +390,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2907100,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "excel",
+  "organizador": "Gowfing"
  },
  {
   "fecha": "2009-11-28",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 11.9,
   "hcpFin": 10.6,
@@ -365,14 +408,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2806824,
-  "variacion": -1.3
+  "variacion": -1.3,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2009-11-30",
   "tipo": "vuelta",
   "evento": "TORNEO NOCTURNO ANM",
   "clubId": "CM22",
-  "campo": "CM22",
+  "campo": "Fresnillo",
   "sistema": "EGA",
   "hcpIni": 10.6,
   "hcpFin": 10.7,
@@ -381,14 +426,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2523796,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Prisa"
  },
  {
   "fecha": "2009-12-09",
   "tipo": "vuelta",
   "evento": "VII TORNEO LIGA SWING MASTER",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 10.7,
   "hcpFin": 10.7,
@@ -397,7 +444,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2597927,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "CNG"
  },
  {
   "fecha": "2010-01-31",
@@ -413,7 +462,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1968622,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-02-20",
@@ -429,7 +480,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2049782,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-04-11",
@@ -445,7 +498,8 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2097119,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizador": null
  },
  {
   "fecha": "2010-05-08",
@@ -461,7 +515,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1974148,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Gowfing"
  },
  {
   "fecha": "2010-05-09",
@@ -477,7 +533,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1970127,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-05-22",
@@ -493,7 +551,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2033048,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-05-23",
@@ -509,7 +569,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2011591,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-05-29",
@@ -525,7 +587,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2113162,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2010-05-30",
@@ -541,7 +605,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2127975,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2010-06-27",
@@ -557,7 +623,8 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2407628,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizador": null
  },
  {
   "fecha": "2010-08-14",
@@ -573,14 +640,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2230177,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2010-08-16",
   "tipo": "vuelta",
   "evento": "DUKE OF EDINBURGH",
   "clubId": "AMB9",
-  "campo": "AMB9",
+  "campo": "La Reserva",
   "sistema": "EGA",
   "hcpIni": 10.9,
   "hcpFin": 11.0,
@@ -589,7 +658,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2225943,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2010-09-04",
@@ -605,7 +676,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2250628,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-09-18",
@@ -621,7 +694,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2264540,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2010-10-16",
@@ -637,7 +712,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2439195,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2010-10-17",
@@ -653,7 +730,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2434336,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2010-10-25",
@@ -669,14 +748,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2292239,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-11-15",
   "tipo": "vuelta",
   "evento": "TORNEO NOCTURNO ANM 2010",
   "clubId": "CM22",
-  "campo": "CM22",
+  "campo": "Fresnillo",
   "sistema": "EGA",
   "hcpIni": 11.3,
   "hcpFin": 11.4,
@@ -685,7 +766,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2458564,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Prisa"
  },
  {
   "fecha": "2010-11-21",
@@ -701,14 +784,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2460031,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2010-12-12",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 11.4,
   "hcpFin": 11.5,
@@ -717,7 +802,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 2356110,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2011-02-06",
@@ -733,14 +820,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1360352,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2011-02-27",
   "tipo": "vuelta",
   "evento": "1║ GRAN LIGA CENTRO NACIONAL DE GOL",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 11.5,
   "hcpFin": 11.6,
@@ -749,7 +838,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1377366,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "CNG"
  },
  {
   "fecha": "2011-04-08",
@@ -765,7 +856,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1443058,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Esp Golf"
  },
  {
   "fecha": "2011-04-09",
@@ -781,7 +874,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1471035,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Esp Golf"
  },
  {
   "fecha": "2011-04-10",
@@ -797,7 +892,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1463529,
-  "variacion": -0.7
+  "variacion": -0.7,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Esp Golf"
  },
  {
   "fecha": "2011-05-01",
@@ -814,14 +911,16 @@
   "diferencial": null,
   "gameId": 1503227,
   "nota": "no figura en el listado de hándicap de esa época",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2011-05-08",
   "tipo": "vuelta",
   "evento": "III TORNEO EL RINCËN DEL GOLF",
   "clubId": "CM04",
-  "campo": "CM04",
+  "campo": "RACE",
   "sistema": "EGA",
   "hcpIni": 11.1,
   "hcpFin": 11.2,
@@ -830,7 +929,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1556798,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2011-05-11",
@@ -846,7 +947,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1489532,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Comercial"
  },
  {
   "fecha": "2011-05-19",
@@ -862,7 +965,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1551331,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-05-20",
@@ -878,7 +983,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1558340,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-05-26",
@@ -894,14 +1001,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1603375,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2011-05-27",
   "tipo": "vuelta",
   "evento": "II CIRCUITO GOLF CANAL + (VIERNES)",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 10.7,
   "hcpFin": 10.8,
@@ -910,7 +1019,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1605686,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-05-28",
@@ -926,7 +1037,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1622615,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Gowfing"
  },
  {
   "fecha": "2011-06-11",
@@ -942,7 +1055,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1547398,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Gowfing"
  },
  {
   "fecha": "2011-07-16",
@@ -958,7 +1073,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1676699,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-07-17",
@@ -974,7 +1091,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1691594,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2011-07-23",
@@ -990,7 +1109,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1709610,
-  "variacion": -2.0
+  "variacion": -2.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-07-24",
@@ -1006,7 +1127,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1721863,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-10-30",
@@ -1022,14 +1145,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1901014,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2011-12-17",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 8.7,
   "hcpFin": 8.7,
@@ -1038,14 +1163,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1938996,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2012-02-11",
   "tipo": "vuelta",
   "evento": "3 PRUEBA CIRCUITO CANAL+",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 8.7,
   "hcpFin": 8.8,
@@ -1054,7 +1181,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 791050,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-02-14",
@@ -1070,14 +1199,15 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 753432,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizador": null
  },
  {
   "fecha": "2012-02-19",
   "tipo": "vuelta",
   "evento": "4 PRUEBA CIRCUITO CANAL+",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 8.8,
   "hcpFin": 8.0,
@@ -1086,14 +1216,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 776553,
-  "variacion": -0.8
+  "variacion": -0.8,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-03-03",
   "tipo": "vuelta",
   "evento": "FINAL CANAL+",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 8.0,
   "hcpFin": 8.0,
@@ -1102,14 +1234,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 787385,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-03-11",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 8.0,
   "hcpFin": 8.0,
@@ -1118,7 +1252,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 807043,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2012-03-28",
@@ -1134,7 +1270,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 824292,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2012-04-15",
@@ -1150,14 +1288,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 875379,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2012-05-19",
   "tipo": "vuelta",
   "evento": "CIRCUITO CLUB DE GOLF CANAL+ 19/05",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 8.0,
   "hcpFin": 7.4,
@@ -1166,14 +1306,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 950727,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-05-20",
   "tipo": "vuelta",
   "evento": "CIRCUITO CLUB DE GOLF CANAL+ (D)",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.4,
@@ -1182,14 +1324,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 953353,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-05-30",
   "tipo": "vuelta",
   "evento": "III TORNEO DE GOLF LA RAZON",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.4,
@@ -1198,14 +1342,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 997924,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2012-06-09",
   "tipo": "vuelta",
   "evento": "CIRCUITO CANAL+ SABADO",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.5,
@@ -1214,14 +1360,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 848792,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-06-10",
   "tipo": "vuelta",
   "evento": "CIRCUITO CANAL+ DOMINGO",
   "clubId": "CMA9",
-  "campo": "CMA9",
+  "campo": "Aranjuez",
   "sistema": "EGA",
   "hcpIni": 7.5,
   "hcpFin": 7.6,
@@ -1230,7 +1378,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 858076,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-06-16",
@@ -1246,7 +1396,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 872835,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-06-17",
@@ -1262,7 +1414,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 894122,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-07-01",
@@ -1278,7 +1432,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1060016,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2012-07-21",
@@ -1294,7 +1450,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1183331,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-07-22",
@@ -1310,14 +1468,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1139564,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-08-21",
   "tipo": "vuelta",
   "evento": "TORNEO DUQUE DE EDIMBURGO 21/08/201",
   "clubId": "AMB9",
-  "campo": "AMB9",
+  "campo": "La Reserva",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.4,
@@ -1326,7 +1486,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1156085,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2012-09-22",
@@ -1342,14 +1504,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1169454,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2012-09-27",
   "tipo": "vuelta",
   "evento": "TORNEO DE GOLF CCHS - ENCIN GOLF",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.4,
@@ -1358,14 +1522,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1206282,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Comercial"
  },
  {
   "fecha": "2012-11-03",
   "tipo": "vuelta",
   "evento": "FINAL CIRCUITO CLUB DE GOLF CANAL+",
   "clubId": "LV28",
-  "campo": "LV28",
+  "campo": "Las Colinas",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.5,
@@ -1374,14 +1540,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1232412,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-11-04",
   "tipo": "vuelta",
   "evento": "FINAL CIRCUITO CLUB DE GOLF CANAL+",
   "clubId": "LV28",
-  "campo": "LV28",
+  "campo": "Las Colinas",
   "sistema": "EGA",
   "hcpIni": 7.5,
   "hcpFin": 7.6,
@@ -1390,14 +1558,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1231355,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2012-12-03",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM - ENCIN GOLF",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 7.6,
   "hcpFin": 7.7,
@@ -1406,14 +1576,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 1279770,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-01-27",
   "tipo": "vuelta",
   "evento": "GREEN TEAM",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 7.7,
   "hcpFin": 7.7,
@@ -1422,7 +1594,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 449911,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-02-23",
@@ -1438,14 +1612,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 476544,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-03-03",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM - ENCIN GOLF",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 7.8,
   "hcpFin": 7.9,
@@ -1454,14 +1630,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 164637,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-04-06",
   "tipo": "vuelta",
   "evento": "I1 AUDI CANAL + TOUR- AMERICA",
   "clubId": "AM81",
-  "campo": "AM81",
+  "campo": "La Cala",
   "sistema": "EGA",
   "hcpIni": 7.9,
   "hcpFin": 7.9,
@@ -1470,14 +1648,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 246109,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-04-07",
   "tipo": "vuelta",
   "evento": "I2 AUDI CANAL + TOUR - AMERICA",
   "clubId": "AM81",
-  "campo": "AM81",
+  "campo": "La Cala",
   "sistema": "EGA",
   "hcpIni": 7.9,
   "hcpFin": 8.0,
@@ -1486,7 +1666,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 272921,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-04-22",
@@ -1502,14 +1684,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 325942,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-05-11",
   "tipo": "vuelta",
   "evento": "COPA ESPAÐA DE MEDIOS DE COMUNICACI",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 8.0,
   "hcpFin": 7.8,
@@ -1518,7 +1702,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 188443,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "excel",
+  "organizador": "Medios Comunicación"
  },
  {
   "fecha": "2013-05-19",
@@ -1534,7 +1720,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 260332,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-06-01",
@@ -1550,7 +1738,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 309649,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-06-29",
@@ -1566,7 +1756,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 278995,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-07-07",
@@ -1582,7 +1774,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 409738,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-07-16",
@@ -1598,7 +1792,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 428887,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2013-08-09",
@@ -1614,7 +1810,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 503243,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2013-09-20",
@@ -1630,7 +1828,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 595224,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2013-09-21",
@@ -1646,7 +1846,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 565852,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-09-28",
@@ -1662,7 +1864,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 594197,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-10-06",
@@ -1678,7 +1882,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 601963,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-10-19",
@@ -1694,7 +1900,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 631499,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2013-10-24",
@@ -1710,14 +1918,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 640937,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2013-11-25",
   "tipo": "vuelta",
   "evento": "FINAL CIRCUITO AUDI CANAL+",
   "clubId": "LV28",
-  "campo": "LV28",
+  "campo": "Las Colinas",
   "sistema": "EGA",
   "hcpIni": 7.3,
   "hcpFin": 7.4,
@@ -1726,14 +1936,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 692850,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-11-26",
   "tipo": "vuelta",
   "evento": "FINAL CIRCUITO AUDI CANAL+",
   "clubId": "LV28",
-  "campo": "LV28",
+  "campo": "Las Colinas",
   "sistema": "EGA",
   "hcpIni": 7.4,
   "hcpFin": 7.5,
@@ -1742,14 +1954,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 678879,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2013-11-30",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 7.5,
   "hcpFin": 7.1,
@@ -1758,7 +1972,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 689670,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-01-25",
@@ -1774,7 +1990,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 26500,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-02-15",
@@ -1790,7 +2008,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 55602,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-03-15",
@@ -1806,7 +2026,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3288469,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-04-06",
@@ -1822,14 +2044,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3802343,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-04-12",
   "tipo": "vuelta",
   "evento": "COPA ESPAÑA COMUNICACIÓN",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 6.8,
   "hcpFin": 6.8,
@@ -1838,7 +2062,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3814163,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Medios Comunicación"
  },
  {
   "fecha": "2014-04-26",
@@ -1854,7 +2080,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3853786,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2014-04-27",
@@ -1870,7 +2098,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3861550,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2014-04-29",
@@ -1887,7 +2117,9 @@
   "diferencial": null,
   "gameId": 3865110,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "regla",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2014-05-27",
@@ -1903,14 +2135,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 3970109,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2014-06-07",
   "tipo": "vuelta",
   "evento": "CIRCUITO CANAL + - AUDI (SABADO)",
   "clubId": "1101",
-  "campo": "1101",
+  "campo": "Pedreña",
   "sistema": "EGA",
   "hcpIni": 6.2,
   "hcpFin": 6.3,
@@ -1919,14 +2153,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4012610,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2014-06-08",
   "tipo": "vuelta",
   "evento": "CIRCUITO CANAL + AUDI (DOMINGO)",
   "clubId": "1101",
-  "campo": "1101",
+  "campo": "Pedreña",
   "sistema": "EGA",
   "hcpIni": 6.3,
   "hcpFin": 6.4,
@@ -1935,7 +2171,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4018336,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2014-06-28",
@@ -1951,7 +2189,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4087795,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2014-07-19",
@@ -1967,7 +2207,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4147851,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-09-20",
@@ -1983,14 +2225,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4319903,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-10-04",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM - 4 DE OCTUBRE",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 6.5,
   "hcpFin": 5.9,
@@ -1999,7 +2243,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4356860,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-10-12",
@@ -2015,14 +2261,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4380774,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Prisa"
  },
  {
   "fecha": "2014-11-05",
   "tipo": "vuelta",
   "evento": "TORNEO DE GOLF LA RAZON",
   "clubId": "CM04",
-  "campo": "CM04",
+  "campo": "RACE",
   "sistema": "EGA",
   "hcpIni": 5.5,
   "hcpFin": 5.6,
@@ -2031,7 +2279,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4439496,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2014-11-15",
@@ -2047,7 +2297,8 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4457734,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizador": null
  },
  {
   "fecha": "2014-11-22",
@@ -2063,14 +2314,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4471944,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2014-12-13",
   "tipo": "vuelta",
   "evento": "TORNEO GREEN TEAM",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 5.7,
   "hcpFin": 5.7,
@@ -2079,7 +2332,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4506742,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-02-08",
@@ -2095,7 +2350,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4583170,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-02-28",
@@ -2111,7 +2368,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4617569,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-03-14",
@@ -2127,7 +2386,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4651466,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-04-11",
@@ -2143,7 +2404,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4720225,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2015-04-26",
@@ -2159,7 +2422,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4769230,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-05-10",
@@ -2175,7 +2440,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4813240,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-06-13",
@@ -2191,14 +2458,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4935708,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-06-22",
   "tipo": "vuelta",
   "evento": "TORNEO DE GOLF LA RAZON - ENCIN GOL",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 5.4,
   "hcpFin": 5.0,
@@ -2207,14 +2476,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 4981486,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2015-07-24",
   "tipo": "vuelta",
   "evento": "TORNEO LOS CUARTILLOS - JULIO - ENC",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 5.0,
   "hcpFin": 4.1,
@@ -2223,7 +2494,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5089255,
-  "variacion": -0.9
+  "variacion": -0.9,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2015-09-06",
@@ -2239,7 +2512,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5191525,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2015-09-09",
@@ -2255,7 +2530,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5198972,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2015-09-24",
@@ -2272,7 +2549,9 @@
   "diferencial": null,
   "gameId": 5242886,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2015-09-25",
@@ -2288,7 +2567,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5244417,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2015-09-26",
@@ -2304,7 +2585,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5250024,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "T Jose"
  },
  {
   "fecha": "2016-04-01",
@@ -2320,7 +2603,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5645703,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2016-04-09",
@@ -2336,7 +2621,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5674592,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2016-05-12",
@@ -2352,7 +2639,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5774354,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2016-05-14",
@@ -2368,7 +2657,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5787615,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2016-06-04",
@@ -2384,7 +2675,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5870182,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Prisa"
  },
  {
   "fecha": "2016-06-12",
@@ -2400,7 +2693,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5915763,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Prisa"
  },
  {
   "fecha": "2016-06-18",
@@ -2416,7 +2711,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5926658,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2016-06-25",
@@ -2432,7 +2729,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 5966161,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2016-07-23",
@@ -2448,7 +2747,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6053120,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2016-10-15",
@@ -2464,7 +2765,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6301248,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2016-10-16",
@@ -2480,7 +2783,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6306674,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2016-10-29",
@@ -2496,7 +2801,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6341300,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2016-11-19",
@@ -2512,7 +2819,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6388365,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2016-12-17",
@@ -2528,7 +2837,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6440969,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2017-01-14",
@@ -2544,7 +2855,8 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": null,
-  "variacion": 1.0
+  "variacion": 1.0,
+  "organizador": null
  },
  {
   "fecha": "2017-01-14",
@@ -2560,7 +2872,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6470542,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-02-05",
@@ -2576,7 +2890,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6505882,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-02-18",
@@ -2592,7 +2908,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6527325,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-02-25",
@@ -2608,7 +2926,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6543209,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2017-02-26",
@@ -2624,7 +2944,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6547738,
-  "variacion": -1.1
+  "variacion": -1.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2017-03-23",
@@ -2640,7 +2962,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6605166,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Melia"
  },
  {
   "fecha": "2017-03-25",
@@ -2656,7 +2980,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6609199,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2017-03-26",
@@ -2672,7 +2998,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6613972,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2017-03-30",
@@ -2688,7 +3016,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6621508,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "La Razon"
  },
  {
   "fecha": "2017-04-01",
@@ -2704,7 +3034,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6627206,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-05-06",
@@ -2720,7 +3052,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6742208,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-05-13",
@@ -2736,7 +3070,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6764293,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Summum"
  },
  {
   "fecha": "2017-05-27",
@@ -2752,14 +3088,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6826106,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-06-02",
   "tipo": "vuelta",
   "evento": "TORNEO LOS CUARTILLOS",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": 5.5,
   "hcpFin": 5.6,
@@ -2768,7 +3106,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 6845389,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2017-10-07",
@@ -2784,7 +3124,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7269355,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Moraleja"
  },
  {
   "fecha": "2017-10-12",
@@ -2801,7 +3143,8 @@
   "diferencial": null,
   "gameId": 7283968,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizador": null
  },
  {
   "fecha": "2018-02-03",
@@ -2817,7 +3160,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7509554,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2018-02-24",
@@ -2833,7 +3178,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7549590,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2018-03-18",
@@ -2849,7 +3196,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7587682,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Barberan"
  },
  {
   "fecha": "2018-03-25",
@@ -2865,7 +3214,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7603200,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2018-04-06",
@@ -2881,7 +3232,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7619715,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2018-04-14",
@@ -2897,7 +3250,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7642024,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2018-04-21",
@@ -2913,7 +3268,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7667510,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-04-22",
@@ -2929,7 +3286,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7674105,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-05-05",
@@ -2945,7 +3304,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7718395,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-05-06",
@@ -2961,7 +3322,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7723308,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-05-27",
@@ -2977,7 +3340,9 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7805087,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "Barberan"
  },
  {
   "fecha": "2018-06-03",
@@ -2993,14 +3358,16 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": 7839445,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-06-15",
   "tipo": "vuelta",
   "evento": "CAMP-ESPAÑA-2ª CATG-MASCULINO",
   "clubId": "-F01",
-  "campo": "Real Federación Española",
+  "campo": "Córdoba",
   "sistema": "EGA",
   "hcpIni": 5.1,
   "hcpFin": 5.1,
@@ -3009,14 +3376,16 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 7877904,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Esp Golf"
  },
  {
   "fecha": "2018-06-16",
   "tipo": "vuelta",
   "evento": "CAMP-ESPAÑA-2ª CATG-MASCULINO",
   "clubId": "-F01",
-  "campo": "Real Federación Española",
+  "campo": "Córdoba",
   "sistema": "EGA",
   "hcpIni": 5.1,
   "hcpFin": 5.1,
@@ -3025,14 +3394,16 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 7887341,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Esp Golf"
  },
  {
   "fecha": "2018-06-17",
   "tipo": "vuelta",
   "evento": "CAMP-ESPAÑA-2ª CATG-MASCULINO",
   "clubId": "-F01",
-  "campo": "Real Federación Española",
+  "campo": "Córdoba",
   "sistema": "EGA",
   "hcpIni": 5.1,
   "hcpFin": 5.1,
@@ -3041,7 +3412,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 7891361,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Esp Golf"
  },
  {
   "fecha": "2018-06-28",
@@ -3057,7 +3430,8 @@
   "hcpJ": 5,
   "diferencial": null,
   "gameId": 7927107,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizador": null
  },
  {
   "fecha": "2018-07-14",
@@ -3073,7 +3447,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 8002528,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-07-15",
@@ -3089,7 +3465,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 7992512,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-09-22",
@@ -3105,7 +3483,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 8203026,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Canal+"
  },
  {
   "fecha": "2018-10-07",
@@ -3121,7 +3501,8 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 8260401,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizador": null
  },
  {
   "fecha": "2018-12-02",
@@ -3137,7 +3518,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 8399185,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Barberan"
  },
  {
   "fecha": "2019-03-17",
@@ -3153,7 +3536,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 8613914,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Barberan"
  },
  {
   "fecha": "2019-03-31",
@@ -3169,7 +3554,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 8659073,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2019-04-20",
@@ -3185,7 +3572,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 8713035,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Match Quality"
  },
  {
   "fecha": "2019-07-07",
@@ -3201,7 +3590,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 9037535,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2019-07-13",
@@ -3217,7 +3608,9 @@
   "hcpJ": 5,
   "diferencial": null,
   "gameId": 9053810,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2019-08-17",
@@ -3233,7 +3626,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 9167569,
-  "variacion": -0.8
+  "variacion": -0.8,
+  "organizadorOrigen": "excel",
+  "organizador": "Golf Studio"
  },
  {
   "fecha": "2019-08-17",
@@ -3250,7 +3645,9 @@
   "diferencial": null,
   "gameId": 9165897,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Sherry Golf"
  },
  {
   "fecha": "2019-09-08",
@@ -3266,7 +3663,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 9229311,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2019-09-14",
@@ -3282,14 +3681,16 @@
   "hcpJ": 5,
   "diferencial": null,
   "gameId": 9240793,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2019-09-15",
   "tipo": "vuelta",
   "evento": "1ª CATEGORÍA FINAL NACIONAL WGAC",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 4.4,
   "hcpFin": 4.5,
@@ -3298,14 +3699,16 @@
   "hcpJ": 1,
   "diferencial": null,
   "gameId": 9246995,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2019-10-05",
   "tipo": "vuelta",
   "evento": "CAMPEONATO DE ARAGÓN MAYORES DE 30 AÑOS",
   "clubId": "0110",
-  "campo": "0110",
+  "campo": "Las Margas",
   "sistema": "EGA",
   "hcpIni": 4.5,
   "hcpFin": 4.6,
@@ -3314,7 +3717,9 @@
   "hcpJ": 3,
   "diferencial": null,
   "gameId": 9306268,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Fed Aragon"
  },
  {
   "fecha": "2019-10-26",
@@ -3330,7 +3735,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 9377534,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2019-11-17",
@@ -3347,14 +3754,16 @@
   "diferencial": null,
   "gameId": 9434194,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2019-12-14",
   "tipo": "vuelta",
   "evento": "GREEN TEAM",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "EGA",
   "hcpIni": null,
   "hcpFin": null,
@@ -3364,7 +3773,9 @@
   "diferencial": null,
   "gameId": 9490056,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2020-01-26",
@@ -3381,7 +3792,9 @@
   "diferencial": null,
   "gameId": 9672639,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2020-02-08",
@@ -3398,7 +3811,9 @@
   "diferencial": null,
   "gameId": 9948403,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2020-02-22",
@@ -3415,7 +3830,9 @@
   "diferencial": null,
   "gameId": 9981659,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2020-02-29",
@@ -3432,14 +3849,16 @@
   "diferencial": null,
   "gameId": 10003484,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "excel",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2020-06-27",
   "tipo": "vuelta",
   "evento": "RESULTADOS FUERA DE COMPETICION",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "EGA",
   "hcpIni": 4.7,
   "hcpFin": 4.5,
@@ -3448,7 +3867,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 10374402,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Fuera de competición"
  },
  {
   "fecha": "2020-07-18",
@@ -3464,7 +3885,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 10435121,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2020-07-19",
@@ -3480,7 +3903,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 10443387,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2020-08-02",
@@ -3496,7 +3921,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 10491505,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Match Quality"
  },
  {
   "fecha": "2020-08-06",
@@ -3512,7 +3939,8 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 10493043,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizador": null
  },
  {
   "fecha": "2020-08-09",
@@ -3528,7 +3956,8 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 10510171,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizador": null
  },
  {
   "fecha": "2020-08-15",
@@ -3544,7 +3973,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 10528032,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Golf Studio"
  },
  {
   "fecha": "2020-09-12",
@@ -3560,7 +3991,9 @@
   "hcpJ": 5,
   "diferencial": null,
   "gameId": 10614091,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2020-09-20",
@@ -3576,7 +4009,8 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 10642922,
-  "variacion": 0.5
+  "variacion": 0.5,
+  "organizador": null
  },
  {
   "fecha": "2020-10-24",
@@ -3592,7 +4026,8 @@
   "hcpJ": 9,
   "diferencial": null,
   "gameId": 10741174,
-  "variacion": 0.7
+  "variacion": 0.7,
+  "organizador": null
  },
  {
   "fecha": "2020-10-25",
@@ -3608,7 +4043,8 @@
   "hcpJ": 9,
   "diferencial": null,
   "gameId": 10746215,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizador": null
  },
  {
   "fecha": "2020-11-15",
@@ -3624,14 +4060,16 @@
   "hcpJ": 7,
   "diferencial": 6.3,
   "gameId": 10788583,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2020-12-12",
   "tipo": "vuelta",
   "evento": "GREENTEAM  -  ENCIN",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 6.6,
   "hcpFin": 6.3,
@@ -3640,7 +4078,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 10838844,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2020-12-19",
@@ -3656,14 +4096,15 @@
   "hcpJ": null,
   "diferencial": null,
   "gameId": null,
-  "variacion": -1.5
+  "variacion": -1.5,
+  "organizador": null
  },
  {
   "fecha": "2020-12-19",
   "tipo": "vuelta",
   "evento": "RESULTADOS FUERA DE COMPETICION",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "WHS",
   "hcpIni": 4.8,
   "hcpFin": 4.8,
@@ -3672,14 +4113,16 @@
   "hcpJ": 4,
   "diferencial": 6.9,
   "gameId": 10856675,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Fuera de competición"
  },
  {
   "fecha": "2021-02-27",
   "tipo": "vuelta",
   "evento": "GREENTEAM",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 4.8,
   "hcpFin": 6.4,
@@ -3688,14 +4131,16 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 10945463,
-  "variacion": 1.6
+  "variacion": 1.6,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2021-02-28",
   "tipo": "vuelta",
   "evento": "CUARTILLOS  GOLF",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 6.4,
   "hcpFin": 6.2,
@@ -3704,7 +4149,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 10948748,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2021-03-28",
@@ -3720,14 +4167,16 @@
   "hcpJ": 7,
   "diferencial": 11.2,
   "gameId": 11030232,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2021-05-08",
   "tipo": "vuelta",
   "evento": "RESULTADOS FUERA DE COMPETICION",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "WHS",
   "hcpIni": 6.4,
   "hcpFin": 6.4,
@@ -3736,7 +4185,9 @@
   "hcpJ": 3,
   "diferencial": 9.6,
   "gameId": 11162423,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Fuera de competición"
  },
  {
   "fecha": "2021-05-15",
@@ -3752,7 +4203,8 @@
   "hcpJ": 8,
   "diferencial": null,
   "gameId": 11189315,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizador": null
  },
  {
   "fecha": "2021-06-05",
@@ -3768,7 +4220,9 @@
   "hcpJ": 8,
   "diferencial": 7.1,
   "gameId": 11264543,
-  "variacion": 0.8
+  "variacion": 0.8,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2021-06-13",
@@ -3784,7 +4238,9 @@
   "hcpJ": 8,
   "diferencial": 8.2,
   "gameId": 11303801,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2021-07-02",
@@ -3800,7 +4256,8 @@
   "hcpJ": 8,
   "diferencial": 5.5,
   "gameId": 11377752,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizador": null
  },
  {
   "fecha": "2021-07-03",
@@ -3816,7 +4273,9 @@
   "hcpJ": 10,
   "diferencial": null,
   "gameId": 11393707,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2021-07-04",
@@ -3832,7 +4291,9 @@
   "hcpJ": 10,
   "diferencial": null,
   "gameId": 11393864,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Mid-Amateur"
  },
  {
   "fecha": "2021-08-12",
@@ -3848,7 +4309,8 @@
   "hcpJ": 7,
   "diferencial": 6.2,
   "gameId": 11525932,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizador": null
  },
  {
   "fecha": "2021-08-14",
@@ -3864,14 +4326,15 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 11530078,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizador": null
  },
  {
   "fecha": "2021-09-11",
   "tipo": "vuelta",
   "evento": "RESULTADOS FUERA DE COMPETICION",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "WHS",
   "hcpIni": 6.5,
   "hcpFin": 6.6,
@@ -3880,7 +4343,9 @@
   "hcpJ": 6,
   "diferencial": 13.2,
   "gameId": 11615130,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Fuera de competición"
  },
  {
   "fecha": "2021-10-16",
@@ -3896,7 +4361,9 @@
   "hcpJ": 9,
   "diferencial": 8.7,
   "gameId": 11750369,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2021-10-17",
@@ -3912,7 +4379,9 @@
   "hcpJ": 5,
   "diferencial": 11.1,
   "gameId": 11752381,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2021-11-06",
@@ -3928,14 +4397,16 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 11816147,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2021-11-14",
   "tipo": "vuelta",
   "evento": "RESULTADOS FUERA DE COMPETICION",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "WHS",
   "hcpIni": 6.7,
   "hcpFin": 6.6,
@@ -3944,7 +4415,9 @@
   "hcpJ": 4,
   "diferencial": 8.7,
   "gameId": 11843475,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Fuera de competición"
  },
  {
   "fecha": "2021-11-20",
@@ -3960,7 +4433,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 11862838,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2021-12-04",
@@ -3976,14 +4451,16 @@
   "hcpJ": 7,
   "diferencial": 12.9,
   "gameId": 11899031,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2021-12-12",
   "tipo": "vuelta",
   "evento": "RESULTADOS FUERA DE COMPETICION",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "WHS",
   "hcpIni": 6.9,
   "hcpFin": 6.6,
@@ -3992,7 +4469,9 @@
   "hcpJ": 4,
   "diferencial": 9.6,
   "gameId": 11915472,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Fuera de competición"
  },
  {
   "fecha": "2021-12-19",
@@ -4008,7 +4487,9 @@
   "hcpJ": 4,
   "diferencial": 15.6,
   "gameId": 11940043,
-  "variacion": 0.4
+  "variacion": 0.4,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-01-29",
@@ -4024,7 +4505,9 @@
   "hcpJ": 6,
   "diferencial": 13.5,
   "gameId": 12011481,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2022-02-06",
@@ -4040,14 +4523,16 @@
   "hcpJ": 6,
   "diferencial": 8.4,
   "gameId": 12032303,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-02-12",
   "tipo": "vuelta",
   "evento": "GREEN TEAM",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 7.3,
   "hcpFin": 7.3,
@@ -4056,7 +4541,9 @@
   "hcpJ": 8,
   "diferencial": null,
   "gameId": 12050108,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2022-03-06",
@@ -4072,7 +4559,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 12115164,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2022-03-12",
@@ -4088,7 +4577,8 @@
   "hcpJ": 7,
   "diferencial": 5.7,
   "gameId": 12128799,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizador": null
  },
  {
   "fecha": "2022-04-02",
@@ -4104,7 +4594,8 @@
   "hcpJ": 9,
   "diferencial": null,
   "gameId": 12185827,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizador": null
  },
  {
   "fecha": "2022-04-10",
@@ -4120,14 +4611,16 @@
   "hcpJ": 6,
   "diferencial": 5.2,
   "gameId": 12216835,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-05-07",
   "tipo": "vuelta",
   "evento": "CUARTILLOS  CLUB  GOLF",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 6.9,
   "hcpFin": 6.8,
@@ -4136,7 +4629,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 12295960,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-05-14",
@@ -4152,7 +4647,8 @@
   "hcpJ": 4,
   "diferencial": 26,
   "gameId": 12321122,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizador": null
  },
  {
   "fecha": "2022-05-21",
@@ -4168,7 +4664,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 12351115,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2022-06-18",
@@ -4184,7 +4682,9 @@
   "hcpJ": 8,
   "diferencial": 8.8,
   "gameId": 12473511,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-06-19",
@@ -4200,7 +4700,9 @@
   "hcpJ": 8,
   "diferencial": 8.6,
   "gameId": 12483040,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-07-09",
@@ -4216,7 +4718,9 @@
   "hcpJ": 4,
   "diferencial": 6.6,
   "gameId": 12553869,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2022-09-25",
@@ -4232,7 +4736,8 @@
   "hcpJ": 7,
   "diferencial": 8.8,
   "gameId": 12823564,
-  "variacion": -0.5
+  "variacion": -0.5,
+  "organizador": null
  },
  {
   "fecha": "2022-10-22",
@@ -4248,7 +4753,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 12914396,
-  "variacion": 0.4
+  "variacion": 0.4,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2022-10-29",
@@ -4264,7 +4771,9 @@
   "hcpJ": 6,
   "diferencial": 9.3,
   "gameId": 12936915,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Golf Studio"
  },
  {
   "fecha": "2022-11-05",
@@ -4280,7 +4789,9 @@
   "hcpJ": 7,
   "diferencial": 0.7,
   "gameId": 12958596,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2022-11-19",
@@ -4296,7 +4807,8 @@
   "hcpJ": 5,
   "diferencial": 12.7,
   "gameId": 13000516,
-  "variacion": -0.9
+  "variacion": -0.9,
+  "organizador": null
  },
  {
   "fecha": "2023-02-19",
@@ -4312,14 +4824,16 @@
   "hcpJ": 5,
   "diferencial": 9.4,
   "gameId": 13221650,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-02-25",
   "tipo": "vuelta",
   "evento": "TORNEO GREENTEAM",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 6.1,
   "hcpFin": 6.1,
@@ -4328,7 +4842,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 13237957,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2023-03-11",
@@ -4344,14 +4860,16 @@
   "hcpJ": 7,
   "diferencial": 7.9,
   "gameId": 13278862,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2023-03-25",
   "tipo": "vuelta",
   "evento": "CUATRILLOS GOLF",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 6.1,
   "hcpFin": 6.1,
@@ -4360,7 +4878,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 13324500,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-04-16",
@@ -4376,7 +4896,9 @@
   "hcpJ": 6,
   "diferencial": 13.3,
   "gameId": 13385728,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-04-22",
@@ -4392,7 +4914,8 @@
   "hcpJ": 8,
   "diferencial": null,
   "gameId": 13408116,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizador": null
  },
  {
   "fecha": "2023-05-27",
@@ -4409,7 +4932,9 @@
   "diferencial": null,
   "gameId": 13557697,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-05-28",
@@ -4425,7 +4950,9 @@
   "hcpJ": 7,
   "diferencial": 10.5,
   "gameId": 13565124,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-06-04",
@@ -4441,7 +4968,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 13599722,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2023-07-01",
@@ -4457,7 +4986,9 @@
   "hcpJ": 6,
   "diferencial": 4.9,
   "gameId": 13710749,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-07-22",
@@ -4473,7 +5004,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 13785126,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-09-23",
@@ -4490,7 +5023,9 @@
   "diferencial": null,
   "gameId": 13981209,
   "nota": "la RFEG dio error al descargar el detalle",
-  "variacion": null
+  "variacion": null,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-10-21",
@@ -4506,7 +5041,9 @@
   "hcpJ": 5,
   "diferencial": 12.9,
   "gameId": 14081166,
-  "variacion": -0.4
+  "variacion": -0.4,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2023-10-28",
@@ -4522,7 +5059,9 @@
   "hcpJ": 3,
   "diferencial": null,
   "gameId": 14110764,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2023-12-02",
@@ -4538,7 +5077,9 @@
   "hcpJ": 6,
   "diferencial": 17,
   "gameId": 14215191,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "Green Team"
  },
  {
   "fecha": "2023-12-16",
@@ -4554,7 +5095,8 @@
   "hcpJ": 6,
   "diferencial": 6.3,
   "gameId": 14246310,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizador": null
  },
  {
   "fecha": "2024-02-24",
@@ -4570,7 +5112,9 @@
   "hcpJ": 4,
   "diferencial": 16.9,
   "gameId": 14413531,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2024-03-02",
@@ -4586,14 +5130,16 @@
   "hcpJ": 2,
   "diferencial": 12.9,
   "gameId": 14429334,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-03-09",
   "tipo": "vuelta",
   "evento": "CLUB CUARTILLOS",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 5.1,
   "hcpFin": 5.1,
@@ -4602,7 +5148,9 @@
   "hcpJ": 5,
   "diferencial": null,
   "gameId": 14445854,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2024-03-16",
@@ -4618,7 +5166,9 @@
   "hcpJ": 5,
   "diferencial": 6.5,
   "gameId": 14462856,
-  "variacion": 0.2
+  "variacion": 0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-04-20",
@@ -4634,7 +5184,9 @@
   "hcpJ": 3,
   "diferencial": 13.4,
   "gameId": 14569918,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-04-21",
@@ -4650,7 +5202,9 @@
   "hcpJ": 4,
   "diferencial": null,
   "gameId": 14582873,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2024-04-27",
@@ -4666,7 +5220,8 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 14599293,
-  "variacion": 0.5
+  "variacion": 0.5,
+  "organizador": null
  },
  {
   "fecha": "2024-05-18",
@@ -4682,7 +5237,9 @@
   "hcpJ": 6,
   "diferencial": 5.4,
   "gameId": 14680646,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2024-07-10",
@@ -4698,14 +5255,16 @@
   "hcpJ": 5,
   "diferencial": 8.3,
   "gameId": 14905306,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-07-17",
   "tipo": "vuelta",
   "evento": "WORLD AMATEUR GOLFERS CHAMPIONSHIP 2024",
   "clubId": "CMA8",
-  "campo": "CMA8",
+  "campo": "Centro Nacional",
   "sistema": "WHS",
   "hcpIni": 5.5,
   "hcpFin": 5.5,
@@ -4714,7 +5273,9 @@
   "hcpJ": 2,
   "diferencial": 6.9,
   "gameId": 14926333,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-07-24",
@@ -4730,14 +5291,16 @@
   "hcpJ": 5,
   "diferencial": 3.2,
   "gameId": 14951590,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-07-31",
   "tipo": "vuelta",
   "evento": "WORLD AMATEUR GOLFERS CHAMPIONSHIP",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 5.5,
   "hcpFin": 5.3,
@@ -4746,7 +5309,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 14971958,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-09-14",
@@ -4762,7 +5327,9 @@
   "hcpJ": 5,
   "diferencial": 11.9,
   "gameId": 15107378,
-  "variacion": -0.3
+  "variacion": -0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-09-15",
@@ -4778,7 +5345,9 @@
   "hcpJ": 6,
   "diferencial": 8.5,
   "gameId": 15114927,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2024-10-12",
@@ -4794,7 +5363,9 @@
   "hcpJ": 4,
   "diferencial": 7.5,
   "gameId": 15222826,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2024-11-16",
@@ -4810,7 +5381,9 @@
   "hcpJ": 5,
   "diferencial": 9.9,
   "gameId": 15312182,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2024-11-30",
@@ -4826,7 +5399,9 @@
   "hcpJ": 6,
   "diferencial": 8.1,
   "gameId": 15357733,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2024-12-21",
@@ -4842,7 +5417,8 @@
   "hcpJ": 6,
   "diferencial": 19.4,
   "gameId": 15415521,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizador": null
  },
  {
   "fecha": "2025-02-15",
@@ -4858,7 +5434,9 @@
   "hcpJ": 6,
   "diferencial": 8.1,
   "gameId": 15534055,
-  "variacion": 0.3
+  "variacion": 0.3,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-02-24",
@@ -4874,7 +5452,9 @@
   "hcpJ": 6,
   "diferencial": null,
   "gameId": 15569155,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Clubes Sin Campo"
  },
  {
   "fecha": "2025-03-01",
@@ -4890,14 +5470,16 @@
   "hcpJ": 4,
   "diferencial": 8.4,
   "gameId": 15583024,
-  "variacion": 0.4
+  "variacion": 0.4,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2025-03-22",
   "tipo": "vuelta",
   "evento": "CUARTILLOS",
   "clubId": "CMC8",
-  "campo": "Circuito Liga Sin Campo",
+  "campo": "El Encin",
   "sistema": "WHS",
   "hcpIni": 6.4,
   "hcpFin": 6.4,
@@ -4906,7 +5488,9 @@
   "hcpJ": 7,
   "diferencial": null,
   "gameId": 15623078,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-04-27",
@@ -4922,7 +5506,9 @@
   "hcpJ": 7,
   "diferencial": 11.6,
   "gameId": 15738266,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-05-17",
@@ -4938,7 +5524,9 @@
   "hcpJ": 7,
   "diferencial": 8.6,
   "gameId": 15816798,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-05-18",
@@ -4954,7 +5542,9 @@
   "hcpJ": 7,
   "diferencial": 9.7,
   "gameId": 15829860,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-05-29",
@@ -4970,7 +5560,8 @@
   "hcpJ": 9,
   "diferencial": 7.8,
   "gameId": 15871742,
-  "variacion": 0.4
+  "variacion": 0.4,
+  "organizador": null
  },
  {
   "fecha": "2025-06-21",
@@ -4986,7 +5577,9 @@
   "hcpJ": 6,
   "diferencial": 3.5,
   "gameId": 15977375,
-  "variacion": -0.1
+  "variacion": -0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-07-13",
@@ -5002,7 +5595,9 @@
   "hcpJ": 5,
   "diferencial": 9.4,
   "gameId": 16064164,
-  "variacion": -0.6
+  "variacion": -0.6,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-09-20",
@@ -5018,7 +5613,9 @@
   "hcpJ": 6,
   "diferencial": 8.4,
   "gameId": 16298840,
-  "variacion": 0.4
+  "variacion": 0.4,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2025-09-21",
@@ -5034,7 +5631,9 @@
   "hcpJ": 7,
   "diferencial": 10.2,
   "gameId": 16306609,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "WAGC"
  },
  {
   "fecha": "2025-10-18",
@@ -5050,7 +5649,9 @@
   "hcpJ": 6,
   "diferencial": 5.7,
   "gameId": 16407466,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-11-22",
@@ -5066,7 +5667,9 @@
   "hcpJ": 7,
   "diferencial": 14.5,
   "gameId": 16522014,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2025-11-29",
@@ -5082,7 +5685,9 @@
   "hcpJ": 7,
   "diferencial": 12.6,
   "gameId": 16544992,
-  "variacion": 0.6
+  "variacion": 0.6,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-02-21",
@@ -5098,7 +5703,9 @@
   "hcpJ": 8,
   "diferencial": 12,
   "gameId": 16700376,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-03-22",
@@ -5114,7 +5721,9 @@
   "hcpJ": 6,
   "diferencial": 11.9,
   "gameId": 16796027,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-04-12",
@@ -5130,7 +5739,8 @@
   "hcpJ": 8,
   "diferencial": 13.2,
   "gameId": 16857744,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizador": null
  },
  {
   "fecha": "2026-04-30",
@@ -5146,7 +5756,9 @@
   "hcpJ": 8,
   "diferencial": 6.5,
   "gameId": 16931072,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-05-14",
@@ -5162,7 +5774,8 @@
   "hcpJ": 9,
   "diferencial": 11,
   "gameId": 16981039,
-  "variacion": -0.2
+  "variacion": -0.2,
+  "organizador": null
  },
  {
   "fecha": "2026-05-30",
@@ -5178,7 +5791,9 @@
   "hcpJ": 8,
   "diferencial": 10.2,
   "gameId": 17054355,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-06-27",
@@ -5194,7 +5809,9 @@
   "hcpJ": 8,
   "diferencial": 15.5,
   "gameId": 17182241,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-07-18",
@@ -5210,7 +5827,9 @@
   "hcpJ": 8,
   "diferencial": 8.1,
   "gameId": 17264584,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-07-19",
@@ -5226,7 +5845,9 @@
   "hcpJ": 5,
   "diferencial": 14.7,
   "gameId": 17271441,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-09-12",
@@ -5242,7 +5863,9 @@
   "hcpJ": 6,
   "diferencial": 10.2,
   "gameId": 17445942,
-  "variacion": 0.0
+  "variacion": 0.0,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  },
  {
   "fecha": "2026-11-28",
@@ -5258,6 +5881,8 @@
   "hcpJ": 8,
   "diferencial": 15.5,
   "gameId": 17708225,
-  "variacion": 0.1
+  "variacion": 0.1,
+  "organizadorOrigen": "regla",
+  "organizador": "Cuartillos"
  }
 ]

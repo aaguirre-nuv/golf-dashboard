@@ -102,6 +102,7 @@ main { margin-left:var(--nav-w); padding:28px; min-height:100vh; }
 .ht-card { padding:0; overflow:hidden; margin-top:16px; }
 .ht-head { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .ht-sub { font-size:11px; color:var(--muted); }
+.ht-sel { flex-basis:100%; max-width:340px; padding:7px 10px; border:1.5px solid var(--border); border-radius:5px; background:var(--card2); color:var(--text); font-family:inherit; font-size:12px; }
 .ht-year + .ht-year { border-top:1px solid var(--border); }
 .ht-year > summary { list-style:none; cursor:pointer; padding:11px 18px; display:grid; grid-template-columns:70px 1fr auto; gap:12px; align-items:baseline; background:var(--card2); }
 .ht-year > summary::-webkit-details-marker { display:none; }
@@ -1522,6 +1523,7 @@ body.rounds-edit .mr2-chev{display:none}
       <div class="ht-head">
         <h3 style="margin:0">Historial torneo a torneo</h3>
         <span id="ht-sub" class="ht-sub">cargando…</span>
+        <select id="ht-org" class="ht-sel" onchange="htFiltro(this.value)" aria-label="Filtrar por organizador"></select>
       </div>
       <div id="ht-body"></div>
     </div>
@@ -3190,13 +3192,35 @@ async function initHistorialTorneos() {
     const s = document.getElementById('ht-sub'); if (s) s.textContent = 'No se ha podido cargar el historial';
   }
 }
+let HT_ORG = '';  // filtro de organizador: '' = todos, '__sin' = sin organizador
+function htFiltro(v) { HT_ORG = v; renderHistorialTorneos(); }
 function renderHistorialTorneos() {
   const body = document.getElementById('ht-body'); if (!body) return;
   const t = HCP_TORNEOS || [];
   const vueltas = t.filter(f => f.tipo === 'vuelta');
+  // Desplegable de organizadores, por número de torneos
+  const sel = document.getElementById('ht-org');
+  if (sel && !sel.options.length) {
+    const cuenta = {};
+    vueltas.forEach(f => { const k = f.organizador || '__sin'; cuenta[k] = (cuenta[k] || 0) + 1; });
+    const ops = Object.keys(cuenta).filter(k => k !== '__sin').sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, 'es'));
+    sel.innerHTML = '<option value="">Todos los organizadores (' + vueltas.length.toLocaleString('es-ES') + ')</option>' +
+      ops.map(k => '<option value="' + htEsc(k) + '">' + htEsc(k) + ' (' + cuenta[k].toLocaleString('es-ES') + ')</option>').join('') +
+      (cuenta.__sin ? '<option value="__sin">Sin organizador (' + cuenta.__sin + ')</option>' : '');
+    sel.value = HT_ORG;
+  }
+  const casa = f => f.tipo === 'vuelta' && (HT_ORG === '__sin' ? !f.organizador : f.organizador === HT_ORG);
   const sub = document.getElementById('ht-sub');
-  if (sub && t.length) sub.textContent = vueltas.length.toLocaleString('es-ES') + ' torneos oficiales · ' +
-    t[0].fecha.slice(0, 4) + '–' + t[t.length - 1].fecha.slice(0, 4) + ' · hándicap de ' + htNum(t[0].hcpIni != null ? t[0].hcpIni : t.find(f => f.hcpFin != null).hcpFin) + ' a ' + htNum([...t].reverse().find(f => f.hcpFin != null && !f.nota).hcpFin);
+  if (sub && t.length) {
+    if (!HT_ORG) sub.textContent = vueltas.length.toLocaleString('es-ES') + ' torneos oficiales · ' +
+      t[0].fecha.slice(0, 4) + '–' + t[t.length - 1].fecha.slice(0, 4) + ' · hándicap de ' + htNum(t[0].hcpIni != null ? t[0].hcpIni : t.find(f => f.hcpFin != null).hcpFin) + ' a ' + htNum([...t].reverse().find(f => f.hcpFin != null && !f.nota).hcpFin);
+    else {
+      const fs = t.filter(casa), suma = Math.round(fs.reduce((x, f) => x + (f.variacion || 0), 0) * 10) / 10;
+      sub.textContent = fs.length.toLocaleString('es-ES') + (fs.length === 1 ? ' torneo' : ' torneos') +
+        (fs.length ? ' · ' + fs[0].fecha.slice(0, 4) + '–' + fs[fs.length - 1].fecha.slice(0, 4) : '') +
+        ' · su efecto en tu hándicap: ' + (htVar(suma) || '0,0');
+    }
+  }
   const anios = {};
   t.forEach(f => (anios[f.fecha.slice(0, 4)] = anios[f.fecha.slice(0, 4)] || []).push(f));
   let finAnterior = null;
@@ -3206,27 +3230,33 @@ function renderHistorialTorneos() {
     const fin = conHcp.length ? conHcp[conHcp.length - 1].hcpFin : ini;
     const min = conHcp.length ? Math.min(...conHcp.map(f => f.hcpFin)) : null;
     if (fin != null) finAnterior = fin;
-    const n = fs.filter(f => f.tipo === 'vuelta').length;
-    const d = ini != null && fin != null ? Math.round((fin - ini) * 10) / 10 : null;
-    const filas = fs.slice().reverse().map(f => {
+    const visibles = HT_ORG ? fs.filter(casa) : fs;
+    if (!visibles.length) return null;
+    const n = visibles.filter(f => f.tipo === 'vuelta').length;
+    const d = HT_ORG ? Math.round(visibles.reduce((x, f) => x + (f.variacion || 0), 0) * 10) / 10
+      : (ini != null && fin != null ? Math.round((fin - ini) * 10) / 10 : null);
+    const filas = visibles.slice().reverse().map(f => {
       const fecha = f.fecha.slice(8, 10) + '/' + f.fecha.slice(5, 7);
       if (f.tipo !== 'vuelta') return '<div class="ht-row ht-ajuste"><div class="ht-f">' + fecha + '</div>' +
         '<div class="ht-ev"><b>' + (f.tipo === 'apreciacion' ? 'Ajuste por apreciación' : 'Posible ajuste por apreciación') + '</b></div>' +
         '<div class="ht-stb"></div><div class="ht-h">' + htNum(f.hcpIni) + ' → ' + htNum(f.hcpFin) + '</div>' +
         '<div class="ht-d ' + htCls(f.variacion) + '">' + htVar(f.variacion) + '</div></div>';
       const campo = f.campo && f.campo !== f.clubId ? f.campo : (f.clubId ? 'campo ' + f.clubId : '');
-      const extra = [campo, f.diferencial != null ? 'dif. ' + htNum(f.diferencial) : '', f.nota || ''].filter(Boolean).join(' · ');
+      const extra = [HT_ORG ? '' : f.organizador, campo, f.diferencial != null ? 'dif. ' + htNum(f.diferencial) : '', f.nota || ''].filter(Boolean).join(' · ');
       return '<div class="ht-row' + (f.nota ? ' ht-sin' : '') + '"><div class="ht-f">' + fecha + '</div>' +
         '<div class="ht-ev"><b title="' + htEsc(f.evento) + '">' + htEsc(f.evento) + '</b><span>' + htEsc(extra) + '</span></div>' +
         '<div class="ht-stb">' + (f.stb != null ? f.stb + '<small>pts' + (f.bruto ? ' · ' + f.bruto + ' golpes' : '') + '</small>' : '') + '</div>' +
         '<div class="ht-h">' + (f.hcpFin != null ? (f.hcpIni != null ? htNum(f.hcpIni) + ' → ' : '') + htNum(f.hcpFin) + '<small>hándicap</small>' : '') + '</div>' +
         '<div class="ht-d ' + htCls(f.variacion) + '">' + htVar(f.variacion) + '</div></div>';
     }).join('');
+    const resumen = HT_ORG ? n + (n === 1 ? ' torneo' : ' torneos')
+      : n + (n === 1 ? ' torneo' : ' torneos') + ' · de ' + htNum(ini) + ' a ' + htNum(fin) + (min != null ? ' · mejor ' + htNum(min) : '');
     return { a, html: '<summary><span class="ht-y">' + a + '</span>' +
-      '<span class="ht-ys">' + n + (n === 1 ? ' torneo' : ' torneos') + ' · de ' + htNum(ini) + ' a ' + htNum(fin) + (min != null ? ' · mejor ' + htNum(min) : '') + '</span>' +
+      '<span class="ht-ys">' + resumen + '</span>' +
       '<span class="ht-yd ' + htCls(d) + '">' + (d == null ? '' : htVar(d) || '=') + '</span></summary>' + filas };
-  });
-  body.innerHTML = bloques.reverse().map((b, i) => '<details class="ht-year"' + (i === 0 ? ' open' : '') + '>' + b.html + '</details>').join('');
+  }).filter(Boolean);
+  body.innerHTML = bloques.reverse().map((b, i) => '<details class="ht-year"' + (i === 0 || (HT_ORG && bloques.length <= 3) ? ' open' : '') + '>' + b.html + '</details>').join('')
+    || '<div style="padding:18px;color:var(--muted)">Ningún torneo con ese organizador.</div>';
 }
 
 async function initHandicap() {

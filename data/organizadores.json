@@ -1,0 +1,15 @@
+{
+ "_nota": "Organizador de cada torneo del historial (data/handicap_torneos.json). De 2008 a feb-2020 manda el Excel personal (rfeg_data/torneos_excel_2008_2020.json); para lo demás, la primera regla cuyo patrón (expresión regular, sin distinguir mayúsculas) case con el nombre del torneo. Las usan scripts/build_handicap_torneos.py y el Worker. Se editan a mano: añadir una regla y volver a ejecutar el guion.",
+ "reglas": [
+  {"organizador": "Cuartillos", "patron": "CUARTILL|CUATRILL"},
+  {"organizador": "Green Team", "patron": "GREE[NM]\\s*-?\\s*TEAM"},
+  {"organizador": "WAGC", "patron": "WAGC|WORLD AMATEUR GOLFERS"},
+  {"organizador": "Clubes Sin Campo", "patron": "CLUBES SIN CAMPO|\\bCSC\\b"},
+  {"organizador": "Mid-Amateur", "patron": "MID-?\\s*AMATEUR"},
+  {"organizador": "Golf Studio", "patron": "GOLF ESTUDIO|GOLF STUDIO"},
+  {"organizador": "La Razon", "patron": "LA RAZ[OÓ]N"},
+  {"organizador": "Canal+", "patron": "CANAL\\s*\\+|\\bAUDI\\b|MOVISTAR"},
+  {"organizador": "Match Quality", "patron": "MATCH QUALITY"},
+  {"organizador": "Fuera de competición", "patron": "FUERA DE COMPETICI"}
+ ]
+}

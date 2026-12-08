@@ -226,10 +226,14 @@ Guiones de uso puntual (no forman parte de los flujos):
 | `golfshot_scraper.py` | Vueltas antiguas de GolfShot (cookies) | `golfshot_data/` |
 | `build_unified.py`, `enrich_unified.py` | Cruce Arccos + RFEG + GolfShot | `rfeg_data/rounds_unified.json` |
 | `debug_rfeg.py`, `debug_golfshot.py`, `rfeg_retry_test.py` | Pruebas de depuración; los HTML que dejan están en `.gitignore` | — |
+| `extraer_torneos_excel.py` | Organizador y campo de cada torneo 2008-2020, sacados de la hoja «Torneos» del Excel personal `2010-2020 Vueltas Golf.xlsx` (OneDrive, `Golf\Arccos Golf`). Ruta del Excel como argumento. Después, `build_handicap_torneos.py` | `rfeg_data/torneos_excel_2008_2020.json` |
 | `probar_historial_torneos.mjs` | Prueba de pantalla del historial en Chromium sin ventana, a 390 y 1280 px (instrucciones en su cabecera) | Capturas, si se pide carpeta |
 | `worker/probar-torneos.mjs` | Prueba en local de cómo el Worker añade partidas al historial, sin llamar a la RFEG ni a GitHub | — |
 
-`data/campos.json` y `data/excluded.json` no los genera ningún guion: se editan a mano.
+`data/campos.json`, `data/excluded.json` y `data/organizadores.json` no los genera ningún guion: se editan a mano.
+En `organizadores.json` están las reglas (nombre del torneo → organizador) para los torneos que no salen en el
+Excel 2008-2020; si un torneo queda «Sin organizador», se añade una regla y se vuelve a ejecutar
+`build_handicap_torneos.py`. El Worker aplica las mismas reglas a los torneos nuevos.
 
 ---
 

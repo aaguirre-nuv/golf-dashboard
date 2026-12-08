@@ -297,7 +297,8 @@ export function filaWhs(r, campos, config) {
 // Una partida de la RFEG -> apunte de data/handicap_torneos.json (historial torneo a torneo, sembrado con
 // scripts/build_handicap_torneos.py). Entra toda partida oficial, tenga diferencial o no; sin detalle, con nota.
 // hcpIni es el hándicap del último apunte con hándicap.
-export function filaTorneo(g, det, fWhs, campos, hcpPrevio) {
+// organizador: la primera regla de data/organizadores.json cuyo patrón case con el nombre del torneo.
+export function filaTorneo(g, det, fWhs, campos, hcpPrevio, reglas = []) {
   const club = (det && det.clubId) || g.clubId || null;
   const campo = club ? (NOMBRES_RFEG[club] || (campos[club] && campos[club].name) || club) : null;
   const sum = (det && det.summary) || {};
@@ -306,6 +307,9 @@ export function filaTorneo(g, det, fWhs, campos, hcpPrevio) {
     sistema: 'WHS', hcpIni: det ? hcpPrevio : null, hcpFin, stb: sum.scoreTotal ?? null, bruto: sum.grossTotal ?? null,
     hcpJ: det ? (det.playerHcp ?? null) : null, diferencial: fWhs ? fWhs.diferencial : null, gameId: g.gameId };
   fila.variacion = fila.hcpIni != null && hcpFin != null ? redondeo1(hcpFin - fila.hcpIni) : null;
+  const regla = reglas.find(r => new RegExp(r.patron, 'i').test(fila.evento));
+  fila.organizador = regla ? regla.organizador : null;
+  if (regla) fila.organizadorOrigen = 'regla';
   if (!det) fila.nota = 'la RFEG no dio el detalle de la partida';
   return fila;
 }
@@ -356,10 +360,11 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
   const conFila = new Set(filas.map(f => f.gameId));
   const torneos = JSON.parse((await repo.leer('data/handicap_torneos.json', { opcional: true })) || '[]');
   const enTorneos = new Set(torneos.map(t => t.gameId).filter(Boolean));
+  const reglas = (JSON.parse((await repo.leer('data/organizadores.json', { opcional: true })) || '{}').reglas) || [];
   const apuntaTorneo = (g, det, f) => {
     if (enTorneos.has(g.gameId)) return;
     const previo = [...torneos].reverse().find(t => t.hcpFin != null && !t.nota && t.fecha <= (g.date || ''));
-    torneos.push(filaTorneo(g, det, f, campos, previo ? previo.hcpFin : null));
+    torneos.push(filaTorneo(g, det, f, campos, previo ? previo.hcpFin : null, reglas));
     enTorneos.add(g.gameId);
   };
   for (const g of lote) {

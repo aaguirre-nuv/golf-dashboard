@@ -7,7 +7,7 @@ const raiz = process.argv[2] || process.cwd();
 const { actualizarRfeg } = await import(pathToFileURL(raiz + '/worker/worker.js'));
 const disco = { leer: (p, o) => readFile(raiz + '/' + p, 'utf8').catch(e => { if (o && o.opcional && e.code === 'ENOENT') return null; throw e; }) };
 const det = JSON.parse(await readFile(raiz + '/rfeg_data/vueltas_detalle.json', 'utf8')).find(d => d.gameId === 17054355);
-const nueva = { gameId: 99000001, date: '2026-12-06', event: 'PRUEBA LOCAL', clubId: det.clubId };
+const nueva = { gameId: 99000001, date: '2026-12-06', event: 'CUARTILLOS LIGA 2027 - PRUEBA LOCAL', clubId: det.clubId };
 const rota = { gameId: 99000002, date: '2026-12-07', event: 'PRUEBA SIN DETALLE', clubId: '8818' };
 const fed = { pagina: async n => ({ data: n === 0 ? [rota, nueva] : [] }),
   partida: async id => id === 99000001 ? { ...det, date: nueva.date, event: nueva.event, handicap: 7.5 } : null };

@@ -34,10 +34,22 @@ for (const [nombre, vp] of [['movil', { width: 390, height: 844 }], ['escritorio
       ultimoAnio: anios.at(-1) && anios.at(-1).querySelector('summary').innerText.replace(/\s+/g, ' '),
       filas, desbordan, anchoPagina: document.documentElement.scrollWidth };
   });
+  // Filtro por organizador: las filas tienen que ser exactamente las de ese organizador en el JSON
+  const datos = await (await fetch(URL.replace(/[^/]*$/, 'data/handicap_torneos.json'))).json();
+  for (const org of ['Cuartillos', '__sin']) {
+    await p.selectOption('#ht-org', org);
+    const esperado = datos.filter(f => f.tipo === 'vuelta' && (org === '__sin' ? !f.organizador : f.organizador === org)).length;
+    const visto = await p.evaluate(() => ({ filas: document.querySelectorAll('#ht-body .ht-row').length, sub: document.getElementById('ht-sub').textContent,
+      opciones: document.querySelectorAll('#ht-org option').length }));
+    console.log(`[${nombre}] filtro ${org}: ${visto.filas} filas (esperadas ${esperado}) · ${visto.sub} · ${visto.opciones} opciones`);
+    if (visto.filas !== esperado) fallos++;
+  }
+  await p.selectOption('#ht-org', '');
   console.log(`[${nombre}]`, JSON.stringify(r));
   if (!r.paginaActiva || !r.historialVisible || r.anios < 19 || r.filas !== 328 || r.desbordan || r.anchoPagina > vp.width + 1) fallos++;
   if (errores.length) { console.log(`[${nombre}] errores de consola:`, errores); fallos++; }
   if (capturas) {
+    await p.selectOption('#ht-org', 'Cuartillos');
     await p.evaluate(() => document.getElementById('hcp-historial').scrollIntoView());
     await p.screenshot({ path: `${capturas}/historial-${nombre}.png` });
   }

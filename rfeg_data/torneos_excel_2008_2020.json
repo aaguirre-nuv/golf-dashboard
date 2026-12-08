@@ -1,0 +1,1423 @@
+[
+ {
+  "fecha": "2008-07-12",
+  "prueba": "TORNEO ROSA VELASCO",
+  "clubId": "8818",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2008-09-07",
+  "prueba": "I TORNEO LIGA DE INVIERNO 2008",
+  "clubId": "CMA8",
+  "organizador": "CNG",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2008-09-13",
+  "prueba": "TORNEO VERANO 2008",
+  "clubId": "CMA8",
+  "organizador": "CNG",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2008-09-29",
+  "prueba": "GRAN PREMIO A.S.P.V.",
+  "clubId": "CM22",
+  "organizador": "Prisa",
+  "campo": null
+ },
+ {
+  "fecha": "2008-10-25",
+  "prueba": "CIRCUITO AYMERICH GOLF OCTUBRE",
+  "clubId": "8828",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2008-11-15",
+  "prueba": "TORNEO SANTA TERESA",
+  "clubId": "7739",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2008-11-29",
+  "prueba": "TORNEO CALL AND PLAY",
+  "clubId": "8828",
+  "organizador": "Call & Play",
+  "campo": null
+ },
+ {
+  "fecha": "2009-01-31",
+  "prueba": "GREEN- TEAM",
+  "clubId": "9912",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-02-28",
+  "prueba": "TORNEO CALL& PLAY 2009",
+  "clubId": "8818",
+  "organizador": "Call & Play",
+  "campo": null
+ },
+ {
+  "fecha": "2009-04-19",
+  "prueba": "CAMP.F.G.M. PAR 72",
+  "clubId": "CM81",
+  "organizador": "Fed Mad",
+  "campo": null
+ },
+ {
+  "fecha": "2009-04-25",
+  "prueba": "ROBERTO NIETO",
+  "clubId": "7712",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-05-23",
+  "prueba": "GRAN COPA BACARDI 2009",
+  "clubId": "7706",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-06-06",
+  "prueba": "V TORNEO BANCO HERRERO",
+  "clubId": "7770",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-06-07",
+  "prueba": "XIV TORNEO DE GOLF BENEFICO UNICEF",
+  "clubId": "7770",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-06-14",
+  "prueba": "GRAN PREMIO DE PRIMAVERA 09",
+  "clubId": "CMA8",
+  "organizador": "CNG",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2009-06-27",
+  "prueba": "TORNEO PALESTRA",
+  "clubId": "CMA8",
+  "organizador": "CNG",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2009-07-12",
+  "prueba": "PREMIO 12 JULIO DE 2009",
+  "clubId": "7765",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-08-25",
+  "prueba": "I CIRCUITO SANTA MAR═A POLO",
+  "clubId": "AM16",
+  "organizador": "T Jose",
+  "campo": null
+ },
+ {
+  "fecha": "2009-09-05",
+  "prueba": "CALL & PLAY 200",
+  "clubId": "7739",
+  "organizador": "Call & Play",
+  "campo": null
+ },
+ {
+  "fecha": "2009-10-17",
+  "prueba": "TORNEO GOWFING",
+  "clubId": "8828",
+  "organizador": "Gowfing",
+  "campo": null
+ },
+ {
+  "fecha": "2009-11-14",
+  "prueba": "TORNEO GOWFING",
+  "clubId": "8818",
+  "organizador": "Gowfing",
+  "campo": null
+ },
+ {
+  "fecha": "2009-11-28",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CMA9",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2009-11-30",
+  "prueba": "TORNEO NOCTURNO ANM",
+  "clubId": "CM22",
+  "organizador": "Prisa",
+  "campo": null
+ },
+ {
+  "fecha": "2009-12-09",
+  "prueba": "VII TORNEO LIGA SWING MASTER",
+  "clubId": "CMA8",
+  "organizador": "CNG",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2010-01-31",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8828",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-02-20",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8818",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-04-11",
+  "prueba": "TORNEO PRIMAVERA",
+  "clubId": "9912",
+  "organizador": null,
+  "campo": null
+ },
+ {
+  "fecha": "2010-05-08",
+  "prueba": "TORNEO GOWFING-EL FRESNILLO",
+  "clubId": "7739",
+  "organizador": "Gowfing",
+  "campo": null
+ },
+ {
+  "fecha": "2010-05-09",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CM05",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-05-22",
+  "prueba": "I TORNEO DE GOLF RADIO LEON",
+  "clubId": "7770",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-05-23",
+  "prueba": "XV TORNEO UNICEF",
+  "clubId": "7770",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-05-29",
+  "prueba": "I CIRCUITO CANAL + GOLF SABADO",
+  "clubId": "110",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2010-05-30",
+  "prueba": "I CIRCUITO CANAL + GOLF DOMINGO",
+  "clubId": "110",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2010-06-27",
+  "prueba": "TORNEO MAJADAHONDA",
+  "clubId": "8818",
+  "organizador": null,
+  "campo": null
+ },
+ {
+  "fecha": "2010-08-14",
+  "prueba": "OPEN PORSCHE",
+  "clubId": "AM99",
+  "organizador": "T Jose",
+  "campo": null
+ },
+ {
+  "fecha": "2010-08-16",
+  "prueba": "DUKE OF EDINBURGH",
+  "clubId": "AMB9",
+  "organizador": "T Jose",
+  "campo": "La Reserva"
+ },
+ {
+  "fecha": "2010-09-04",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8834",
+  "organizador": "Green Team",
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2010-09-18",
+  "prueba": "CIRCUITO DE GOLF CANAL+",
+  "clubId": "7769",
+  "organizador": "Canal+",
+  "campo": "Lerma"
+ },
+ {
+  "fecha": "2010-10-16",
+  "prueba": "CIRCUITO CLUB DE GOLF CANAL + SABAD",
+  "clubId": "8818",
+  "organizador": "Canal+",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2010-10-17",
+  "prueba": "CIRCUITO CLUB DE GOLF CANAL + DOMIN",
+  "clubId": "8818",
+  "organizador": "Canal+",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2010-10-25",
+  "prueba": "GREEN TEAM",
+  "clubId": "7765",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-11-15",
+  "prueba": "TORNEO NOCTURNO ANM 2010",
+  "clubId": "CM22",
+  "organizador": "Prisa",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2010-11-21",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "7739",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2010-12-12",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CMA9",
+  "organizador": "Green Team",
+  "campo": "Aranjuez"
+ },
+ {
+  "fecha": "2011-02-06",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8828",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2011-02-27",
+  "prueba": "1║ GRAN LIGA CENTRO NACIONAL DE GOL",
+  "clubId": "CMA8",
+  "organizador": "CNG",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2011-04-08",
+  "prueba": "CAMP.ESPAÐA MASC.3¬ CATEGORIA",
+  "clubId": "8818",
+  "organizador": "Fed Esp Golf",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2011-04-09",
+  "prueba": "CAMP.ESPAÐA MASC.3¬ CATEGORIA",
+  "clubId": "8818",
+  "organizador": "Fed Esp Golf",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2011-04-10",
+  "prueba": "CAMP.ESPAÐA MASC.3¬ CATEGORIA",
+  "clubId": "8818",
+  "organizador": "Fed Esp Golf",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2011-05-08",
+  "prueba": "III TORNEO EL RINCËN DEL GOLF",
+  "clubId": "CM04",
+  "organizador": "Green Team",
+  "campo": "RACE"
+ },
+ {
+  "fecha": "2011-05-11",
+  "prueba": "TORNEO COMERCIAL MERCEDES BENZ (11)",
+  "clubId": "CM81",
+  "organizador": "Comercial",
+  "campo": null
+ },
+ {
+  "fecha": "2011-05-19",
+  "prueba": "CIRCUITO CANAL+ 19/05/2011",
+  "clubId": "8834",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2011-05-20",
+  "prueba": "CIRCUITO CANAL+ 20/05/2011",
+  "clubId": "8834",
+  "organizador": "Canal+",
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2011-05-26",
+  "prueba": "1║ TORNEO GOLF LA RAZON",
+  "clubId": "CM81",
+  "organizador": "La Razon",
+  "campo": null
+ },
+ {
+  "fecha": "2011-05-27",
+  "prueba": "II CIRCUITO GOLF CANAL + (VIERNES)",
+  "clubId": "CMA8",
+  "organizador": "Canal+",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2011-05-28",
+  "prueba": "GOWFING",
+  "clubId": "7765",
+  "organizador": "Gowfing",
+  "campo": "La Almarza"
+ },
+ {
+  "fecha": "2011-06-11",
+  "prueba": "CIRCUITO GOWFING TORNEO LAYOS",
+  "clubId": "8818",
+  "organizador": "Gowfing",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2011-07-16",
+  "prueba": "CIRCUITO CLUB DE GOLF CANAL + TORNE",
+  "clubId": "7772",
+  "organizador": "Canal+",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2011-07-17",
+  "prueba": "TORNEO GREEN TEAM 17/07/11",
+  "clubId": "CM05",
+  "organizador": "Green Team",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2011-07-23",
+  "prueba": "II CIRCUITO CANAL+",
+  "clubId": "7739",
+  "organizador": "Canal+",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2011-07-24",
+  "prueba": "II CIRCUITO CANAL+",
+  "clubId": "7739",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2011-10-30",
+  "prueba": "FINAL NACIONAL CANAL +",
+  "clubId": "9915",
+  "organizador": "Canal+",
+  "campo": "Isla Valdecañas"
+ },
+ {
+  "fecha": "2011-12-17",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CMA8",
+  "organizador": "Green Team",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2012-02-11",
+  "prueba": "3 PRUEBA CIRCUITO CANAL+",
+  "clubId": "CMA9",
+  "organizador": "Canal+",
+  "campo": "Aranjuez"
+ },
+ {
+  "fecha": "2012-02-14",
+  "prueba": "TORNEO 12/02/2012",
+  "clubId": "9915",
+  "organizador": null,
+  "campo": null
+ },
+ {
+  "fecha": "2012-02-19",
+  "prueba": "4 PRUEBA CIRCUITO CANAL+",
+  "clubId": "CMA9",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2012-03-03",
+  "prueba": "FINAL CANAL+",
+  "clubId": "CMA9",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2012-03-11",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CMC8",
+  "organizador": "Green Team",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2012-03-28",
+  "prueba": "II TORNEO GOLF LA RAZON",
+  "clubId": "CM81",
+  "organizador": "La Razon",
+  "campo": null
+ },
+ {
+  "fecha": "2012-04-15",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "7772",
+  "organizador": "Green Team",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2012-05-19",
+  "prueba": "CIRCUITO CLUB DE GOLF CANAL+ 19/05",
+  "clubId": "CMC8",
+  "organizador": "Canal+",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2012-05-20",
+  "prueba": "CIRCUITO CLUB DE GOLF CANAL+ (D)",
+  "clubId": "CMC8",
+  "organizador": "Canal+",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2012-05-30",
+  "prueba": "III TORNEO DE GOLF LA RAZON",
+  "clubId": "CMC8",
+  "organizador": "La Razon",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2012-06-09",
+  "prueba": "CIRCUITO CANAL+ SABADO",
+  "clubId": "CMA9",
+  "organizador": "Canal+",
+  "campo": "Aranjuez"
+ },
+ {
+  "fecha": "2012-06-10",
+  "prueba": "CIRCUITO CANAL+ DOMINGO",
+  "clubId": "CMA9",
+  "organizador": "Canal+",
+  "campo": "Aranjuez"
+ },
+ {
+  "fecha": "2012-06-16",
+  "prueba": "CIRCUITO CLUB GOLF CANAL + REALE SE",
+  "clubId": "7772",
+  "organizador": "Canal+",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2012-06-17",
+  "prueba": "CIRCUITO CLUB GOLF CANAL + REALE SE",
+  "clubId": "7772",
+  "organizador": "Canal+",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2012-07-01",
+  "prueba": "TORNEO EL RINCON DEL GOLF 01/07/12",
+  "clubId": "CM05",
+  "organizador": "Green Team",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2012-07-21",
+  "prueba": "III CIRCUITO CANAL+ REALE SEGUROS",
+  "clubId": "7739",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2012-07-22",
+  "prueba": "III CIRCUITO CANAL REALE SEGUROS",
+  "clubId": "7739",
+  "organizador": "Canal+",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2012-08-21",
+  "prueba": "TORNEO DUQUE DE EDIMBURGO 21/08/201",
+  "clubId": "AMB9",
+  "organizador": "T Jose",
+  "campo": "La Reserva"
+ },
+ {
+  "fecha": "2012-09-22",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "7739",
+  "organizador": "Green Team",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2012-09-27",
+  "prueba": "TORNEO DE GOLF CCHS - ENCIN GOLF",
+  "clubId": "CMC8",
+  "organizador": "Comercial",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2012-11-03",
+  "prueba": "FINAL CIRCUITO CLUB DE GOLF CANAL+",
+  "clubId": "LV28",
+  "organizador": "Canal+",
+  "campo": "Las Colinas"
+ },
+ {
+  "fecha": "2012-11-04",
+  "prueba": "FINAL CIRCUITO CLUB DE GOLF CANAL+",
+  "clubId": "LV28",
+  "organizador": "Canal+",
+  "campo": "Las Colinas"
+ },
+ {
+  "fecha": "2012-12-03",
+  "prueba": "TORNEO GREEN TEAM - ENCIN GOLF",
+  "clubId": "CMC8",
+  "organizador": "Green Team",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2013-01-27",
+  "prueba": "GREEN TEAM",
+  "clubId": "CMA8",
+  "organizador": "Green Team",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2013-02-23",
+  "prueba": "GREEN TEAM 2013",
+  "clubId": "8828",
+  "organizador": "Green Team",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2013-03-03",
+  "prueba": "TORNEO GREEN TEAM - ENCIN GOLF",
+  "clubId": "CMC8",
+  "organizador": "Green Team",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2013-04-06",
+  "prueba": "I1 AUDI CANAL + TOUR- AMERICA",
+  "clubId": "AM81",
+  "organizador": "Canal+",
+  "campo": "La Cala"
+ },
+ {
+  "fecha": "2013-04-07",
+  "prueba": "I2 AUDI CANAL + TOUR - AMERICA",
+  "clubId": "AM81",
+  "organizador": "Canal+",
+  "campo": "La Cala"
+ },
+ {
+  "fecha": "2013-04-22",
+  "prueba": "TORNEO GREEN TEAM - ABRIL 2013",
+  "clubId": "CM81",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2013-05-11",
+  "prueba": "COPA ESPAÐA DE MEDIOS DE COMUNICACI",
+  "clubId": "CMA8",
+  "organizador": "Medios Comunicación",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2013-05-19",
+  "prueba": "TORNEO 6 AUDI CANAL + TOUR DOMINGO",
+  "clubId": "8818",
+  "organizador": "Canal+",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2013-06-01",
+  "prueba": "TORNEO 7- AUDI CANAL + TOUR",
+  "clubId": "7772",
+  "organizador": "Canal+",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2013-06-29",
+  "prueba": "AUDI CANAL+ TOUR 29.06.2013",
+  "clubId": "8834",
+  "organizador": "Canal+",
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2013-07-07",
+  "prueba": "AUDI CANAL+ TOUR TORNEO 14",
+  "clubId": "CM81",
+  "organizador": "Canal+",
+  "campo": "El olivar"
+ },
+ {
+  "fecha": "2013-07-16",
+  "prueba": "TORNEO LA RAZON 2013",
+  "clubId": "CM05",
+  "organizador": "La Razon",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2013-08-09",
+  "prueba": "TORNEO EL PERIODOCO DE SOTOGRANDE",
+  "clubId": "AM99",
+  "organizador": "T Jose",
+  "campo": null
+ },
+ {
+  "fecha": "2013-09-20",
+  "prueba": "TORNEO FUNDACION CLINICA MENORCA 20",
+  "clubId": "CM05",
+  "organizador": "La Razon",
+  "campo": null
+ },
+ {
+  "fecha": "2013-09-21",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "7739",
+  "organizador": "Green Team",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2013-09-28",
+  "prueba": "CIRCUITO CANAL + 28/09/13",
+  "clubId": "CM05",
+  "organizador": "Canal+",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2013-10-06",
+  "prueba": "AUDI CANAL+ TOUR 6.10.13",
+  "clubId": "9915",
+  "organizador": "Canal+",
+  "campo": "Isla Valdecañas"
+ },
+ {
+  "fecha": "2013-10-19",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CM07",
+  "organizador": "Green Team",
+  "campo": "Lomas"
+ },
+ {
+  "fecha": "2013-10-24",
+  "prueba": "PREMIO XV ANIVERSARIO LA RAZON",
+  "clubId": "CM02",
+  "organizador": "La Razon",
+  "campo": null
+ },
+ {
+  "fecha": "2013-11-25",
+  "prueba": "FINAL CIRCUITO AUDI CANAL+",
+  "clubId": "LV28",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2013-11-26",
+  "prueba": "FINAL CIRCUITO AUDI CANAL+",
+  "clubId": "LV28",
+  "organizador": "Canal+",
+  "campo": null
+ },
+ {
+  "fecha": "2013-11-30",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CMA8",
+  "organizador": "Green Team",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2014-01-25",
+  "prueba": "GREEN TEAM 2014",
+  "clubId": "8828",
+  "organizador": "Green Team",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2014-02-15",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8818",
+  "organizador": "Green Team",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2014-03-15",
+  "prueba": "TORNEO GREEN TEAM MARZO 2014",
+  "clubId": "CM81",
+  "organizador": "Green Team",
+  "campo": "El olivar"
+ },
+ {
+  "fecha": "2014-04-06",
+  "prueba": "TORNEO GREENTEAM",
+  "clubId": "7772",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2014-04-12",
+  "prueba": "COPA ESPAÑA COMUNICACIÓN",
+  "clubId": "CMA8",
+  "organizador": "Medios Comunicación",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2014-04-26",
+  "prueba": "TORNEO INAUGURAL 1 AUDI CANAL+ SUR",
+  "clubId": "MM01",
+  "organizador": "Canal+",
+  "campo": "La Manga"
+ },
+ {
+  "fecha": "2014-04-27",
+  "prueba": "TORNEO INAUGURAL 2 AUDI CANAL+ SUR",
+  "clubId": "MM01",
+  "organizador": "Canal+",
+  "campo": "La Manga"
+ },
+ {
+  "fecha": "2014-05-27",
+  "prueba": "X TORNEO DE GOLF \"LA RAZON\" CCVM TA",
+  "clubId": "CM02",
+  "organizador": "La Razon",
+  "campo": "Club de Campo"
+ },
+ {
+  "fecha": "2014-06-07",
+  "prueba": "CIRCUITO CANAL + - AUDI (SABADO)",
+  "clubId": "1101",
+  "organizador": "Canal+",
+  "campo": "Pedreña"
+ },
+ {
+  "fecha": "2014-06-08",
+  "prueba": "CIRCUITO CANAL + AUDI (DOMINGO)",
+  "clubId": "1101",
+  "organizador": "Canal+",
+  "campo": "Pedreña"
+ },
+ {
+  "fecha": "2014-06-28",
+  "prueba": "TORNEO 16 - AUDI CANAL + TOUR",
+  "clubId": "7772",
+  "organizador": "Canal+",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2014-07-19",
+  "prueba": "TORNEO GREEN TEAM (POS.1)",
+  "clubId": "LV51",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2014-09-20",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CM07",
+  "organizador": "Green Team",
+  "campo": "Lomas"
+ },
+ {
+  "fecha": "2014-10-04",
+  "prueba": "TORNEO GREEN TEAM - 4 DE OCTUBRE",
+  "clubId": "CMC8",
+  "organizador": "Green Team",
+  "campo": null
+ },
+ {
+  "fecha": "2014-10-12",
+  "prueba": "TORNEO LA SER-EL PAIS",
+  "clubId": "8818",
+  "organizador": "Prisa",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2014-11-05",
+  "prueba": "TORNEO DE GOLF LA RAZON",
+  "clubId": "CM04",
+  "organizador": "La Razon",
+  "campo": "RACE"
+ },
+ {
+  "fecha": "2014-11-15",
+  "prueba": "TORNEO TUSTORNEOSDEGOLF 15.11.2014",
+  "clubId": "8834",
+  "organizador": null,
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2014-11-22",
+  "prueba": "TORNEO GREEN TEAM 22.11.2014",
+  "clubId": "8834",
+  "organizador": "Green Team",
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2014-12-13",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CMA8",
+  "organizador": "Green Team",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2015-02-08",
+  "prueba": "TORNEO GREEN TEAM 08.02.2015",
+  "clubId": "8834",
+  "organizador": "Green Team",
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2015-02-28",
+  "prueba": "1º TORNEO GREEN TEAM GOLF",
+  "clubId": "7705",
+  "organizador": "Green Team",
+  "campo": "Candeleda"
+ },
+ {
+  "fecha": "2015-03-14",
+  "prueba": "TORNEO GREEN TEAM 14/03/2015",
+  "clubId": "CM81",
+  "organizador": "Green Team",
+  "campo": "El olivar"
+ },
+ {
+  "fecha": "2015-04-11",
+  "prueba": "TORNEO NOCHES DEL MASTER",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2015-04-26",
+  "prueba": "TORNEO GREEN TEAM 26/04/2015",
+  "clubId": "CM05",
+  "organizador": "Green Team",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2015-05-10",
+  "prueba": "GREENTEAM",
+  "clubId": "7772",
+  "organizador": "Green Team",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2015-06-13",
+  "prueba": "Torneo Green Team",
+  "clubId": "7765",
+  "organizador": "Green Team",
+  "campo": "La Almarza"
+ },
+ {
+  "fecha": "2015-06-22",
+  "prueba": "TORNEO DE GOLF LA RAZON - ENCIN GOL",
+  "clubId": "CMC8",
+  "organizador": "La Razon",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2015-07-24",
+  "prueba": "TORNEO LOS CUARTILLOS - JULIO - ENC",
+  "clubId": "CMC8",
+  "organizador": "Cuartillos",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2015-09-06",
+  "prueba": "GREEN TEAM 2015 AVILA",
+  "clubId": "7739",
+  "organizador": "Green Team",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2015-09-09",
+  "prueba": "TORNEO LA RAZON 09/09/2015",
+  "clubId": "CM05",
+  "organizador": "La Razon",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2015-09-25",
+  "prueba": "V COPA DE ORO FOURBALL",
+  "clubId": "AM17",
+  "organizador": "T Jose",
+  "campo": "Novo Sancti Petri"
+ },
+ {
+  "fecha": "2015-09-26",
+  "prueba": "INDIVIDUAL MEDAL PLAY",
+  "clubId": "AM17",
+  "organizador": "T Jose",
+  "campo": "Novo Sancti Petri"
+ },
+ {
+  "fecha": "2016-04-01",
+  "prueba": "TORNEO LA RAZÓN",
+  "clubId": "7743",
+  "organizador": "La Razon",
+  "campo": "Los Angeles San Rafael"
+ },
+ {
+  "fecha": "2016-04-09",
+  "prueba": "GRAND SLAM MASTERS DE AUGUSTA C1",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2016-05-12",
+  "prueba": "TORNEO LA RAZON - OLIVAR DE LA HINO",
+  "clubId": "CM81",
+  "organizador": "La Razon",
+  "campo": "El Olivar"
+ },
+ {
+  "fecha": "2016-05-14",
+  "prueba": "TORNEO MADRID",
+  "clubId": "AM85",
+  "organizador": "Green Team",
+  "campo": "Real de Sevilla"
+ },
+ {
+  "fecha": "2016-06-04",
+  "prueba": "GRUPO PRISA",
+  "clubId": "7772",
+  "organizador": "Prisa",
+  "campo": "La Faisanera"
+ },
+ {
+  "fecha": "2016-06-12",
+  "prueba": "IV TORNEO ANDA YA 12/06/2016",
+  "clubId": "CM06",
+  "organizador": "Prisa",
+  "campo": "Las Matas"
+ },
+ {
+  "fecha": "2016-06-18",
+  "prueba": "GREEN TEAM ANTONIO GARCIA",
+  "clubId": "7765",
+  "organizador": "Green Team",
+  "campo": "La Almarza"
+ },
+ {
+  "fecha": "2016-06-25",
+  "prueba": "40 ANIVERSARIO CAMPO 2",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2016-07-23",
+  "prueba": "TORNEO GREEN TEAM 23/7/2016",
+  "clubId": "7739",
+  "organizador": "Green Team",
+  "campo": "Fresnillo"
+ },
+ {
+  "fecha": "2016-10-15",
+  "prueba": "CAMPEONATO INDIVIDUAL DE CABALLEROS",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2016-10-16",
+  "prueba": "CAMPEONATO INDIVIDUAL DE CABALLEROS",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2016-10-29",
+  "prueba": "PUNTUABLE GLM C1",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2016-11-19",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8818",
+  "organizador": "Green Team",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2016-12-17",
+  "prueba": "GREEN TEAM",
+  "clubId": "CM81",
+  "organizador": "Green Team",
+  "campo": "El Olivar"
+ },
+ {
+  "fecha": "2017-01-14",
+  "prueba": "COPA SCRATCH C2",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2017-02-05",
+  "prueba": "PUNTUABLE GLM INDIVIDUAL C1",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2017-02-18",
+  "prueba": "COPA SCRATCH C4",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2017-02-25",
+  "prueba": "CTO. MID-AMATEUR RFMG",
+  "clubId": "CMA5",
+  "organizador": "Mid-Amateur",
+  "campo": "Santander"
+ },
+ {
+  "fecha": "2017-02-26",
+  "prueba": "CTO. MID-AMATEUR RFMG",
+  "clubId": "CMA5",
+  "organizador": "Mid-Amateur",
+  "campo": "Santander"
+ },
+ {
+  "fecha": "2017-03-23",
+  "prueba": "XI CIRCUITO GOLF MELIA",
+  "clubId": "CMA5",
+  "organizador": "Melia",
+  "campo": "Santander"
+ },
+ {
+  "fecha": "2017-03-25",
+  "prueba": "CAMPEONATO ABIERTO DE MADRID MID-AM",
+  "clubId": "CM05",
+  "organizador": "Mid-Amateur",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2017-03-26",
+  "prueba": "CAMPEONATO ABIERTO DE MADRID MID-AM",
+  "clubId": "CM05",
+  "organizador": "Mid-Amateur",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2017-03-30",
+  "prueba": "TORNEO LA RAZON 30/03/2017 JUEVES",
+  "clubId": "CM05",
+  "organizador": "La Razon",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2017-04-01",
+  "prueba": "ULTIMA COPA SCRATCH C3",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2017-05-06",
+  "prueba": "AUDI RETAIL SABADO C1",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2017-05-13",
+  "prueba": "CIRCUITO SUMMUM TOP 10",
+  "clubId": "AM85",
+  "organizador": "Summum",
+  "campo": "Real de Sevilla"
+ },
+ {
+  "fecha": "2017-05-27",
+  "prueba": "MERCEDES BENZ C3",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2017-06-02",
+  "prueba": "TORNEO LOS CUARTILLOS",
+  "clubId": "CMC8",
+  "organizador": "Cuartillos",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2017-10-07",
+  "prueba": "CAMPEONATO DOBLES CABALLEROS GLM C3",
+  "clubId": "CM52",
+  "organizador": "Moraleja",
+  "campo": "Moraleja"
+ },
+ {
+  "fecha": "2018-02-03",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "8818",
+  "organizador": "Green Team",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2018-02-24",
+  "prueba": "GREEN TEAM 2018",
+  "clubId": "8828",
+  "organizador": "Green Team",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2018-03-18",
+  "prueba": "CAMPEONATO DOBLES CABALLEROS",
+  "clubId": "CM03",
+  "organizador": "Barberan",
+  "campo": "Barberan"
+ },
+ {
+  "fecha": "2018-03-25",
+  "prueba": "GREEN TEAM",
+  "clubId": "8816",
+  "organizador": "Green Team",
+  "campo": "Cabanillas"
+ },
+ {
+  "fecha": "2018-04-06",
+  "prueba": "TORNEO CUARTILLOS VIERNES",
+  "clubId": "7712",
+  "organizador": "Cuartillos",
+  "campo": "Lerma"
+ },
+ {
+  "fecha": "2018-04-14",
+  "prueba": "TORNEO GREEN TEAM",
+  "clubId": "CM60",
+  "organizador": "Green Team",
+  "campo": "Retamares"
+ },
+ {
+  "fecha": "2018-04-21",
+  "prueba": "AUDI MOVISTAR + TOUR SABADO SUR",
+  "clubId": "MM01",
+  "organizador": "Canal+",
+  "campo": "La Manga"
+ },
+ {
+  "fecha": "2018-04-22",
+  "prueba": "AUDI MOVISTAR + TOUR DOMINGO SUR",
+  "clubId": "MM01",
+  "organizador": "Canal+",
+  "campo": "La Manga"
+ },
+ {
+  "fecha": "2018-05-05",
+  "prueba": "AUDI MOVISTAR+ TOUR 2018",
+  "clubId": "CM61",
+  "organizador": "Canal+",
+  "campo": "Dehesa"
+ },
+ {
+  "fecha": "2018-05-06",
+  "prueba": "AUDI MOVISTAR+ TOUR 2018 DOMINGO",
+  "clubId": "CM61",
+  "organizador": "Canal+",
+  "campo": "Dehesa"
+ },
+ {
+  "fecha": "2018-05-27",
+  "prueba": "TORNEO ABIERTO DE FEDERACION",
+  "clubId": "CM03",
+  "organizador": "Barberan",
+  "campo": "Barberan"
+ },
+ {
+  "fecha": "2018-06-03",
+  "prueba": "AUDI MOVISTAR+ 2018 - PRUEBA 8 DOMI",
+  "clubId": "8828",
+  "organizador": "Canal+",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2018-06-15",
+  "prueba": "CAMP-ESPAÑA-2ª CATG-MASCULINO",
+  "clubId": "AM06",
+  "organizador": "Fed Esp Golf",
+  "campo": "Córdoba"
+ },
+ {
+  "fecha": "2018-06-16",
+  "prueba": "CAMP-ESPAÑA-2ª CATG-MASCULINO",
+  "clubId": "AM06",
+  "organizador": "Fed Esp Golf",
+  "campo": "Córdoba"
+ },
+ {
+  "fecha": "2018-06-17",
+  "prueba": "CAMP-ESPAÑA-2ª CATG-MASCULINO",
+  "clubId": "AM06",
+  "organizador": "Fed Esp Golf",
+  "campo": "Córdoba"
+ },
+ {
+  "fecha": "2018-12-02",
+  "prueba": "Virgen del Loreto",
+  "clubId": null,
+  "organizador": "Barberan",
+  "campo": "Barberan"
+ },
+ {
+  "fecha": "2019-03-17",
+  "prueba": "Iberosport",
+  "clubId": null,
+  "organizador": "Barberan",
+  "campo": "Barberan"
+ },
+ {
+  "fecha": "2019-03-31",
+  "prueba": "Cuartillos Layos",
+  "clubId": null,
+  "organizador": "Cuartillos",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2019-04-20",
+  "prueba": "Match Quality Golf",
+  "clubId": null,
+  "organizador": "Match Quality",
+  "campo": "Sherry Golf"
+ },
+ {
+  "fecha": "2019-07-07",
+  "prueba": "Green Team 2019",
+  "clubId": null,
+  "organizador": "Green Team",
+  "campo": "La Herreria"
+ },
+ {
+  "fecha": "2019-07-13",
+  "prueba": "World Champions Amateur",
+  "clubId": null,
+  "organizador": "WAGC",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2019-08-16",
+  "prueba": "I Torneo de Parejas Copa Sherry Golf",
+  "clubId": null,
+  "organizador": "Sherry Golf",
+  "campo": "Sherry Golf"
+ },
+ {
+  "fecha": "2019-08-17",
+  "prueba": "Torneo Golf Studio",
+  "clubId": null,
+  "organizador": "Golf Studio",
+  "campo": "Villanueva"
+ },
+ {
+  "fecha": "2019-09-08",
+  "prueba": "Torneo de la amistad",
+  "clubId": null,
+  "organizador": "Cuartillos",
+  "campo": "Barberan"
+ },
+ {
+  "fecha": "2019-09-14",
+  "prueba": "Final Nacional WAGC",
+  "clubId": null,
+  "organizador": "WAGC",
+  "campo": "Santander"
+ },
+ {
+  "fecha": "2019-09-15",
+  "prueba": "Final Nacional WAGC",
+  "clubId": null,
+  "organizador": "WAGC",
+  "campo": "Centro Nacional"
+ },
+ {
+  "fecha": "2019-10-05",
+  "prueba": "Campeonato Aragon Mid Amateur (+30)",
+  "clubId": null,
+  "organizador": "Fed Aragon",
+  "campo": "Las Margas"
+ },
+ {
+  "fecha": "2019-10-26",
+  "prueba": "Torneo Franck Benouniche",
+  "clubId": null,
+  "organizador": "Green Team",
+  "campo": "Lomas"
+ },
+ {
+  "fecha": "2019-11-17",
+  "prueba": "Torneo Liga Cuartilla",
+  "clubId": null,
+  "organizador": "Cuartillos",
+  "campo": "Layos"
+ },
+ {
+  "fecha": "2019-12-14",
+  "prueba": "GREEN TEAM",
+  "clubId": null,
+  "organizador": "Green Team",
+  "campo": "El Encin"
+ },
+ {
+  "fecha": "2020-01-26",
+  "prueba": "Orden mérito Cuartillos",
+  "clubId": null,
+  "organizador": "Cuartillos",
+  "campo": "Valdeluz"
+ },
+ {
+  "fecha": "2020-02-08",
+  "prueba": "Green Team 2020",
+  "clubId": null,
+  "organizador": "Green Team",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2020-02-22",
+  "prueba": "Orden mérito Cuartillos",
+  "clubId": null,
+  "organizador": "Cuartillos",
+  "campo": "Palomarejos"
+ },
+ {
+  "fecha": "2020-02-29",
+  "prueba": "Green Team 2020",
+  "clubId": null,
+  "organizador": "Green Team",
+  "campo": "Olivar"
+ }
+]
