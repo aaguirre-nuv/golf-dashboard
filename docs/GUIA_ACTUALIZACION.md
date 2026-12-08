@@ -222,9 +222,12 @@ Guiones de uso puntual (no forman parte de los flujos):
 | `rfeg_campos_scraper.py` | Valor de campo y slope de cada campo (web pública RFEG) | `rfeg_data/campos_vc_vs_completo.json` |
 | `rfeg_fedcodes.py` | Código federativo de cada campo (web pública RFEG) | `rfeg_data/campos_fedcode_map.json` |
 | `build_handicap_history.py` | Historial de hándicap desde 2008 (Excel `rfeg_data/Copia_de_Listado_Torneos_Oficiales.xlsx` + RFEG) | `rfeg_data/handicap_history.json` |
+| `build_handicap_torneos.py` | Historial **torneo a torneo** que enseña la pantalla de hándicap: une el anterior con `data/handicap_whs.json` y las partidas oficiales de `rfeg_data/`, sin llamar a la RFEG. Se ejecutó una vez para sembrarlo (2026-12-08); desde entonces lo mantiene el Worker, que añade cada partida oficial nueva. Volver a ejecutarlo rehace el fichero entero | `data/handicap_torneos.json` |
 | `golfshot_scraper.py` | Vueltas antiguas de GolfShot (cookies) | `golfshot_data/` |
 | `build_unified.py`, `enrich_unified.py` | Cruce Arccos + RFEG + GolfShot | `rfeg_data/rounds_unified.json` |
 | `debug_rfeg.py`, `debug_golfshot.py`, `rfeg_retry_test.py` | Pruebas de depuración; los HTML que dejan están en `.gitignore` | — |
+| `probar_historial_torneos.mjs` | Prueba de pantalla del historial en Chromium sin ventana, a 390 y 1280 px (instrucciones en su cabecera) | Capturas, si se pide carpeta |
+| `worker/probar-torneos.mjs` | Prueba en local de cómo el Worker añade partidas al historial, sin llamar a la RFEG ni a GitHub | — |
 
 `data/campos.json` y `data/excluded.json` no los genera ningún guion: se editan a mano.
 

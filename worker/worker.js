@@ -294,6 +294,22 @@ export function filaWhs(r, campos, config) {
     tee: barra, gross: bruto, stableford: stb, playerHcp: hj, vc, vs, par, asc, diferencial: dif, hcpAfter: r.handicap, is_9holes: !!nueve };
 }
 
+// Una partida de la RFEG -> apunte de data/handicap_torneos.json (historial torneo a torneo, sembrado con
+// scripts/build_handicap_torneos.py). Entra toda partida oficial, tenga diferencial o no; sin detalle, con nota.
+// hcpIni es el hándicap del último apunte con hándicap.
+export function filaTorneo(g, det, fWhs, campos, hcpPrevio) {
+  const club = (det && det.clubId) || g.clubId || null;
+  const campo = club ? (NOMBRES_RFEG[club] || (campos[club] && campos[club].name) || club) : null;
+  const sum = (det && det.summary) || {};
+  const hcpFin = det && det.handicap != null ? det.handicap : null;
+  const fila = { fecha: g.date || '', tipo: 'vuelta', evento: (g.event || '').trim(), clubId: club, campo,
+    sistema: 'WHS', hcpIni: det ? hcpPrevio : null, hcpFin, stb: sum.scoreTotal ?? null, bruto: sum.grossTotal ?? null,
+    hcpJ: det ? (det.playerHcp ?? null) : null, diferencial: fWhs ? fWhs.diferencial : null, gameId: g.gameId };
+  fila.variacion = fila.hcpIni != null && hcpFin != null ? redondeo1(hcpFin - fila.hcpIni) : null;
+  if (!det) fila.nota = 'la RFEG no dio el detalle de la partida';
+  return fila;
+}
+
 // handicap_rounds.json a partir de todas las filas WHS, como el final de build_handicap_data.py.
 export function calcularHandicap(filas, hoy) {
   const whs = filas.map((f, i) => [f, i]).sort((a, b) => (a[0].date < b[0].date ? 1 : a[0].date > b[0].date ? -1 : a[1] - b[1])).map(x => x[0]);
@@ -338,12 +354,21 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
   const campos = Object.fromEntries(JSON.parse(await repo.leer('data/campos_simulator.json')).map(c => [c.fedCode, c]));
   const config = JSON.parse((await repo.leer('config.json', { opcional: true })) || '{}');
   const conFila = new Set(filas.map(f => f.gameId));
+  const torneos = JSON.parse((await repo.leer('data/handicap_torneos.json', { opcional: true })) || '[]');
+  const enTorneos = new Set(torneos.map(t => t.gameId).filter(Boolean));
+  const apuntaTorneo = (g, det, f) => {
+    if (enTorneos.has(g.gameId)) return;
+    const previo = [...torneos].reverse().find(t => t.hcpFin != null && !t.nota && t.fecha <= (g.date || ''));
+    torneos.push(filaTorneo(g, det, f, campos, previo ? previo.hcpFin : null));
+    enTorneos.add(g.gameId);
+  };
   for (const g of lote) {
     const det = await fed.partida(g.gameId);
     vistos.add(g.gameId);
-    if (!det) { resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin detalle' }); continue; }
+    if (!det) { apuntaTorneo(g, null, null); resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin detalle' }); continue; }
     const f = filaWhs({ ...det, gameId: g.gameId }, campos, config);
     if (f && !conFila.has(f.gameId)) { filas.push(f); conFila.add(f.gameId); }
+    apuntaTorneo(g, det, f);
     resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: f ? f.diferencial : null,
       nota: f ? undefined : (campos[det.clubId] ? 'sin diferencial' : `campo ${det.clubId} sin valor de campo/slope en campos_simulator.json`) });
   }
@@ -363,6 +388,7 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     'data/handicap_rounds.json': JSON.stringify(hcp, null, 2),
     'data/handicap_whs.json': JSON.stringify(filas),
     'data/handicap_history.json': JSON.stringify(historia),
+    'data/handicap_torneos.json': JSON.stringify(torneos.sort((a, b) => a.fecha.localeCompare(b.fecha)), null, 1),
     'data/rfeg_juegos.json': JSON.stringify([...vistos].sort((a, b) => a - b)),
   };
   const mensaje = `datos: ${lote.length} vuelta(s) oficial(es) de la RFEG (hándicap ${hcp.currentHcp})`;
