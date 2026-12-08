@@ -98,6 +98,38 @@ main { margin-left:var(--nav-w); padding:28px; min-height:100vh; }
   font-size:18px; color:var(--gold); margin-bottom:16px;
 }
 .card-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+/* Historial torneo a torneo */
+.ht-card { padding:0; overflow:hidden; margin-top:16px; }
+.ht-head { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.ht-sub { font-size:11px; color:var(--muted); }
+.ht-year + .ht-year { border-top:1px solid var(--border); }
+.ht-year > summary { list-style:none; cursor:pointer; padding:11px 18px; display:grid; grid-template-columns:70px 1fr auto; gap:12px; align-items:baseline; background:var(--card2); }
+.ht-year > summary::-webkit-details-marker { display:none; }
+.ht-year > summary .ht-y { font-family:'Cormorant Garamond', serif; font-size:22px; font-weight:600; }
+.ht-year > summary .ht-ys { font-size:11px; color:var(--muted); }
+.ht-year > summary .ht-yd { font-size:13px; font-weight:700; text-align:right; white-space:nowrap; }
+.ht-year[open] > summary { border-bottom:1px solid var(--border); }
+.ht-row { display:grid; grid-template-columns:52px 1fr 104px 92px 48px; gap:10px; align-items:center; padding:8px 18px; border-bottom:1px solid var(--border); font-size:12px; }
+.ht-row:last-child { border-bottom:none; }
+.ht-f { color:var(--muted); font-size:11px; }
+.ht-ev { min-width:0; }
+.ht-ev b { font-weight:600; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ht-ev span { color:var(--muted); font-size:11px; }
+.ht-stb { text-align:center; }
+.ht-stb small, .ht-h small { display:block; color:var(--muted); font-size:10px; }
+.ht-h { text-align:center; white-space:nowrap; }
+.ht-d { text-align:right; font-weight:700; }
+.ht-mejor { color:#1e5e3a; } .ht-peor { color:#c0392b; } .ht-igual { color:var(--muted); font-weight:400; }
+.ht-ajuste { font-style:italic; background:linear-gradient(90deg,#f4efe4,transparent); }
+.ht-sin { opacity:.6; }
+@media (max-width:700px) {
+  .ht-row { grid-template-columns:44px 1fr auto; grid-template-areas:"f ev d" ". stb h"; row-gap:2px; padding:8px 12px; }
+  .ht-f { grid-area:f; } .ht-ev { grid-area:ev; } .ht-d { grid-area:d; }
+  .ht-stb { grid-area:stb; text-align:left; } .ht-h { grid-area:h; text-align:right; }
+  .ht-stb small, .ht-h small { display:inline; margin-left:4px; }
+  .ht-ev b { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .ht-year > summary { padding:10px 12px; grid-template-columns:56px 1fr auto; }
+}
 .card-grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
 
 /* CHART */
@@ -899,7 +931,7 @@ td { padding: 10px 12px; font-variant-numeric: tabular-nums; }
 .pt-trend.down{background:var(--green-soft);color:var(--green2)}
 .pt-trend.up{background:var(--red-soft);color:var(--red)}
 .pt-hero-sub{font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
-.pt-spark{margin-top:14px}
+.pt-spark{margin-top:14px;cursor:pointer}
 .pt-spark-cap{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px}
 .pt-spark-cap b{color:var(--text);font-weight:600}
 
@@ -1484,6 +1516,15 @@ body.rounds-edit .mr2-chev{display:none}
         </div>
       </div>
     </div>
+
+    <!-- Historial torneo a torneo (data/handicap_torneos.json) -->
+    <div class="card ht-card" id="hcp-historial">
+      <div class="ht-head">
+        <h3 style="margin:0">Historial torneo a torneo</h3>
+        <span id="ht-sub" class="ht-sub">cargando…</span>
+      </div>
+      <div id="ht-body"></div>
+    </div>
   </div>
 
 </main>
@@ -1856,6 +1897,10 @@ function renderParByType() {
 
 // ── PORTADA (inicio narrativo) ────────────────────────────────────
 let portadaInited=false, HIST_HCP=null, HCP_META=null;
+function verHistorialTorneos(){
+  goPage('handicap');
+  setTimeout(()=>{ const el=document.getElementById('hcp-historial'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },350);
+}
 function goPage(name){
   let link=null, bn=null;
   document.querySelectorAll('.nav-link').forEach(a=>{ if((a.getAttribute('onclick')||'').indexOf("'"+name+"'")>=0) link=a; });
@@ -1965,7 +2010,7 @@ function renderPortada(){
       +'<div class="pt-hm"><div class="l">Hándicap Mundial</div><div class="v">'+(hm!=null?hm:'–')+'</div></div>'
       +'<div>'+(diff1!=null?'<div class="pt-trend '+trCls+'">'+trArrow+' '+(diff1>0?'+':'')+diff1+' en 12 meses</div>':'')+(best!=null?'<div class="pt-hero-sub">Mejor marca: '+best+'</div>':'')+'</div>'
     +'</div>'
-    +(pts.length>1?'<div class="pt-spark">'+ptJourneySVG(pts)+'<div class="pt-spark-cap"><span><b>'+start.hcp+'</b> · '+start.date.slice(0,4)+'</span><span>menos es mejor ↓</span><span><b>'+(hm!=null?hm:start.hcp)+'</b> · hoy</span></div></div>':'')
+    +(pts.length>1?'<div class="pt-spark" onclick="verHistorialTorneos()" title="Ver el historial torneo a torneo">'+ptJourneySVG(pts)+'<div class="pt-spark-cap"><span><b>'+start.hcp+'</b> · '+start.date.slice(0,4)+'</span><span>toca para verlo torneo a torneo →</span><span><b>'+(hm!=null?hm:start.hcp)+'</b> · hoy</span></div></div>':'')
     +'<div class="pt-cue">Ver hándicap y recorrido completo <span class="arw">→</span></div>'
   +'</div>'
   +'<div class="pt-sec">Tu forma · últimas 20 vueltas <span class="lnk" onclick="goPage(\'trends\')">Tendencias →</span></div>'
@@ -3128,7 +3173,64 @@ let HCP_DATA   = null;
 let CAMPOS_SIM = null;
 let _simCampoIdx = null;
 
+// ── Historial torneo a torneo ─────────────────────────────────────────────
+// data/handicap_torneos.json: lo siembra scripts/build_handicap_torneos.py y lo mantiene el Worker.
+let HCP_TORNEOS = null;
+const htNum = v => v == null ? '—' : Number(v).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const htVar = v => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + htNum(Math.abs(v));
+const htCls = v => v == null || Math.abs(v) < 0.05 ? 'ht-igual' : v < 0 ? 'ht-mejor' : 'ht-peor';
+const htEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function initHistorialTorneos() {
+  if (HCP_TORNEOS) { renderHistorialTorneos(); return; }
+  try {
+    HCP_TORNEOS = await fetch('data/handicap_torneos.json?v=' + _v, NC).then(r => r.json());
+    renderHistorialTorneos();
+  } catch (e) {
+    console.error('Error historial:', e);
+    const s = document.getElementById('ht-sub'); if (s) s.textContent = 'No se ha podido cargar el historial';
+  }
+}
+function renderHistorialTorneos() {
+  const body = document.getElementById('ht-body'); if (!body) return;
+  const t = HCP_TORNEOS || [];
+  const vueltas = t.filter(f => f.tipo === 'vuelta');
+  const sub = document.getElementById('ht-sub');
+  if (sub && t.length) sub.textContent = vueltas.length.toLocaleString('es-ES') + ' torneos oficiales · ' +
+    t[0].fecha.slice(0, 4) + '–' + t[t.length - 1].fecha.slice(0, 4) + ' · hándicap de ' + htNum(t[0].hcpIni != null ? t[0].hcpIni : t.find(f => f.hcpFin != null).hcpFin) + ' a ' + htNum([...t].reverse().find(f => f.hcpFin != null && !f.nota).hcpFin);
+  const anios = {};
+  t.forEach(f => (anios[f.fecha.slice(0, 4)] = anios[f.fecha.slice(0, 4)] || []).push(f));
+  let finAnterior = null;
+  const bloques = Object.keys(anios).sort().map(a => {
+    const fs = anios[a], conHcp = fs.filter(f => f.hcpFin != null && !f.nota);
+    const ini = finAnterior != null ? finAnterior : (fs.find(f => f.hcpIni != null) || {}).hcpIni;
+    const fin = conHcp.length ? conHcp[conHcp.length - 1].hcpFin : ini;
+    const min = conHcp.length ? Math.min(...conHcp.map(f => f.hcpFin)) : null;
+    if (fin != null) finAnterior = fin;
+    const n = fs.filter(f => f.tipo === 'vuelta').length;
+    const d = ini != null && fin != null ? Math.round((fin - ini) * 10) / 10 : null;
+    const filas = fs.slice().reverse().map(f => {
+      const fecha = f.fecha.slice(8, 10) + '/' + f.fecha.slice(5, 7);
+      if (f.tipo !== 'vuelta') return '<div class="ht-row ht-ajuste"><div class="ht-f">' + fecha + '</div>' +
+        '<div class="ht-ev"><b>' + (f.tipo === 'apreciacion' ? 'Ajuste por apreciación' : 'Posible ajuste por apreciación') + '</b></div>' +
+        '<div class="ht-stb"></div><div class="ht-h">' + htNum(f.hcpIni) + ' → ' + htNum(f.hcpFin) + '</div>' +
+        '<div class="ht-d ' + htCls(f.variacion) + '">' + htVar(f.variacion) + '</div></div>';
+      const campo = f.campo && f.campo !== f.clubId ? f.campo : (f.clubId ? 'campo ' + f.clubId : '');
+      const extra = [campo, f.diferencial != null ? 'dif. ' + htNum(f.diferencial) : '', f.nota || ''].filter(Boolean).join(' · ');
+      return '<div class="ht-row' + (f.nota ? ' ht-sin' : '') + '"><div class="ht-f">' + fecha + '</div>' +
+        '<div class="ht-ev"><b title="' + htEsc(f.evento) + '">' + htEsc(f.evento) + '</b><span>' + htEsc(extra) + '</span></div>' +
+        '<div class="ht-stb">' + (f.stb != null ? f.stb + '<small>pts' + (f.bruto ? ' · ' + f.bruto + ' golpes' : '') + '</small>' : '') + '</div>' +
+        '<div class="ht-h">' + (f.hcpFin != null ? (f.hcpIni != null ? htNum(f.hcpIni) + ' → ' : '') + htNum(f.hcpFin) + '<small>hándicap</small>' : '') + '</div>' +
+        '<div class="ht-d ' + htCls(f.variacion) + '">' + htVar(f.variacion) + '</div></div>';
+    }).join('');
+    return { a, html: '<summary><span class="ht-y">' + a + '</span>' +
+      '<span class="ht-ys">' + n + (n === 1 ? ' torneo' : ' torneos') + ' · de ' + htNum(ini) + ' a ' + htNum(fin) + (min != null ? ' · mejor ' + htNum(min) : '') + '</span>' +
+      '<span class="ht-yd ' + htCls(d) + '">' + (d == null ? '' : htVar(d) || '=') + '</span></summary>' + filas };
+  });
+  body.innerHTML = bloques.reverse().map((b, i) => '<details class="ht-year"' + (i === 0 ? ' open' : '') + '>' + b.html + '</details>').join('');
+}
+
 async function initHandicap() {
+  initHistorialTorneos();
   if (HCP_DATA) { renderHandicap(); return; }
   try {
     const [hd, cs] = await Promise.all([
