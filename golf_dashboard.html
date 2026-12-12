@@ -674,8 +674,9 @@ tr.excluded-row td:last-child { text-decoration: none; }
 @media (max-width: 768px) {
   /* KPIs: 2 columnas */
   #hcp-kpis { grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-bottom: 12px !important; }
-  /* Ocultar tabla y card-grid desktop */
-  #page-handicap .card-grid { display: none !important; }
+  /* Ocultar solo la tabla de escritorio (se sustituye por las tarjetas móvil);
+     el simulador sí se mantiene visible, a ancho completo */
+  #page-handicap .hm-desktop-table { display: none !important; }
   /* Mostrar elementos móvil */
   #hm-strategy-panel { display: block !important; }
   #hm-sort-bar        { display: flex !important; }
@@ -1413,7 +1414,7 @@ body.rounds-edit .mr2-chev{display:none}
     <div class="card-grid" style="margin-bottom:16px">
 
       <!-- Tabla 20 vueltas -->
-      <div class="card" style="padding:0;overflow:hidden">
+      <div class="card hm-desktop-table" style="padding:0;overflow:hidden">
         <div style="padding:14px 18px;border-bottom:1px solid var(--border);
                     display:flex;align-items:center;justify-content:space-between">
           <h3 style="margin:0">20 Vueltas contables</h3>
@@ -1439,7 +1440,7 @@ body.rounds-edit .mr2-chev{display:none}
       </div>
 
       <!-- Simulador -->
-      <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
         <div class="card" style="padding:18px">
           <h3 style="margin-bottom:14px">Simulador próxima vuelta</h3>
           <div style="margin-bottom:10px">
