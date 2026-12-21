@@ -1,15 +1,15 @@
 {
-  "currentHcp": 6.1,
-  "hcpBase": 6.137,
+  "currentHcp": 7.5,
+  "hcpBase": 7.45,
   "lowest12m": 7.1,
   "nCounting": 20,
-  "nWithDif": 75,
-  "best8Avg": 6.137,
+  "nWithDif": 74,
+  "best8Avg": 7.45,
   "best8Difs": [
-    -2.7,
     3.5,
     5.7,
     6.5,
+    7.8,
     8.1,
     8.4,
     9.4,
@@ -38,27 +38,6 @@
       "counting": true
     },
     {
-      "date": "2026-12-19",
-      "event": "CUARTILLOS LIGA 2026 - THE FINAL - Ronda 1",
-      "campo": "Golf Santander",
-      "clubId": "CMA5",
-      "tee": "YELLOW",
-      "gross": 69,
-      "stableford": 48,
-      "playerHcp": 8,
-      "vc": 71.3,
-      "vs": 138,
-      "par": 72,
-      "asc": 0,
-      "diferencial": -2.7,
-      "hcpAfter": 7.4,
-      "is_9holes": false,
-      "n": 2,
-      "inBest8": true,
-      "ranking": 1,
-      "counting": true
-    },
-    {
       "date": "2026-11-28",
       "event": "CUARTILLOS LIGA 2026 - TORNEO 10",
       "campo": "Layos",
@@ -74,7 +53,7 @@
       "diferencial": 15.5,
       "hcpAfter": 7.4,
       "is_9holes": false,
-      "n": 3,
+      "n": 2,
       "inBest8": false,
       "ranking": 19,
       "counting": true
@@ -95,7 +74,7 @@
       "diferencial": 10.2,
       "hcpAfter": 7.3,
       "is_9holes": false,
-      "n": 4,
+      "n": 3,
       "inBest8": true,
       "ranking": 8,
       "counting": true
@@ -116,7 +95,7 @@
       "diferencial": 14.7,
       "hcpAfter": 7.3,
       "is_9holes": false,
-      "n": 5,
+      "n": 4,
       "inBest8": false,
       "ranking": 18,
       "counting": true
@@ -137,7 +116,7 @@
       "diferencial": 8.1,
       "hcpAfter": 7.3,
       "is_9holes": false,
-      "n": 6,
+      "n": 5,
       "inBest8": true,
       "ranking": 5,
       "counting": true
@@ -158,7 +137,7 @@
       "diferencial": 15.5,
       "hcpAfter": 7.2,
       "is_9holes": false,
-      "n": 7,
+      "n": 6,
       "inBest8": false,
       "ranking": 20,
       "counting": true
@@ -179,7 +158,7 @@
       "diferencial": 10.2,
       "hcpAfter": 7.1,
       "is_9holes": false,
-      "n": 8,
+      "n": 7,
       "inBest8": false,
       "ranking": 9,
       "counting": true
@@ -200,7 +179,7 @@
       "diferencial": 11,
       "hcpAfter": 7.1,
       "is_9holes": false,
-      "n": 9,
+      "n": 8,
       "inBest8": false,
       "ranking": 12,
       "counting": true
@@ -221,9 +200,9 @@
       "diferencial": 6.5,
       "hcpAfter": 7.3,
       "is_9holes": false,
-      "n": 10,
+      "n": 9,
       "inBest8": true,
-      "ranking": 4,
+      "ranking": 3,
       "counting": true
     },
     {
@@ -242,7 +221,7 @@
       "diferencial": 13.2,
       "hcpAfter": 7.3,
       "is_9holes": false,
-      "n": 11,
+      "n": 10,
       "inBest8": false,
       "ranking": 16,
       "counting": true
@@ -263,7 +242,7 @@
       "diferencial": 11.9,
       "hcpAfter": 7.2,
       "is_9holes": false,
-      "n": 12,
+      "n": 11,
       "inBest8": false,
       "ranking": 13,
       "counting": true
@@ -284,7 +263,7 @@
       "diferencial": 12,
       "hcpAfter": 7.2,
       "is_9holes": false,
-      "n": 13,
+      "n": 12,
       "inBest8": false,
       "ranking": 14,
       "counting": true
@@ -305,7 +284,7 @@
       "diferencial": 12.6,
       "hcpAfter": 7.2,
       "is_9holes": false,
-      "n": 14,
+      "n": 13,
       "inBest8": false,
       "ranking": 15,
       "counting": true
@@ -326,7 +305,7 @@
       "diferencial": 14.5,
       "hcpAfter": 6.6,
       "is_9holes": false,
-      "n": 15,
+      "n": 14,
       "inBest8": false,
       "ranking": 17,
       "counting": true
@@ -347,9 +326,9 @@
       "diferencial": 5.7,
       "hcpAfter": 6.5,
       "is_9holes": false,
-      "n": 16,
+      "n": 15,
       "inBest8": true,
-      "ranking": 3,
+      "ranking": 2,
       "counting": true
     },
     {
@@ -368,7 +347,7 @@
       "diferencial": 10.2,
       "hcpAfter": 6.5,
       "is_9holes": false,
-      "n": 17,
+      "n": 16,
       "inBest8": false,
       "ranking": 10,
       "counting": true
@@ -389,7 +368,7 @@
       "diferencial": 8.4,
       "hcpAfter": 6.5,
       "is_9holes": false,
-      "n": 18,
+      "n": 17,
       "inBest8": true,
       "ranking": 6,
       "counting": true
@@ -410,7 +389,7 @@
       "diferencial": 9.4,
       "hcpAfter": 6.1,
       "is_9holes": false,
-      "n": 19,
+      "n": 18,
       "inBest8": true,
       "ranking": 7,
       "counting": true
@@ -431,9 +410,9 @@
       "diferencial": 3.5,
       "hcpAfter": 6.7,
       "is_9holes": false,
-      "n": 20,
+      "n": 19,
       "inBest8": true,
-      "ranking": 2,
+      "ranking": 1,
       "counting": true
     },
     {
@@ -452,10 +431,10 @@
       "diferencial": 7.8,
       "hcpAfter": 6.8,
       "is_9holes": false,
-      "n": 21,
-      "inBest8": false,
-      "ranking": null,
-      "counting": false
+      "n": 20,
+      "inBest8": true,
+      "ranking": 4,
+      "counting": true
     },
     {
       "date": "2025-05-18",
@@ -473,7 +452,7 @@
       "diferencial": 9.7,
       "hcpAfter": 6.4,
       "is_9holes": false,
-      "n": 22,
+      "n": 21,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -494,7 +473,7 @@
       "diferencial": 8.6,
       "hcpAfter": 6.4,
       "is_9holes": false,
-      "n": 23,
+      "n": 22,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -515,7 +494,7 @@
       "diferencial": 11.6,
       "hcpAfter": 6.4,
       "is_9holes": false,
-      "n": 24,
+      "n": 23,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -536,7 +515,7 @@
       "diferencial": 8.4,
       "hcpAfter": 6.4,
       "is_9holes": false,
-      "n": 25,
+      "n": 24,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -557,7 +536,7 @@
       "diferencial": 8.1,
       "hcpAfter": 6,
       "is_9holes": false,
-      "n": 26,
+      "n": 25,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -578,7 +557,7 @@
       "diferencial": 19.4,
       "hcpAfter": 5.7,
       "is_9holes": false,
-      "n": 27,
+      "n": 26,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -599,7 +578,7 @@
       "diferencial": 8.1,
       "hcpAfter": 5.7,
       "is_9holes": false,
-      "n": 28,
+      "n": 27,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -620,7 +599,7 @@
       "diferencial": 9.9,
       "hcpAfter": 5.4,
       "is_9holes": false,
-      "n": 29,
+      "n": 28,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -641,7 +620,7 @@
       "diferencial": 7.5,
       "hcpAfter": 5.1,
       "is_9holes": false,
-      "n": 30,
+      "n": 29,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -662,7 +641,7 @@
       "diferencial": 8.5,
       "hcpAfter": 5,
       "is_9holes": false,
-      "n": 31,
+      "n": 30,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -683,7 +662,7 @@
       "diferencial": 11.9,
       "hcpAfter": 5,
       "is_9holes": false,
-      "n": 32,
+      "n": 31,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -704,7 +683,7 @@
       "diferencial": 3.2,
       "hcpAfter": 5.5,
       "is_9holes": false,
-      "n": 33,
+      "n": 32,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -725,7 +704,7 @@
       "diferencial": 6.9,
       "hcpAfter": 5.5,
       "is_9holes": false,
-      "n": 34,
+      "n": 33,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -746,7 +725,7 @@
       "diferencial": 8.3,
       "hcpAfter": 5.5,
       "is_9holes": false,
-      "n": 35,
+      "n": 34,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -767,7 +746,7 @@
       "diferencial": 5.4,
       "hcpAfter": 5.7,
       "is_9holes": false,
-      "n": 36,
+      "n": 35,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -788,7 +767,7 @@
       "diferencial": 13.4,
       "hcpAfter": 5.2,
       "is_9holes": false,
-      "n": 37,
+      "n": 36,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -809,7 +788,7 @@
       "diferencial": 6.5,
       "hcpAfter": 5.3,
       "is_9holes": false,
-      "n": 38,
+      "n": 37,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -830,7 +809,7 @@
       "diferencial": 12.9,
       "hcpAfter": 5.1,
       "is_9holes": false,
-      "n": 39,
+      "n": 38,
       "inBest8": false,
       "ranking": null,
       "counting": false
@@ -850,6 +829,27 @@
       "asc": 0,
       "diferencial": 16.9,
       "hcpAfter": 5.1,
+      "is_9holes": false,
+      "n": 39,
+      "inBest8": false,
+      "ranking": null,
+      "counting": false
+    },
+    {
+      "date": "2023-12-16",
+      "event": "TORNEO DAVID SEQUERA ",
+      "campo": "Golf Santander",
+      "clubId": "CMA5",
+      "tee": "YELLOW",
+      "gross": 80,
+      "stableford": 35,
+      "playerHcp": 6,
+      "vc": 71.3,
+      "vs": 138,
+      "par": 72,
+      "asc": 0,
+      "diferencial": 6.3,
+      "hcpAfter": 5.4,
       "is_9holes": false,
       "n": 40,
       "inBest8": false,
