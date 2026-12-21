@@ -237,6 +237,10 @@ const BARRAS = { YELLOW: ['AMARILLAS', 'AMARILLA'], WHITE: ['BLANCAS', 'BLANCA']
   GREEN: ['VERDES', 'VERDE'], ORANGE: ['NARANJAS', 'NARANJA'] };
 const BARRAS_PAR = { YELLOW: ['AMARILLAS', 'AMARILLA'], WHITE: ['BLANCAS', 'BLANCA'], RED: ['ROJAS', 'ROJA'], BLUE: ['AZULES', 'AZUL'] };
 const MAX_PARTIDAS = 20;
+// Ventana (días hacia atrás) en la que se reconcilia con la federación: se re-leen
+// las partidas ya guardadas por si el campo las corrigió y se purgan las que el campo
+// haya eliminado. Fuera de esta ventana no se toca nada (seguridad).
+const RFEG_RECON_DIAS = 45;
 
 async function rfeg(env) {
   if (!env.RFEG_EMAIL || !env.RFEG_PASSWORD) throw new Fallo(503, 'faltan RFEG_EMAIL y RFEG_PASSWORD');
@@ -342,18 +346,28 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
   const fed = opciones.rfeg || await rfeg(env);
   const filas = JSON.parse(await repo.leer('data/handicap_whs.json'));
   const vistos = new Set(JSON.parse(await repo.leer('data/rfeg_juegos.json')));
-  // Partidas nuevas: de la más reciente hacia atrás, hasta dar con una página sin nada nuevo.
+  const hoy = opciones.hoy || new Date().toISOString().slice(0, 10);
+  const corteRecon = new Date(Date.parse(hoy) - (opciones.reconDias ?? RFEG_RECON_DIAS) * 864e5).toISOString().slice(0, 10);
+  // Partidas nuevas (hacia atrás) y, dentro de la ventana de reconciliación, la lista
+  // actual de la federación: sirve para corregir y purgar lo que el campo haya cambiado.
   const nuevas = [];
+  const fedWin = [];            // resúmenes de la federación con date >= corteRecon
+  const fedWinIds = new Set();
   for (let n = 0; n < 5; n++) {
     const pg = await fed.pagina(n);
     const datos = (pg && pg.data) || [];
-    const aqui = datos.filter(g => !vistos.has(g.gameId));
-    nuevas.push(...aqui);
-    if (aqui.length < datos.length || datos.length < 10) break;
+    if (!datos.length) break;
+    for (const g of datos) {
+      if (!vistos.has(g.gameId)) nuevas.push(g);
+      if ((g.date || '') >= corteRecon) { fedWin.push(g); fedWinIds.add(g.gameId); }
+    }
+    const masAntigua = datos.reduce((m, g) => ((g.date || '') < m ? (g.date || '') : m), '9999');
+    const algoNuevo = datos.some(g => !vistos.has(g.gameId));
+    // paramos cuando la página ya es toda anterior a la ventana y sin nada nuevo
+    if (masAntigua < corteRecon && !algoNuevo) break;
+    if (datos.length < 10) break;
   }
-  const lote = nuevas.sort((a, b) => (a.date || '').localeCompare(b.date || '')).slice(0, opciones.max || MAX_PARTIDAS);
-  const resultado = { nuevasEncontradas: nuevas.length, pendientes: nuevas.length - lote.length, cargadas: [] };
-  if (!lote.length) return { ...resultado, guardado: false };
+  const resultado = { nuevasEncontradas: nuevas.length, pendientes: 0, cargadas: [], corregidas: [], eliminadas: [] };
 
   const campos = Object.fromEntries(JSON.parse(await repo.leer('data/campos_simulator.json')).map(c => [c.fedCode, c]));
   const config = JSON.parse((await repo.leer('config.json', { opcional: true })) || '{}');
@@ -367,7 +381,27 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     torneos.push(filaTorneo(g, det, f, campos, previo ? previo.hcpFin : null, reglas));
     enTorneos.add(g.gameId);
   };
-  for (const g of lote) {
+  // Purga: vueltas guardadas dentro de la ventana que la federación ya no lista
+  // (el campo las eliminó). Fuera de la ventana no se toca nada. Al salir de 'vistos'
+  // se auto-corrige si fue un falso positivo: se recargaría en la próxima ejecución.
+  if (fedWin.length) {
+    for (let i = filas.length - 1; i >= 0; i--) {
+      const f = filas[i];
+      if ((f.date || '') >= corteRecon && !fedWinIds.has(f.gameId)) {
+        filas.splice(i, 1); conFila.delete(f.gameId); vistos.delete(f.gameId);
+        resultado.eliminadas.push({ fecha: f.date, evento: f.event, diferencial: f.diferencial });
+      }
+    }
+  }
+
+  // Presupuesto de llamadas de detalle, repartido entre nuevas y re-chequeo de correcciones.
+  const budget = opciones.max || MAX_PARTIDAS;
+  const loteNuevas = nuevas.sort((a, b) => (a.date || '').localeCompare(b.date || '')).slice(0, budget);
+  resultado.pendientes = nuevas.length - loteNuevas.length;
+  const recheck = fedWin.filter(g => conFila.has(g.gameId))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, Math.max(0, budget - loteNuevas.length));
+
+  for (const g of loteNuevas) {
     const det = await fed.partida(g.gameId);
     vistos.add(g.gameId);
     if (!det) { apuntaTorneo(g, null, null); resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin detalle' }); continue; }
@@ -377,7 +411,27 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: f ? f.diferencial : null,
       nota: f ? undefined : (campos[det.clubId] ? 'sin diferencial' : `campo ${det.clubId} sin valor de campo/slope en campos_simulator.json`) });
   }
-  const hcp = calcularHandicap(filas, opciones.hoy || new Date().toISOString().slice(0, 10));
+  // Correcciones in situ: re-leer el detalle de partidas ya guardadas de la ventana y
+  // sustituir la fila si cambió (mismo gameId). Si ya no da diferencial válido, se quita.
+  for (const g of recheck) {
+    const det = await fed.partida(g.gameId);
+    if (!det) continue;
+    const f = filaWhs({ ...det, gameId: g.gameId }, campos, config);
+    const idx = filas.findIndex(x => x.gameId === g.gameId);
+    if (idx < 0) continue;
+    if (!f) {
+      filas.splice(idx, 1); conFila.delete(g.gameId); vistos.delete(g.gameId);
+      resultado.eliminadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin diferencial tras corrección' });
+    } else if (JSON.stringify(f) !== JSON.stringify(filas[idx])) {
+      const antes = filas[idx].diferencial;
+      filas[idx] = f;
+      resultado.corregidas.push({ fecha: g.date, evento: g.event, diferencial: f.diferencial, anterior: antes });
+    }
+  }
+
+  const huboCambios = loteNuevas.length || resultado.corregidas.length || resultado.eliminadas.length;
+  if (!huboCambios) return { ...resultado, guardado: false };
+  const hcp = calcularHandicap(filas, hoy);
   resultado.handicap = hcp.currentHcp;
   // Serie histórica del hándicap (slim [{date, hcp}]): conserva los puntos antiguos
   // sembrados y añade/actualiza los de cada vuelta WHS por fecha.
@@ -385,6 +439,11 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
   const histMap = new Map(histPrev.map(p => [p.date, p.hcp]));
   for (const f of filas) {
     if (f.date && f.hcpAfter != null) histMap.set(f.date, f.hcpAfter);
+  }
+  // Quita de la serie los puntos recientes que quedan huérfanos al eliminar una vuelta
+  // (dentro de la ventana; los puntos antiguos sembrados no se tocan).
+  for (const e of resultado.eliminadas) {
+    if (e.fecha && e.fecha >= corteRecon && !filas.some(f => f.date === e.fecha)) histMap.delete(e.fecha);
   }
   const historia = [...histMap.entries()]
     .map(([date, hcp]) => ({ date, hcp }))
@@ -396,7 +455,11 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     'data/handicap_torneos.json': JSON.stringify(torneos.sort((a, b) => a.fecha.localeCompare(b.fecha)), null, 1),
     'data/rfeg_juegos.json': JSON.stringify([...vistos].sort((a, b) => a - b)),
   };
-  const mensaje = `datos: ${lote.length} vuelta(s) oficial(es) de la RFEG (hándicap ${hcp.currentHcp})`;
+  const partes = [];
+  if (resultado.cargadas.length) partes.push(`${resultado.cargadas.length} nueva(s)`);
+  if (resultado.corregidas.length) partes.push(`${resultado.corregidas.length} corregida(s)`);
+  if (resultado.eliminadas.length) partes.push(`${resultado.eliminadas.length} eliminada(s)`);
+  const mensaje = `datos RFEG: ${partes.join(', ') || 'sin cambios'} (hándicap ${hcp.currentHcp})`;
   const commit = opciones.simular ? null : await repo.guardar(ficheros, mensaje);
   return { ...resultado, guardado: !opciones.simular, commit, ficheros: opciones.simular ? ficheros : undefined };
 }
