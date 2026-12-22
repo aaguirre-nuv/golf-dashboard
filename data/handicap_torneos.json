@@ -5902,23 +5902,5 @@
   "variacion": 0,
   "organizador": "Cuartillos",
   "organizadorOrigen": "regla"
- },
- {
-  "fecha": "2026-12-19",
-  "tipo": "vuelta",
-  "evento": "CUARTILLOS LIGA 2026 - THE FINAL - Ronda 1",
-  "clubId": "CMA5",
-  "campo": "Golf Santander",
-  "sistema": "WHS",
-  "hcpIni": 7.4,
-  "hcpFin": 7.4,
-  "stb": 48,
-  "bruto": 69,
-  "hcpJ": 8,
-  "diferencial": -2.7,
-  "gameId": 17767133,
-  "variacion": 0,
-  "organizador": "Cuartillos",
-  "organizadorOrigen": "regla"
  }
 ]
