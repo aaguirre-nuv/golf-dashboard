@@ -63,7 +63,7 @@
       "event": "CUARTILLOS LIGA 2026 - TORNEO 9",
       "campo": "Circuito Liga Sin Campo",
       "clubId": "CMC8",
-      "tee": null,
+      "tee": "YELLOW",
       "gross": 83,
       "stableford": 33,
       "playerHcp": 8,
