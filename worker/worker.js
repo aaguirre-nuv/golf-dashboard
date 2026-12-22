@@ -344,8 +344,10 @@ export function calcularHandicap(filas, hoy) {
 
 export async function actualizarRfeg(env, repo, opciones = {}) {
   const fed = opciones.rfeg || await rfeg(env);
-  const filas = JSON.parse(await repo.leer('data/handicap_whs.json'));
-  const vistos = new Set(JSON.parse(await repo.leer('data/rfeg_juegos.json')));
+  const whsRaw = await repo.leer('data/handicap_whs.json');
+  const filas = JSON.parse(whsRaw);
+  const vistosRaw = await repo.leer('data/rfeg_juegos.json');
+  const vistos = new Set(JSON.parse(vistosRaw));
   const hoy = opciones.hoy || new Date().toISOString().slice(0, 10);
   const corteRecon = new Date(Date.parse(hoy) - (opciones.reconDias ?? RFEG_RECON_DIAS) * 864e5).toISOString().slice(0, 10);
   // Partidas nuevas (hacia atrás) y, dentro de la ventana de reconciliación, la lista
@@ -372,7 +374,8 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
   const campos = Object.fromEntries(JSON.parse(await repo.leer('data/campos_simulator.json')).map(c => [c.fedCode, c]));
   const config = JSON.parse((await repo.leer('config.json', { opcional: true })) || '{}');
   const conFila = new Set(filas.map(f => f.gameId));
-  const torneos = JSON.parse((await repo.leer('data/handicap_torneos.json', { opcional: true })) || '[]');
+  const torneosRaw = (await repo.leer('data/handicap_torneos.json', { opcional: true })) || '[]';
+  const torneos = JSON.parse(torneosRaw);
   const enTorneos = new Set(torneos.map(t => t.gameId).filter(Boolean));
   const reglas = (JSON.parse((await repo.leer('data/organizadores.json', { opcional: true })) || '{}').reglas) || [];
   const apuntaTorneo = (g, det, f) => {
@@ -381,6 +384,11 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     torneos.push(filaTorneo(g, det, f, campos, previo ? previo.hcpFin : null, reglas));
     enTorneos.add(g.gameId);
   };
+  const quitaTorneo = (gameId) => {
+    const i = torneos.findIndex(t => t.gameId === gameId);
+    if (i >= 0) torneos.splice(i, 1);
+    enTorneos.delete(gameId);
+  };
   // Purga: vueltas guardadas dentro de la ventana que la federación ya no lista
   // (el campo las eliminó). Fuera de la ventana no se toca nada. Al salir de 'vistos'
   // se auto-corrige si fue un falso positivo: se recargaría en la próxima ejecución.
@@ -388,20 +396,26 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     for (let i = filas.length - 1; i >= 0; i--) {
       const f = filas[i];
       if ((f.date || '') >= corteRecon && !fedWinIds.has(f.gameId)) {
-        filas.splice(i, 1); conFila.delete(f.gameId); vistos.delete(f.gameId);
+        filas.splice(i, 1); conFila.delete(f.gameId); vistos.delete(f.gameId); quitaTorneo(f.gameId);
         resultado.eliminadas.push({ fecha: f.date, evento: f.event, diferencial: f.diferencial });
       }
     }
   }
 
-  // Presupuesto de llamadas de detalle, repartido entre nuevas y re-chequeo de correcciones.
+  // A guardar: partidas de la ventana que aún no están en filas. Cubre tanto las nuevas
+  // como las "vistas pero no guardadas" por un fallo anterior (p. ej. una barra/campo que
+  // entonces no se reconoció): se reintenta su detalle. Además, las nuevas más antiguas
+  // que la ventana (backlog de una importación hacia atrás).
   const budget = opciones.max || MAX_PARTIDAS;
-  const loteNuevas = nuevas.sort((a, b) => (a.date || '').localeCompare(b.date || '')).slice(0, budget);
-  resultado.pendientes = nuevas.length - loteNuevas.length;
+  const porId = new Map();
+  for (const g of fedWin) if (!conFila.has(g.gameId)) porId.set(g.gameId, g);
+  for (const g of nuevas) if ((g.date || '') < corteRecon && !conFila.has(g.gameId)) porId.set(g.gameId, g);
+  const aAnadir = [...porId.values()].sort((a, b) => (a.date || '').localeCompare(b.date || '')).slice(0, budget);
+  resultado.pendientes = porId.size - aAnadir.length;
   const recheck = fedWin.filter(g => conFila.has(g.gameId))
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, Math.max(0, budget - loteNuevas.length));
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, Math.max(0, budget - aAnadir.length));
 
-  for (const g of loteNuevas) {
+  for (const g of aAnadir) {
     const det = await fed.partida(g.gameId);
     vistos.add(g.gameId);
     if (!det) { apuntaTorneo(g, null, null); resultado.cargadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin detalle' }); continue; }
@@ -420,16 +434,22 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     const idx = filas.findIndex(x => x.gameId === g.gameId);
     if (idx < 0) continue;
     if (!f) {
-      filas.splice(idx, 1); conFila.delete(g.gameId); vistos.delete(g.gameId);
+      filas.splice(idx, 1); conFila.delete(g.gameId); vistos.delete(g.gameId); quitaTorneo(g.gameId);
       resultado.eliminadas.push({ fecha: g.date, evento: g.event, diferencial: null, nota: 'sin diferencial tras corrección' });
     } else if (JSON.stringify(f) !== JSON.stringify(filas[idx])) {
       const antes = filas[idx].diferencial;
       filas[idx] = f;
+      quitaTorneo(g.gameId); apuntaTorneo(g, det, f);   // refresca también el torneo
       resultado.corregidas.push({ fecha: g.date, evento: g.event, diferencial: f.diferencial, anterior: antes });
     }
   }
 
-  const huboCambios = loteNuevas.length || resultado.corregidas.length || resultado.eliminadas.length;
+  // ¿Cambió algo realmente? Se compara el contenido final con lo leído, así un reintento
+  // que vuelve a fallar (ya estaba en 'vistos') no provoca un commit vacío.
+  const whsNuevo = JSON.stringify(filas);
+  const torneosNuevo = JSON.stringify(torneos.sort((a, b) => a.fecha.localeCompare(b.fecha)), null, 1);
+  const vistosNuevo = JSON.stringify([...vistos].sort((a, b) => a - b));
+  const huboCambios = whsNuevo !== whsRaw || torneosNuevo !== torneosRaw || vistosNuevo !== vistosRaw;
   if (!huboCambios) return { ...resultado, guardado: false };
   const hcp = calcularHandicap(filas, hoy);
   resultado.handicap = hcp.currentHcp;
@@ -450,10 +470,10 @@ export async function actualizarRfeg(env, repo, opciones = {}) {
     .sort((a, b) => a.date.localeCompare(b.date));
   const ficheros = {
     'data/handicap_rounds.json': JSON.stringify(hcp, null, 2),
-    'data/handicap_whs.json': JSON.stringify(filas),
+    'data/handicap_whs.json': whsNuevo,
     'data/handicap_history.json': JSON.stringify(historia),
-    'data/handicap_torneos.json': JSON.stringify(torneos.sort((a, b) => a.fecha.localeCompare(b.fecha)), null, 1),
-    'data/rfeg_juegos.json': JSON.stringify([...vistos].sort((a, b) => a - b)),
+    'data/handicap_torneos.json': torneosNuevo,
+    'data/rfeg_juegos.json': vistosNuevo,
   };
   const partes = [];
   if (resultado.cargadas.length) partes.push(`${resultado.cargadas.length} nueva(s)`);
