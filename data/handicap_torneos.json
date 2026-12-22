@@ -5868,6 +5868,24 @@
   "organizador": "Cuartillos"
  },
  {
+  "fecha": "2026-11-22",
+  "tipo": "vuelta",
+  "evento": "CUARTILLOS LIGA 2026 - TORNEO 9",
+  "clubId": "CMC8",
+  "campo": "Circuito Liga Sin Campo",
+  "sistema": "WHS",
+  "hcpIni": 7.3,
+  "hcpFin": 7.3,
+  "stb": 33,
+  "bruto": 83,
+  "hcpJ": 8,
+  "diferencial": null,
+  "gameId": 17696794,
+  "variacion": 0,
+  "organizador": "Cuartillos",
+  "organizadorOrigen": "regla"
+ },
+ {
   "fecha": "2026-11-28",
   "tipo": "vuelta",
   "evento": "CUARTILLOS LIGA 2026 - TORNEO 10",
