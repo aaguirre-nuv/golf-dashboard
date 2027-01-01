@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Golf Dashboard · Álvaro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,6 +284,24 @@ td { padding:8px 10px; white-space:nowrap; }
 
 /* Bottom nav oculto en desktop */
 .bottom-nav { display: none; }
+
+/* ── MÓVIL: la página no se desplaza entera; solo se desplaza <main> y el menú
+   queda abajo como una fila normal. Evita que Safari en iPhone deje el menú
+   fijo flotando a media pantalla encima del contenido. ── */
+@media (max-width: 768px) {
+  html, body { height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  main {
+    order: 1; flex: 1 1 auto; min-height: 0 !important;
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding-bottom: 28px !important;
+  }
+  .bottom-nav {
+    order: 2; flex: none;
+    position: static !important;
+    padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+  }
+}
 
 
 /* Tema claro global - sin override necesario */
@@ -2343,7 +2361,7 @@ function showCampoDetail(name) {
   if (detV)  detV.style.display = 'block';
   var cl = document.getElementById('campo-list'); if (cl) cl.style.display = 'none';
   loadCampo(name);
-  window.scrollTo(0, 0);
+  scrollArriba();
 }
 // Volver al listado de campos
 function closeCampoDetail() {
@@ -2352,7 +2370,7 @@ function closeCampoDetail() {
   if (detV)  detV.style.display = 'none';
   if (listV) listV.style.display = 'block';
   var s = document.getElementById('campo-search'); if (s) s.value = '';
-  window.scrollTo(0, 0);
+  scrollArriba();
 }
 
 // ── PERSONAL BESTS ────────────────────────────────────────────────
@@ -2565,6 +2583,10 @@ function goBackFromDetail() {
 function syncBottomNav(el) {
   document.querySelectorAll('.bottom-nav-item').forEach(e=>e.classList.remove('active'));
   if(el)el.classList.add('active');
+}
+function scrollArriba() {
+  window.scrollTo(0, 0);
+  var m = document.querySelector('main'); if (m) m.scrollTop = 0;
 }
 function showPage(name, el) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
